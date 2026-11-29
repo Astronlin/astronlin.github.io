@@ -7,7 +7,7 @@
     document.documentElement.dataset.theme = theme;
     themeButton.textContent = theme === "light" ? "Dark" : "Light";
     themeButton.setAttribute("aria-label", "Switch to " + (theme === "light" ? "dark" : "light") + " theme");
-    document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#fffaf5" : "#1b1717";
+    document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#fbfdf8" : "#101b17";
     window.siteLanguage?.translate();
   }
   applyTheme(document.documentElement.dataset.theme || "light");
