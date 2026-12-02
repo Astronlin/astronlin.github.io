@@ -70,11 +70,13 @@
         <article class="research-teaser">${photo("fig/research/PKS_0529-549/CImom1_ALMAposter.jpg", "Observed atomic-carbon velocity field of PKS 0529-549")}<div>${tag("Astronomy & Astrophysics · 2025", true)}<h3>A cold disk at cosmic noon</h3><p>Resolved gas dynamics in a starburst radio galaxy.</p><a class="text-link" href="#research/cosmic-noon">Read the story <span aria-hidden="true">→</span></a></div></article></div>
       </div>
       <aside class="home-aside">
-        <div class="aside-block"><a href="${asset("tutorials/fish-calibration/")}" aria-label="FISH pipeline tutorial"><img src="${asset("tutorials/fish-calibration/fish-logo.png")}" alt="FISH — FAST Interstellar HI" width="520" style="display:block;width:100%;height:auto;background:#f4faff;border-radius:8px;padding:12px;box-sizing:border-box;"></a><p>FAST Interstellar HI · <a href="${asset("tutorials/fish-calibration/")}">Pipeline tutorial</a> · <a href="https://github.com/Astronlin/NJU_FAST_ISM">GitHub</a></p></div>
         <div class="aside-block">
           <h2>Tools and visualizations</h2>
-          <a href="#tools">${photo("interactive/TRICEPS/rotvis-logo.png", "RotVis: interactive disk and merger visualization", "aside-photo")}</a>
-          <a class="text-link" href="#tools" style="margin-top:16px">Explore the tools <span aria-hidden="true">→</span></a>
+          <div class="home-tool"><a href="${asset("tutorials/fish-calibration/")}" aria-label="FISH pipeline tutorial"><img src="${asset("tutorials/fish-calibration/fish-logo.png")}" alt="FISH — FAST Interstellar HI" width="520" style="display:block;width:100%;height:auto;background:#f4faff;border-radius:8px;padding:12px;box-sizing:border-box;"></a><p>FAST Interstellar HI · <a href="${asset("tutorials/fish-calibration/")}">Pipeline tutorial</a> · <a href="https://github.com/Astronlin/NJU_FAST_ISM">GitHub</a></p></div>
+          <div class="home-tool" style="margin-top:24px">
+            <a href="#tools">${photo("interactive/TRICEPS/rotvis-logo.png", "RotVis: interactive disk and merger visualization", "aside-photo")}</a>
+            <a class="text-link" href="#tools" style="margin-top:16px">Explore the tools <span aria-hidden="true">→</span></a>
+          </div>
         </div>
         <div class="aside-block">
           <h2>Recent updates</h2>
