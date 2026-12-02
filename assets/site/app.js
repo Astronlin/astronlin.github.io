@@ -72,15 +72,15 @@
       <aside class="home-aside">
         <div class="aside-block"><a href="${asset("tutorials/fish-calibration/")}" aria-label="FISH pipeline tutorial"><img src="${asset("tutorials/fish-calibration/fish-logo.png")}" alt="FISH — FAST Interstellar HI" width="520" style="display:block;width:100%;height:auto;background:#f4faff;border-radius:8px;padding:12px;box-sizing:border-box;"></a><p>FAST Interstellar HI · <a href="${asset("tutorials/fish-calibration/")}">Pipeline tutorial</a> · <a href="https://github.com/Astronlin/NJU_FAST_ISM">GitHub</a></p></div>
         <div class="aside-block">
+          <h2>Tools and visualizations</h2>
+          <a href="#tools">${photo("interactive/TRICEPS/rotvis-logo.png", "RotVis: interactive disk and merger visualization", "aside-photo")}</a>
+          <a class="text-link" href="#tools" style="margin-top:16px">Explore the tools <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="aside-block">
           <h2>Recent updates</h2>
           <div class="news-item"><time class="mono">2026</time><p>The TRICEPS survey and kinematic papers are under review at <em>Astronomy & Astrophysics</em>. <a href="#publications/review">See the manuscripts →</a></p></div>
           <div class="news-item"><time class="mono">Oct 2026</time><p>Our coauthored study of the broad-line region in NGC 1068 has been published in <em>MNRAS</em>. <a href="#publications">Publication list →</a></p></div>
           <div class="news-item"><time class="mono">Jul 2026</time><p>I shared our TRICEPS work at EAS in Lausanne and at the galaxy-dynamics workshop in Sexten.</p></div>
-        </div>
-        <div class="aside-block">
-          <h2>Tools and visualizations</h2>
-          <a href="#tools">${photo("interactive/TRICEPS/rotvis-logo.png", "RotVis: interactive disk and merger visualization", "aside-photo")}</a>
-          <a class="text-link" href="#tools" style="margin-top:16px">Explore the tools <span aria-hidden="true">→</span></a>
         </div>
       </aside>
     </section>
