@@ -6,7 +6,7 @@ document.querySelectorAll('pre').forEach((pre, index) => {
   if (!code) return;
   const text = code.textContent;
   const first = text.trim().split('\n')[0];
-  const label = /^(from |import )/.test(first) ? 'Python' : /^(restore |set |get |tsyscal|applycal|baseline|table|save |catalog|# Run against)/.test(first) ? 'FISH prompt' : 'System terminal';
+  const label = /^(from |import )/.test(first) ? 'Python' : /^(restore |set |get |project |file in |list|go |guide|settings|status|wait|exit|tsyscal|applycal|baseline|table|save |catalog|# Run against)/.test(first) ? 'FISH prompt' : 'System terminal';
   const wrapper = document.createElement('div'); wrapper.className = 'code-example';
   const caption = document.createElement('div'); caption.className = 'code-caption';
   const title = document.createElement('span'); title.textContent = label;
