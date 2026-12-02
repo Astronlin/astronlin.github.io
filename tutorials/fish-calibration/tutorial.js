@@ -6,7 +6,7 @@ document.querySelectorAll('pre').forEach((pre, index) => {
   if (!code) return;
   const text = code.textContent;
   const first = text.trim().split('\n')[0];
-  const label = /^(from |import )/.test(first) ? 'Python' : /^(restore |set |get |project |file in |list|go |guide|settings|status|wait|exit|tsyscal|applycal|baseline|table|save |catalog|# Run against)/.test(first) ? 'FISH prompt' : 'System terminal';
+  const label = pre.dataset.context || (/^(from |import )/.test(first) ? 'Python' : /^(restore |set |get |project |file in |list|go |guide|settings|status|wait|exit|tsyscal|applycal|baseline|table|save |catalog|# Run against)/.test(first) ? 'FISH prompt' : 'System terminal');
   const wrapper = document.createElement('div'); wrapper.className = 'code-example';
   const caption = document.createElement('div'); caption.className = 'code-caption';
   const title = document.createElement('span'); title.textContent = label;
@@ -53,9 +53,10 @@ const sections = Array.from(document.querySelectorAll('.lesson-section'));
 const links = Array.from(document.querySelectorAll('.contents > a'));
 const subnavs = new Map();
 // Viewer controls and CLI steps can be reached directly without adding a second page.
-for (const id of ['viewer-controls', 'cli']) {
+for (const id of ['viewer', 'viewer-controls', 'cli']) {
   const section = document.getElementById(id);
   const parentLink = links.find(link => link.getAttribute('href') === '#' + id);
+  if (!section || !parentLink || !section.matches('section')) continue;
   const list = document.createElement('ul'); list.className = 'section-subnav'; list.hidden = true;
   section.querySelectorAll('h3[id]').forEach(heading => {
     const item = document.createElement('li'), link = document.createElement('a');
@@ -99,10 +100,14 @@ search.addEventListener('submit', event => {
   }
 });
 
-const viewerImages = {
+const viewerImages = document.body.dataset.guide === 'detailed' ? {
   tsys: {src:'viewer-tsys.png', alt:'Actual FISH Qt Tsys calibration page for Sun17_A_01 M01 extract row 0 (original row 1040), with ON-OFF and Tpsr smoothing controls.', caption:'Tsys calibration: compare raw and filtered Tpsr, then adjust the two smoothing controls. Click the screenshot to enlarge it.', description:'The upper-right panel compares raw and smoothed Tpsr. The lower-right panel shows the smoothed curve separately. Both summarize the temperature reference used for the selected spectrum.'},
   apply: {src:'viewer-apply.png', alt:'Actual FISH Qt Apply calibration page for Sun17_A_01 M01 extract row 0 (original row 1040), with raw SCI counts above calibrated AA temperature.', caption:'Apply calibration: raw counts above and calibrated temperature below, for the same selected timestamp and polarization. Click the screenshot to enlarge it.', description:'The upper spectrum is SCI backend counts; the lower spectrum is calibrated temperature in K. These are the same selected observation in different units, not two independent observations. The gray band marks protected H I; Detected RFI (0) reports the current search result, not proof that all channels are clean. These viewer spectra use LSRK velocities; the standalone calibration-only example uses topocentric velocities.'},
   baseline: {src:'viewer-baseline.png',alt:'FISH Baseline page with ordered sin/cos and polynomial components, protected H I, fit boundary warning and residual spectrum.',caption:'Baseline: edit functions and ranges, inspect AA and BB, then update the preview. Click to enlarge.',description:'The upper panel shows the observed spectrum and fitted components; the lower panel shows their subtraction. The example reports a period at the search limit: inspect residuals and fit details. Detected RFI (0) is a search result, not proof of no interference.'}
+} : {
+  tsys: {src:'viewer-tsys.png', alt:'FISH Tsys calibration page for the real Sun17 example.', caption:'Tsys calibration. Click the image to enlarge.', description:'Compare the reference curves and set the ON−OFF and Tpsr smoothing windows.'},
+  apply: {src:'viewer-apply.png', alt:'FISH Apply calibration page for the real Sun17 example.', caption:'Apply calibration. Click the image to enlarge.', description:'Compare raw counts above with calibrated temperature below. Inspect AA/BB and detected RFI.'},
+  baseline: {src:'viewer-baseline.png', alt:'FISH Baseline page with sin/cos and polynomial components.', caption:'Baseline. Click the image to enlarge.', description:'Edit the component list, click Update preview and inspect the residual in AA and BB.'}
 };
 document.querySelectorAll('.viewer-choice').forEach(button => {
   button.addEventListener('click', () => {

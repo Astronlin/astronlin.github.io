@@ -26,3 +26,8 @@ provides code copying, section navigation, page-local search and the screenshot
 switcher. Preserve code-block text and downloadable snapshot hashes when making
 layout changes. Preview with `python3 -m http.server` from this repository and
 open `/tutorials/fish-calibration/`; no frontend build is required.
+
+FISH has two linked guides: `tutorials/fish-calibration/index.html` is the quick
+start; `detailed.html` retains the full reference. `let_agent_read.md` is the
+bilingual handoff for AI assistants and is linked from both pages. Update the
+matching text downloads and `downloads/SHA256SUMS.txt` when changing a guide.

@@ -144,3 +144,12 @@ h3:hover .heading-anchor,.heading-anchor:focus-visible { opacity:1; }
   figure,.code-example { break-inside:avoid; }
   a { color:inherit; }
 }
+
+/* Choose between the concise workflow and the full reference. */
+.guide-switcher { display:flex; gap:0; margin:14px 0 24px; border:1px solid #ffffff40; }
+.guide-switcher a { flex:1; padding:7px 6px; text-align:center; font-size:13px; color:#eed1ce; line-height:1.4; }
+.guide-switcher a + a { border-left:1px solid #ffffff40; }
+.guide-switcher a[aria-current="page"] { background:#f5f5f5; color:#7b2521; font-weight:600; }
+
+.agent-guide-link { margin:-12px 0 22px; font-size:13px; }
+.agent-guide-link a { color:#eed1ce; }
