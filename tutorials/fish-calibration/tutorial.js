@@ -1,22 +1,102 @@
 'use strict';
-document.querySelectorAll('pre').forEach(pre => {
-  const button = document.createElement('button');
-  button.type = 'button'; button.className = 'copy-code'; button.textContent = 'Copy';
-  button.setAttribute('aria-label', 'Copy this code block');
+// Keep the command text intact: labels and copy controls live outside <pre>.
+const copyStatus = document.querySelector('#copy-status');
+document.querySelectorAll('pre').forEach((pre, index) => {
+  const code = pre.querySelector('code');
+  if (!code) return;
+  const text = code.textContent;
+  const first = text.trim().split('\n')[0];
+  const label = /^(from |import )/.test(first) ? 'Python' : /^(restore |set |get |tsyscal|applycal|baseline|table|save |catalog|# Run against)/.test(first) ? 'FISH prompt' : 'System terminal';
+  const wrapper = document.createElement('div'); wrapper.className = 'code-example';
+  const caption = document.createElement('div'); caption.className = 'code-caption';
+  const title = document.createElement('span'); title.textContent = label;
+  const button = document.createElement('button'); button.type = 'button'; button.className = 'copy-code'; button.textContent = 'Copy';
+  button.setAttribute('aria-label', `Copy ${label} code block ${index + 1}`);
   button.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(pre.querySelector('code').textContent);
+      await navigator.clipboard.writeText(text);
       button.textContent = 'Copied';
-      document.querySelector('#copy-status').textContent = 'Code copied to clipboard.';
+      copyStatus.textContent = 'Code copied to clipboard.';
       setTimeout(() => { button.textContent = 'Copy'; }, 1600);
     } catch (_) {
       button.textContent = 'Select code';
       const selection = window.getSelection(), range = document.createRange();
-      range.selectNodeContents(pre.querySelector('code')); selection.removeAllRanges(); selection.addRange(range);
-      document.querySelector('#copy-status').textContent = 'Code selected. Use your copy shortcut.';
+      range.selectNodeContents(code); selection.removeAllRanges(); selection.addRange(range);
+      copyStatus.textContent = 'Code selected. Use your copy shortcut.';
     }
   });
-  pre.append(button);
+  caption.append(title, button); pre.before(wrapper); wrapper.append(caption, pre);
+  // Minimal highlighting via text nodes, never HTML evaluation.
+  const tokenPattern = /#[^\n]*|"[^"\n]*"|'[^'\n]*'|--[a-z][a-z-]*/g;
+  let position = 0;
+  code.textContent = '';
+  for (const match of text.matchAll(tokenPattern)) {
+    code.append(document.createTextNode(text.slice(position, match.index)));
+    const span = document.createElement('span');
+    span.className = match[0].startsWith('#') ? 'code-comment' : match[0].startsWith('--') ? 'code-option' : 'code-string';
+    span.textContent = match[0]; code.append(span); position = match.index + match[0].length;
+  }
+  code.append(document.createTextNode(text.slice(position)));
+});
+
+const sidebar = document.querySelector('#docs-sidebar');
+const menu = document.querySelector('.menu-toggle');
+function closeMenu() { sidebar.classList.remove('is-open'); menu.setAttribute('aria-expanded', 'false'); }
+menu.addEventListener('click', () => {
+  const open = menu.getAttribute('aria-expanded') !== 'true';
+  menu.setAttribute('aria-expanded', String(open)); sidebar.classList.toggle('is-open', open);
+});
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { closeMenu(); menu.focus(); } });
+sidebar.addEventListener('click', event => { if (event.target.closest('a[href^="#"]')) closeMenu(); });
+
+const sections = Array.from(document.querySelectorAll('.lesson-section'));
+const links = Array.from(document.querySelectorAll('.contents > a'));
+const subnavs = new Map();
+// Viewer controls and CLI steps can be reached directly without adding a second page.
+for (const id of ['viewer-controls', 'cli']) {
+  const section = document.getElementById(id);
+  const parentLink = links.find(link => link.getAttribute('href') === '#' + id);
+  const list = document.createElement('ul'); list.className = 'section-subnav'; list.hidden = true;
+  section.querySelectorAll('h3[id]').forEach(heading => {
+    const item = document.createElement('li'), link = document.createElement('a');
+    link.href = '#' + heading.id;
+    link.textContent = heading.childNodes[0].textContent;
+    item.append(link); list.append(item);
+  });
+  parentLink.after(list); subnavs.set(id, list);
+}
+let queued = false;
+function updateSection() {
+  let current = null;
+  for (const section of sections) { if (section.getBoundingClientRect().top <= 130) current = section.id; }
+  for (const link of links) {
+    if (link.getAttribute('href') === '#' + current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+  subnavs.forEach((list, id) => { list.hidden = id !== current; });
+  queued = false;
+}
+window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(updateSection); } }, {passive:true});
+updateSection();
+
+const search = document.querySelector('.guide-search');
+const results = search.querySelector('.search-results');
+const status = document.getElementById('search-status');
+const searchable = sections.flatMap(section => {
+  const targets = Array.from(section.querySelectorAll('h3[id]'));
+  const intro = {target:section.id, title:section.querySelector('h2').textContent, text:section.textContent.toLowerCase()};
+  return [intro, ...targets.map(heading => ({target:heading.id, title:heading.childNodes[0].textContent, text:heading.textContent.toLowerCase()}))];
+});
+search.addEventListener('submit', event => {
+  event.preventDefault(); results.replaceChildren();
+  const query = document.getElementById('guide-query').value.trim().toLowerCase();
+  if (!query) { status.textContent = ''; return; }
+  const matches = searchable.filter(item => item.text.includes(query)).slice(0, 10);
+  status.textContent = matches.length ? `${matches.length} matching sections` : 'No matches. Try another word.';
+  for (const match of matches) {
+    const item = document.createElement('li'), link = document.createElement('a'); link.href = '#' + match.target; link.textContent = match.title;
+    item.append(link); results.append(item);
+  }
 });
 
 const viewerImages = {
