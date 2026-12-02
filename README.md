@@ -14,16 +14,16 @@ interactive tools retain their original language. When updating the English
 page text, update its matching Chinese entry in `i18n.js` as well.
 
 
-The standalone English FISH teaching page lives in `tutorials/fish-calibration/`
-and is linked from the FAST calibration entry on Tools. Its source/data archive
-is a fixed pre-release tutorial snapshot with real Sun17_A_01/M01 inputs. Keep commands,
-expected metrics, download size, and SHA256SUMS synchronized when replacing it;
-do not silently redirect the lesson to a different software version.
+The English FISH tutorial lives in `tutorials/fish-calibration/` and is linked
+from Tools. Installation uses `git clone` from
+https://github.com/Astronlin/NJU_FAST_ISM. Real Sun17_A_01/M01 inputs and scripts
+are bundled in that repository's `examples/minimal_calibration/`. Keep example
+commands and expected dimensions aligned with the package README and provenance.
 
 The FISH tutorial has its own documentation theme in `tutorial.css`, independent
 of the main site's stylesheet. Edit the lesson in `index.html`; `tutorial.js`
 provides code copying, section navigation, page-local search and the screenshot
-switcher. Preserve code-block text and downloadable snapshot hashes when making
+switcher. Preserve command semantics and verify linked files when making
 layout changes. Preview with `python3 -m http.server` from this repository and
 open `/tutorials/fish-calibration/`; no frontend build is required.
 

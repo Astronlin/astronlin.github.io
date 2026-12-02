@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Install FISH and process the real Sun17 example: prepare a session, inspect calibration and baselines, and save a spectral table.">
 <title>FISH quick start | Lingrui Lin</title>
-<link rel="stylesheet" href="tutorial.css?v=20261203-guides-ai">
-<script src="tutorial.js?v=20261203-guides-ai" defer></script>
+<link rel="stylesheet" href="tutorial.css?v=20261203-github">
+<script src="tutorial.js?v=20261203-github" defer></script>
 </head>
 <body id="top" data-guide="quick">
 <a class="skip-link" href="#lesson">Skip to tutorial</a>
@@ -17,7 +17,7 @@
 <div class="docs-layout">
 <aside id="docs-sidebar" class="docs-sidebar" aria-label="Tutorial navigation">
 <a class="sidebar-title" href="#top">FISH tutorial</a>
-<p class="sidebar-version">Sun17_A_01 · 25 Oct 2026 snapshot</p>
+<p class="sidebar-version">Sun17_A_01 · Bundled example</p>
 <nav class="guide-switcher" aria-label="Guide version"><a href="./" aria-current="page">Quick start</a><a href="detailed.html">Detailed guide</a></nav>
 <p class="agent-guide-link"><a href="let_agent_read.md" download>AI guide · 中文 / English</a></p>
 <nav class="contents" aria-label="Table of contents">
@@ -37,7 +37,7 @@
 <div class="search-row"><input id="guide-query" type="search" placeholder="e.g. baseline" autocomplete="off" required><button type="submit">Go</button></div>
 <p id="search-status" class="search-status" role="status"></p><ul class="search-results"></ul>
 </form>
-<a class="sidebar-download" href="downloads/fish-sun17-a01-source-20261025.tar.gz" download>Download source + data</a>
+<a class="sidebar-download" href="https://github.com/Astronlin/NJU_FAST_ISM">GitHub project</a>
 </aside>
 <main id="lesson" class="docs-content">
 <div class="breadcrumb"><a href="../../#tools">Tools</a><span> / FISH tutorial</span></div>
@@ -45,13 +45,13 @@
 <h1>FISH quick start</h1>
 <p>Follow the steps below. For explanations and more options, open the <a class="inline-link" href="detailed.html">detailed guide</a>.</p>
 <p>Use the real Sun17_A_01 / M01 example to calibrate spectra, inspect RFI, subtract baselines and save a spectral table.</p>
-<p class="small">The example contains 32 science integrations and both AA/BB polarizations. Its inputs and measured pointings are included in the download.</p>
+<p class="small">The example contains 32 science integrations and both AA/BB polarizations. Its inputs and measured pointings are included in the repository.</p>
 </section>
 <section id="run" class="lesson-section">
 <h2>1. Install FISH</h2>
-<p><a class="inline-link" href="downloads/fish-sun17-a01-source-20261025.tar.gz" download>Download source and example data (16.19 MiB)</a>. Use Python 3.8 or later with a compatible scientific stack. In a system terminal:</p>
-<pre><code>tar -xzf fish-sun17-a01-source-20261025.tar.gz
-cd fastfish-0.1.0
+<p>Install from the <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM">FISH GitHub repository</a>. Use Git and Python 3.8 or later. In a system terminal:</p>
+<pre><code>git clone https://github.com/Astronlin/NJU_FAST_ISM.git
+cd NJU_FAST_ISM
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[notebook,qt]'</code></pre>
@@ -160,8 +160,8 @@ status</code></pre>
 <p>Set parameters in the viewer and apply them with <strong>Update preview</strong>. For a reported period at the search limit, open <strong>Details…</strong> and inspect the residual.</p>
 </section>
 <footer class="tutorial-footer"><p><a class="inline-link" href="let_agent_read.md" download>let_agent_read.md · Guide for AI assistants · 中英双语</a></p>
-<p><a class="inline-link" href="downloads/interactive-and-command-line-guide.txt" download>Text guide</a> · <a class="inline-link" href="downloads/walkthrough.ipynb" download>Notebook</a> · <a class="inline-link" href="downloads/SHA256SUMS.txt">Checksums</a> · <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM">Project repository</a></p>
-<p>FISH · Lingrui Lin · Guide updated 3 December 2026 · Source/data snapshot: 25 October 2026</p>
+<p><a class="inline-link" href="downloads/interactive-and-command-line-guide.txt" download>Text guide</a> · <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/blob/main/examples/minimal_calibration/walkthrough.ipynb">Notebook in GitHub</a> · <a class="inline-link" href="downloads/SHA256SUMS.txt">Checksums</a> · <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM">Project repository</a></p>
+<p>FISH · Lingrui Lin · Guide updated 3 December 2026 · Example: examples/minimal_calibration/</p>
 </footer>
 </main></div>
 <div class="sr-only" role="status" id="copy-status"></div>

@@ -6,23 +6,23 @@ Languages: 中文 / English
 - 快速上手 / Quick start: https://astronlin.github.io/tutorials/fish-calibration/
 - 详细教程 / Detailed guide: https://astronlin.github.io/tutorials/fish-calibration/detailed.html
 - 软件仓库 / Repository: https://github.com/Astronlin/NJU_FAST_ISM
-- 教学源码与真实数据 / Teaching source and real data: https://astronlin.github.io/tutorials/fish-calibration/downloads/fish-sun17-a01-source-20261025.tar.gz
+- 内置示例（脚本与真实数据） / Bundled example (scripts and real data): https://github.com/Astronlin/NJU_FAST_ISM/tree/main/examples/minimal_calibration
 
 ## 1. 先确认任务与版本 / Establish the task and version
 
-中文：先确认用户要运行教学示例，还是处理自己的完整观测。记录软件位置、Python 环境、输入目录、Tcal 温标、输出目录和已完成阶段。优先阅读当前安装版本的 `README.md`、`pyproject.toml`、`src/README.md`，再查看 `fish --help` 和 FISH 中的 `help`。教学下载固定为 2026-10-25 快照；完整项目按实际安装版本的命令和参数执行。
+中文：先确认用户要运行教学示例，还是处理自己的完整观测。记录软件位置、Python 环境、输入目录、Tcal 温标、输出目录和已完成阶段。优先阅读当前安装版本的 `README.md`、`pyproject.toml`、`src/README.md`，再查看 `fish --help` 和 FISH 中的 `help`。示例脚本和真实数据位于仓库的 `examples/minimal_calibration/`。记录所用 Git commit，并按该版本的命令和参数执行。
 
-English: Establish whether the user wants the teaching example or a full observation reduction. Record the software location, Python environment, inputs, Tcal reference, workspace and completed stages. Read the installed version's `README.md`, `pyproject.toml` and `src/README.md`, then inspect `fish --help` and `help` inside FISH. The teaching download is a fixed 2026-10-25 snapshot; use the installed version's commands and parameters for full projects.
+English: Establish whether the user wants the teaching example or a full observation reduction. Record the software location, Python environment, inputs, Tcal reference, workspace and completed stages. Read the installed version's `README.md`, `pyproject.toml` and `src/README.md`, then inspect `fish --help` and `help` inside FISH. The scripts and real data are included under `examples/minimal_calibration/` in the repository. Record the Git commit and use that version's commands and parameters.
 
 ## 2. 教学示例 / Teaching example
 
-中文：示例为真实 Sun17_A_01 / M01 数据，含 32 个 SCI 积分、AA/BB、已提取 CAL、Tcal 和测得的指向及 LSRK 因子。运行到重采样光谱表；立方体网格化使用更大的扫描数据。以下命令从下载目录开始，在系统终端执行。
+中文：示例为真实 Sun17_A_01 / M01 数据，含 32 个 SCI 积分、AA/BB、已提取 CAL、Tcal 和测得的指向及 LSRK 因子。运行到重采样光谱表；立方体网格化使用更大的扫描数据。以下命令在系统终端克隆仓库、安装并运行内置示例。
 
-English: The real Sun17_A_01 / M01 example includes 32 SCI integrations, AA/BB, extracted CAL, Tcal, measured pointings and LSRK factors. It produces a resampled spectral table; spatial gridding uses a larger scan dataset. Start in the download folder and run these commands in the system terminal.
+English: The real Sun17_A_01 / M01 example includes 32 SCI integrations, AA/BB, extracted CAL, Tcal, measured pointings and LSRK factors. It produces a resampled spectral table; spatial gridding uses a larger scan dataset. Clone the repository, install FISH and run its bundled example in the system terminal.
 
 ```bash
-tar -xzf fish-sun17-a01-source-20261025.tar.gz
-cd fastfish-0.1.0
+git clone https://github.com/Astronlin/NJU_FAST_ISM.git
+cd NJU_FAST_ISM
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[notebook,qt]'
@@ -56,9 +56,9 @@ English: Gather raw pulsar-backend PSRFITS, narrow-band SCI, matching feed telem
   fish_runs/                      # Sessions and products
 ```
 
-中文：若安装版本提供 `fish-extract-cal`，先查看帮助和提取计划，再执行批量提取。其他版本按其 README 中的提取入口处理。教学快照自带已提取的 CAL。
+中文：若安装版本提供 `fish-extract-cal`，先查看帮助和提取计划，再执行批量提取。其他版本按其 README 中的提取入口处理。仓库内置示例自带已提取的 CAL。
 
-English: When the installed version provides `fish-extract-cal`, inspect its help and extraction plan, then run batch extraction. For other versions, follow the extraction entry point documented in their README. The teaching snapshot includes extracted CAL.
+English: When the installed version provides `fish-extract-cal`, inspect its help and extraction plan, then run batch extraction. For other versions, follow the extraction entry point documented in their README. The bundled example includes extracted CAL.
 
 ```bash
 fish-extract-cal --help
