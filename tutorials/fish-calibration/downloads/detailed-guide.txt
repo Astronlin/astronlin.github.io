@@ -9,6 +9,7 @@ Process your own scans
 Run the Sun17 example
 
 Quick start
+中文指南
 
 Install or update FISH
 
