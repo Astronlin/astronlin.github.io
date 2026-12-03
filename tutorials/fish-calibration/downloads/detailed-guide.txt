@@ -2,11 +2,11 @@ Tools / FISH spectral workflow
 
 FISH detailed guide
 
-Work through the bundled Sun17 example in Qt or at the FISH prompt. Build a FITS cube, then use the full-observation walkthrough for your own scans.
+Process your own FAST observations from CAL and SCI files to a validated FITS cube. The bundled Sun17 data provide a small example you can run in Qt or at the FISH prompt.
 
-Run the example
+Process your own scans
 
-Build a cube
+Run the Sun17 example
 
 Quick start
 
@@ -45,6 +45,105 @@ git pull --ff-only
 source .fish-venv/bin/activate
 python -m pip install -e '.[qt]'
 
+Choose your data
+
+Your own FAST scans
+
+Prepare the SCI files, CAL, Tcal and feed telemetry for your observation. Open the scan-to-cube workflow.
+
+Bundled Sun17 example
+
+Start with the supplied data and pointings. Follow the Qt walkthrough or the FISH command sequence.
+
+Download the detailed guide as plain text.
+
+Process your own scans
+
+Select scans that cover your target on the sky. Follow the steps below to prepare your observation, process the spectra and grid a FITS cube.
+
+1. Prepare CAL, science spectra and pointings
+
+Place your narrow-band SCI files under org_spec/ and the matching telemetry under feed_info/. If you are starting from raw pulsar-backend PSRFITS, run these commands in a system terminal to check the extraction plan and create org_cal/:
+
+fish-extract-cal /data/PROJECT/raw_psr --project /data/PROJECT --dry-run
+fish-extract-cal /data/PROJECT/raw_psr --project /data/PROJECT
+
+Start fish --viewer qt in a system terminal, or use fish --viewer none on a headless host. At the FISH prompt, replace the example paths and pattern with your actual project and scan selection:
+
+project /data/PROJECT
+file in org_spec/SCAN/DATE/*_N_*.fits --run-root /data/PROJECT/fish_runs/run01
+list
+
+In the same FISH session, set your Tcal file, worker limits and map frame before computing pointings. The example uses ICRS coordinates. Use set coordinate_frame galactic for Galactic coordinates.
+
+set tcal_path "/opt/FISH/Tcal/observation.fits"
+set workers 4
+set io_workers 4
+set pointing_workers 4
+set coordinate_frame icrs
+settings
+go where
+
+2. Adjust the settings
+
+settings shows the current values. Use set KEY VALUE before batch processing. The following values are a starting point. Adjust them after inspecting the footprint, calibration and baseline fits.
+
+set n_t_cal 10
+set n_t_apply 10
+set protect_kms 250
+set n_b 2
+set velocity_range_kms [-250,250]
+settings
+
+The viewer's Apply settings also saves session settings. After a change, use status to see which stage products match the active settings.
+
+3. Save the spectral table and grid it
+
+Run each stage at the FISH prompt. Continue after wait reports completion. If you already have a completed table for this selection and these settings, start at xy_map run --validate.
+
+tsyscal run
+wait
+applycal run
+wait
+baseline run
+wait
+table run
+wait
+xy_map run --validate
+wait
+status
+xy_map
+
+table run puts the baseline-subtracted spectra on a common LSRK grid. xy_map run --validate uses the spectra and pointings to grid the scans, combine them by spatial weight and check selected channels against direct gridding. xy_map prints the active cube directory, typically under fish_runs/run01/stages/cube/.
+
+4. Choose the output cell size
+
+To make a cube with 0.5 arcmin (30 arcsec) spatial pixels, run these commands after the spectral table is ready:
+
+xy_map run --validate --cell-arcmin 0.5
+wait
+xy_map
+
+FISH builds a new spatial WCS from the saved pointings and reuses the compatible spectral table. Cubes with different cell sizes have separate output directories. Omitting the option uses the original spatial grid, including any custom boundaries. The Gaussian gridding kernel retains its 1.5 arcmin FWHM.
+
+5. Inspect the FITS products
+
+File  What to inspect
+
+*_cube.fits  Science cube. Use its FITS WCS to inspect channel maps and spectra at fixed sky positions.
+
+coverage.fits  Two-dimensional spatial weight map. Check the footprint and identify low-weight edges or gaps. Uncovered cube voxels are NaN.
+
+rfi_contribution_fraction.fits  Weighted contribution of samples flagged as candidate RFI in each voxel. Use it to identify regions that need inspection.
+
+baseline_sensitivity.fits  Baseline fit-window sensitivity where available. When produced, baseline_sensitivity_missing_fraction.fits records the weighted fraction with an unavailable estimate.
+
+summary.json  Cube shape in (spectral channels, y, x) order, processed spectrum count and scan count.
+
+validation.json  Check passed: true, the maximum and RMS direct-versus-merged differences in kelvin, and the finite voxel fraction.
+
+Expect Complete: cube and a passing validation report. If validation fails, use status to locate the job log and check the reported discrepancy. The numerical check measures gridding consistency on sampled channels. Use channel maps, coverage and spectra to assess baseline quality, calibration and interference.
+
 Sun17_A_01 input dataset
 
 The example contains actual Sun17_A_01 observations from 10 October 2021: M01, 32 consecutive science integrations, and both auto-polarizations. Original zero-based SCI rows 1040–1071 are retained from N_0001. The native band keeps all 65,536 channels over 31.25 MHz.
@@ -71,35 +170,9 @@ Original basenames and slices, midpoint ranges, exact sizes, SHA256 hashes, and 
 
 Data volume. The three FITS files total 17,182,080 bytes (16.39 MiB). All 19 beams of Sun17_A_01 would require 82,037,318,400 bytes of narrow-band SCI and 10,288,290,240 bytes of extracted CAL; the whole scan is unnecessary for this calibration example.
 
-Start here / choose your route
+Open the example in Qt
 
-Two ways to work through the same data
-
-Download this operating guide as plain text.
-
-Complete installation above first. All operating-system commands below are entered in a normal terminal, from the NJU_FAST_ISM repository folder with its Python environment activated. Commands labelled FISH prompt are entered after starting fish; do not paste them into Bash, Zsh, or the unrelated fish operating-system shell. Do not type the printed fish> prompt itself.
-
-Route A · inspect, then process
-
-Recommended for your first attempt. Prepare an empty session, inspect every stage in the Qt viewer, apply your settings, then save the processing stages and cube.
-
-Follow the viewer walkthrough and the control reference, then save from the command line.
-
-Route B · command line
-
-Prepare the same session and run each processing stage from the FISH prompt. A display is optional. Read its status, settings and saved table. Open Qt later if a display is available.
-
-Follow the command-line walkthrough.
-
-One session, one set of settings. Use one output directory throughout your chosen route. The examples below use ~/fish-suna01-session. Use a fresh directory for a new session. Original inputs remain in the cloned repository, so keep that package at the same location while using its session.
-
-Prepare inputs & pointings→Inspect / adjust→Reference→Calibration + RFI→Baseline→Spectral table→Cube
-
-This example starts with extracted ON/OFF data. It does not demonstrate extraction from raw PSR files. Its real pointings and LSRK factors are already supplied; it does not recalculate telemetry. These choices keep the dataset small while exercising calibration through gridding.
-
-Interactive workflow with the Qt viewer
-
-Use the bundled Sun17 example to run the actual FISH desktop viewer on your own computer. For the detailed click-by-click instructions, see the viewer operating reference. The overview below creates a session with 32 real spectra and their measured sky positions; no connection to the original data server is required. The screenshots follow the example from temperature reference through the cube channel preview.
+Use the bundled Sun17 example to run the actual FISH desktop viewer on your own computer. For the detailed click-by-click instructions, see the viewer operating reference. The bundled data include 32 real spectra and their measured sky positions. The screenshots follow the example from temperature reference through the cube channel preview.
 
 Tsys calibrationApply calibrationBaseline
 Processing workflow
@@ -110,7 +183,7 @@ Tsys calibration. The orange line marks the selected SCI integration.
 
 Click a position in the footprint to move the time marker. Adjust smoothing in Processing workflow.
 
-1. Install and open the bundled example
+Start the viewer and open the example
 
 From the NJU_FAST_ISM repository directory, in the same Python environment used above:
 
@@ -123,71 +196,20 @@ tsyscal
 
 Run the viewer on a machine with a desktop display; a headless Linux server needs a configured desktop/display session. The preparation command requires a new empty output directory and keeps the bundled inputs intact. To reopen a session and retain your edits, run fish-viewer --session-state "$HOME/fish-suna01-session/fish_session.json". In the viewer, raw rows 0–31 refer to this compact extract and correspond to original Sun17 SCI rows 1040–1071.
 
-2. Inspect the temperature reference
+Continue with Preview and adjust each stage to inspect an integration and save each result.
 
-Select Tsys calibration in the Stage menu. Click one of the 32 points in the footprint; Previous / Next also changes the selected spectrum.
-In Processing workflow → Tsys calibration, keep Tpsr smoothing = 10, change ON−OFF smoothing from 10 to 5, then click Apply settings. Compare the reference curves. This first filter changes the ON−OFF used to derive Tpsr.
-Restore ON−OFF smoothing to 10, change Tpsr smoothing to 5 and update again. This second filter acts on Tpsr before matching SCI timestamps. The two changes need not have identical effects.
-Use smoothing windows from 1 to 10 for this teaching session. Restore both values to 10 for the default result.
+Preview and adjust each stage in Qt
 
-3. Inspect calibrated spectra
+With the session open, use Stage to switch previews and Processing workflow to edit parameters and run stages. The selection line identifies the scan, beam and zero-based row.
 
-Choose Apply calibration. The upper plot is raw SCI counts; the lower plot is temperature in K for the same observation. No baseline has yet been subtracted.
-Switch between AA and BB. Compare their gain-calibrated spectra; do not expect the backend counts or bandpass to be identical.
-Use Z for horizontal zoom, Shift+Z for both axes, B for the previous view, F for full extent, and Escape to cancel selection. For exact limits, use View → Plot ranges….
-Open View → Display tools to switch between centered steps and lines, or adjust display averaging. These settings affect drawing, not the calibration arrays.
+1. Select an integration
 
-4. Try baseline and spectral-output previews
-
-Choose Baseline. Inspect the observed spectrum, fitted components and residual. The initial list contains sin/cos plus a local degree-1 polynomial. Each component fits and applies only within its listed range; protected H I and detected RFI do not anchor the fit.
-In Processing workflow → Baseline, use + Add component, choose a function and range, then Apply settings. Change one parameter at a time. If a period reaches its search limit, open Details… and inspect the residual rather than assuming the fit is correct.
-Choose Table. In the workflow’s Table page, set rebinning n_b or the Gaussian target n_g, and the output velocity limits. Update the preview. Select a region on the footprint with R (rectangle) or P (polygon), then use Region mean to inspect its mean spectrum.
-
-What the bundled example supports. All 32 positions, midpoint times and LSRK frequency factors are real values saved from the verified Sun17 reduction. No sky coordinates are invented. The desktop viewer and complete workflow use these LSRK factors. The saved inputs are sufficient to generate the example cube. Its 32 positions span one short beam track and are suited to gridding practice and channel inspection.
-
-5. Save the processing stages with your chosen settings
-
-After applying settings in Qt, return to the FISH prompt that opened the viewer. If you reopened FISH, first run restore ~/fish-suna01-session/fish_session.json.
-
-tsyscal run
-wait
-applycal run
-wait
-baseline run
-wait
-table run
-wait
-xy_map run --validate
-wait
-xy_map
-
-Run the commands one stage at a time and inspect any failure before proceeding. These commands process the compact dataset itself. Run commands… copies the full sequence. If editing settings in the terminal while the viewer is open, refresh the viewer before making further edits. Different settings receive different stage fingerprints; previous results are retained.
-
-For your own scan data, follow Build a FITS cube for project setup and the complete run sequence.
-
-Interactive tool / detailed operating reference
-
-How to operate the viewer at each step
-
-The window is a working preview of the selected spectrum, not a browser simulation. Use the Stage menu to switch pages or Next step → to advance. In a spectrum page, the footprint is on the left and spectra are on the right. The selection line identifies scan, beam and zero-based row. Wait for Ready before requesting another calculation.
-
-1. Open a fresh session and check the footprint
-
-Normal terminal:
-
-fish --viewer qt
-
-At the FISH prompt, create the session and preview its temperature reference:
-
-example ~/fish-suna01-session
-tsyscal
-
-Check that Stage = Footprint. This example contains only 32 positions from M01, so the map is a short track, not a two-dimensional survey.
+Choose Footprint in the Stage menu. This example contains only 32 positions from M01, so the map is a short track, not a two-dimensional survey.
 Choose Tsys calibration. Click a point on the map, or use Previous / Next. Confirm the selection line changes. Row 0 corresponds to original SCI row 1040; row 31 corresponds to original row 1071.
 To select another spectrum later, click a pointing again. Selecting it updates the requested preview; it does not discard other loaded spectra or change the batch selection.
 Keep the same session open for the remaining steps. To reopen the viewer, run fish-viewer --session-state "$HOME/fish-suna01-session/fish_session.json" in a system terminal.
 
-2. Understand the main controls before changing science settings
+2. Use the processing controls
 
 Control  What to do  What it changes
 
@@ -207,7 +229,7 @@ How to confirm an edit: click Apply settings in Processing workflow and inspect 
 
 3. Tsys calibration: choose the two time filters
 
-Use the Tsys calibration page. The upper plot compares raw and filtered Tpsr; the lower plot displays filtered Tpsr separately. These frequency summaries are diagnostics, not a replacement for the channel-dependent reference.
+Use the Tsys calibration page. The orange line marks the selected SCI midpoint. The upper plot compares raw and filtered Tpsr; the lower plot displays filtered Tpsr separately. These frequency summaries are diagnostics, not a replacement for the channel-dependent reference.
 Start with ON−OFF smoothing = 10 and Tpsr smoothing = 10. The first smooths the increment used to calculate Tpsr; the second smooths Tpsr before matching science times. Neither averages SCI timestamps together.
 Change only ON−OFF smoothing to 5, update and inspect AA/BB. Then restore it to 10. Change only Tpsr smoothing to 5 and compare. Restore both to 10 before reproducing the supplied default result.
 Values 1–10 are supported by this extract; 1 disables that time filter. Larger values need additional CAL context. Do not bypass the context check.
@@ -241,7 +263,11 @@ For a comparison, select gaussian and set n_g, the target final Gaussian FWHM in
 To preview a spatial-selection mean, place the mouse over the footprint, press R or P, adjust the rectangle/polygon using its handles, and click Region mean. This is a preview limited to at most 128 spectra, with no gridding. It does not redefine which spectra a later stage run processes.
 Return to the default settings if reproducing the default example. Click Apply settings and continue to the command-line saving steps below.
 
-7. Zoom, vertical ranges and plotting style
+7. Save each stage
+
+In Processing workflow, run Tsys calibration, Apply calibration, Baseline and Table in order. Wait for each stage to complete. After Save spectral table, continue to Build a cube. To run the saved settings from a terminal, follow Save each stage from FISH.
+
+8. Zoom, vertical ranges and plotting style
 
 Click the plotting canvas to give it keyboard focus, then place the pointer over the panel you want to control. Typing in a numeric field does not invoke plot shortcuts. Free dragging and wheel navigation are disabled intentionally.
 
@@ -263,11 +289,9 @@ Read cursor / help  V / H  Reports cursor coordinates in the status bar / opens 
 
 Close the viewer  E / Q with canvas focus, or close the window.  Closes the viewer; terminal/background reduction jobs continue.
 
-Command line / complete step-by-step route
+Save each stage from the FISH prompt
 
-Run each spectral stage from the FISH prompt
-
-This route uses the same real data, production functions and settings as the viewer. The compact example needs no original data-server access. Start from the package root in the activated environment. For a first run, keep the defaults below; parameter experiments can use a second, fresh workspace.
+Use the bundled Sun17 data from the package root in the activated environment. If you opened the example in Qt, keep the same session or restore it before running these commands.
 
 Step 1 · open the example in FISH
 
@@ -354,77 +378,6 @@ status
 
 Expected: Complete: resample, with a root-level table_manifest.json. The default disk-backed table has 32 rows × 2,485 channels. Each row is one selected timestamp; its spectrum has been baseline-subtracted, Doppler-aligned and resampled. Continue with the example cube.
 
-Step 7 · save your session and leave safely
-
-save ~/fish-suna01-session/my-settings.json
-exit
-
-The session JSON stores paths and parameters, not a self-contained data archive. A saved copy still points to the same workspace and input files; it is not a new isolated reduction. To continue, start FISH again and restore ~/fish-suna01-session/my-settings.json. Reopen Qt with fish-viewer --session-state "$HOME/fish-suna01-session/fish_session.json" for the original session, or use the saved settings path to open that snapshot. Keep one active settings file while alternating terminal and viewer edits.
-
-Step 8 · read the saved spectral table
-
-Python: read product paths through the manifest instead of guessing fingerprinted folder names.
-
-from pathlib import Path
-import json
-import numpy as np
-
-root = Path.home() / "fish-suna01-session"
-manifest = json.loads((root / "table_manifest.json").read_text())
-records = json.loads(Path(manifest["processed"]).read_text())
-product = records[0]["products"][0]
-spectra = np.load(product["data"], mmap_mode="r")
-frequency_ghz = np.asarray(manifest["frequency_ghz"])
-print(spectra.shape)                 # default: (32, 2485)
-print(np.isfinite(spectra).all())     # default: True
-
-Optional · run a reproducible command file
-
-Create a plain-text file called sun17-example.fish, containing FISH commands, not operating-system commands. This file assumes the prepared session already exists:
-
-# Run against the existing prepared session.
-restore ~/fish-suna01-session/fish_session.json
-set n_t_cal 10
-set n_t_apply 10
-set protect_kms 250
-set baseline_exclusions_kms []
-set baseline_components [{"function":"sincos","range_kms":null,"period_MHz":null},{"function":"polynomial","degree":1,"range_kms":[-1500,1500]}]
-set spectral_mode rebin
-set n_b 2
-set velocity_range_kms [-250,250]
-tsyscal run
-wait
-applycal run
-wait
-baseline run
-wait
-table run
-wait
-status
-exit
-
-Normal terminal:
-
-fish --viewer none --execute sun17-example.fish
-
-The command-file reader stops on a reported command error. Read the printed output and stage log; do not remove wait commands or launch another run into the same workspace.
-
-What must be rerun after a setting change?
-
-Changed setting  Stages to complete with the new settings
-
-ON−OFF / Tpsr filters, or calibration/RFI catalogue  Start with tsyscal run, then calibration, baseline and table, checking each stage. Compatible checkpoints may be reused.
-
-Baseline functions, protected range or extra exclusions  Ensure the required upstream checkpoints exist for the current settings; run baseline and table. If FISH requests a missing dependency, complete the requested upstream stage first.
-
-Rebin/Gaussian choice or output velocity range  Regenerate Table using compatible upstream products; follow any dependency message.
-
-Cube cell size  Rerun xy_map run --validate --cell-arcmin 0.5 with the desired cell size. FISH reuses the compatible table and saved pointings.
-
-Plot style, display averaging, colors or zoom  No processing rerun. These are drawing controls.
-
-Fingerprints determine product compatibility. The current settings can point to a different stage directory even though older products remain on disk. Use status after an edit; do not rename old products to make a dependency appear satisfied.
-
 Build a cube
 
 Use the same session after the spectral table completes. The cube uses the example’s measured sky positions and the default 0.5 arcmin cells.
@@ -444,151 +397,6 @@ xy_map
 Open the directory printed by xy_map. Inspect Sun17_A_01_M01_teaching_cube.fits and coverage.fits, and check passed: true in validation.json. You can also use --cell-arcmin SIZE to choose a different pixel size.
 
 Coverage. All 32 integrations are from one short M01 beam track. Use the cube to learn gridding, numerical validation and channel inspection. The kernel spreads weight around the track, so the visible footprint does not represent independent two-dimensional sky coverage.
-
-Build a FITS cube from a full observation
-
-Use a scan selection with pointings that cover your target on the sky. For the included Sun17 track, start with the example cube. Use this section to prepare and grid your own observation.
-
-1. Prepare CAL, science spectra and pointings
-
-Place your narrow-band SCI files under org_spec/ and the matching telemetry under feed_info/. If you are starting from raw pulsar-backend PSRFITS, run these commands in a system terminal to check the extraction plan and create org_cal/:
-
-fish-extract-cal /data/PROJECT/raw_psr --project /data/PROJECT --dry-run
-fish-extract-cal /data/PROJECT/raw_psr --project /data/PROJECT
-
-Start fish --viewer qt in a system terminal, or use fish --viewer none on a headless host. At the FISH prompt, replace the example paths and pattern with your actual project and scan selection:
-
-project /data/PROJECT
-file in org_spec/SCAN/DATE/*_N_*.fits --run-root /data/PROJECT/fish_runs/run01
-list
-
-In the same FISH session, set your Tcal file, worker limits and map frame before computing pointings. The example uses ICRS coordinates. Use set coordinate_frame galactic for Galactic coordinates.
-
-set tcal_path "/opt/FISH/Tcal/observation.fits"
-set workers 4
-set io_workers 4
-set pointing_workers 4
-set coordinate_frame icrs
-settings
-go where
-
-Adjust the defaults for this run
-
-settings shows the current values. Use set KEY VALUE before batch processing. The following values are a starting point. Adjust them after inspecting the footprint, calibration and baseline fits.
-
-set n_t_cal 10
-set n_t_apply 10
-set protect_kms 250
-set n_b 2
-set velocity_range_kms [-250,250]
-settings
-
-The viewer's Apply settings also saves session settings. After a change, use status to see which stage products match the active settings.
-
-2. Save the spectral table and grid it
-
-Run each stage at the FISH prompt. Continue after wait reports completion. If you already have a completed table for this selection and these settings, start at xy_map run --validate.
-
-tsyscal run
-wait
-applycal run
-wait
-baseline run
-wait
-table run
-wait
-xy_map run --validate
-wait
-status
-xy_map
-
-table run puts the baseline-subtracted spectra on a common LSRK grid. xy_map run --validate uses the spectra and pointings to grid the scans, combine them by spatial weight and check selected channels against direct gridding. xy_map prints the active cube directory, typically under fish_runs/run01/stages/cube/.
-
-Choose the output cell size
-
-To make a cube with 0.5 arcmin (30 arcsec) spatial pixels, run these commands after the spectral table is ready:
-
-xy_map run --validate --cell-arcmin 0.5
-wait
-xy_map
-
-FISH builds a new spatial WCS from the saved pointings and reuses the compatible spectral table. Cubes with different cell sizes have separate output directories. Omitting the option uses the original spatial grid, including any custom boundaries. The Gaussian gridding kernel retains its 1.5 arcmin FWHM.
-
-3. Find and check the FITS products
-
-File  What to inspect
-
-*_cube.fits  Science cube. Use its FITS WCS to inspect channel maps and spectra at fixed sky positions.
-
-coverage.fits  Two-dimensional spatial weight map. Check the footprint and identify low-weight edges or gaps. Uncovered cube voxels are NaN.
-
-rfi_contribution_fraction.fits  Weighted contribution of samples flagged as candidate RFI in each voxel. Use it to identify regions that need inspection.
-
-baseline_sensitivity.fits  Baseline fit-window sensitivity where available. When produced, baseline_sensitivity_missing_fraction.fits records the weighted fraction with an unavailable estimate.
-
-summary.json  Cube shape in (spectral channels, y, x) order, processed spectrum count and scan count.
-
-validation.json  Check passed: true, the maximum and RMS direct-versus-merged differences in kelvin, and the finite voxel fraction.
-
-Expect Complete: cube and a passing validation report. If validation fails, use status to locate the job log and check the reported discrepancy. The numerical check measures gridding consistency on sampled channels. Use channel maps, coverage and spectra to assess baseline quality, calibration and interference.
-
-Troubleshooting / check before continuing
-
-Common problems and recovery
-
-Installation fails while building cygrid
-
-If pip ends with Could not build wheels for cygrid, look earlier in the output for the first compiler error. When a wheel matching your Python version and architecture is unavailable, pip builds cygrid from source. The macOS wheels for cygrid 2.0.4 on PyPI target Intel Macs. A source build on Apple Silicon needs a C/C++ toolchain with OpenMP support.
-
-If Apple Clang rejects -fopenmp, use Homebrew LLVM and libomp. For example, after installing them with brew install llvm libomp, run these commands from the FISH repository root:
-
-source .fish-venv/bin/activate
-llvm_dir=$(brew --prefix llvm)
-omp_dir=$(brew --prefix libomp)
-CC="$llvm_dir/bin/clang" CXX="$llvm_dir/bin/clang++" \
-CPPFLAGS="-I$omp_dir/include" LDFLAGS="-L$omp_dir/lib" \
-python -m pip install 'numpy<2' -e '.[qt]'
-python -c 'import cygrid; print(cygrid.__version__)'
-
-The cygrid 2.0.4 source build uses NumPy 1.x headers. Keep NumPy below 2 in this environment to avoid a binary compatibility error on import.
-
-If MacPorts GCC reports quick_exit or at_quick_exit errors in libc++ headers, use the LLVM commands above. If the build still fails, include the first compiler error and a few surrounding lines when reporting the problem. See the cygrid installation guide and cygrid 2.0.4 wheel list.
-
-Symptom  Check and next action
-
-fish or fish-viewer is not found / wrong fish program starts  Activate the Python environment where this source was installed. FISH is this package’s executable; an unrelated operating-system fish shell may also exist. From the package root, python -m fastfish.commands.shell --viewer qt explicitly starts the package prompt.
-
-Qt cannot connect to a display  Use a desktop session for Qt. On a headless host run fish --viewer none for processing, or use the remote-viewer route below. Installing Qt alone does not create a display.
-
-Output directory is not empty  Reopen its existing fish_session.json; do not prepare again. For an independent experiment, choose a new output directory.
-
-A file is missing after moving the package  Sessions contain paths to package inputs. Restore the original location or prepare a new session from the new package location. Copying only fish_session.json does not copy SCI/CAL/Tcal.
-
-Build cube unavailable  Open the example or an observation with saved pointings, complete the spectral table, and use the current FISH checkout.
-
-Keyboard shortcuts or vertical zoom seem inactive  Click the canvas and hover the target panel. Use Shift+Z for both axes, or View → Plot ranges. Z alone intentionally preserves spectral Y limits. Escape cancels an armed zoom; B undoes a completed view change.
-
-Period at search limit  Read Details and inspect residuals in both polarizations. Compare justified ranges/functions; widening a bound without evidence is not a quality check.
-
-No red RFI bands  Read the detection count and catalogue/profile. Entries are search priors, not guaranteed contamination. Inspect the observed band; zero detections does not prove every spike is astrophysical.
-
-Need smoothing above 10 timestamps  The compact CAL extract lacks the required context. Use a larger real CAL selection; do not disable the support guard.
-
-Complete upstream stage first  Current settings do not have a compatible dependency checkpoint. Run the named upstream stage, wait and check status, then continue downstream.
-
-Stage stopped or failed  Read the exact job log path in the message. Inspect the last traceback and scheduler status. A stopped process is not completion. Preserve the log and resolve the actual error before starting the next stage.
-
-Want progress without stopping the job  Use status or a bounded wait. Ctrl+C during wait returns to the prompt and leaves processing running. Closing the viewer or leaving FISH does not mean the science job was stopped. Use stop only when you intend to terminate the owned active job.
-
-Using the same viewer with server data
-
-The bundled example runs locally. For a remote session, prepare it on the data host. Use the absolute path to its session JSON and the active FISH source directory on that host. With the package and Qt installed on your desktop and working SSH access, the general form is:
-
-fish-viewer --remote USER@HOST \
-  --remote-source /absolute/server/package/src \
-  --session-state /absolute/server/workspace/fish_session.json
-
-The worker reads spectra on the server using its system /usr/bin/python3. The desktop draws the plots. On the data host, use the Python environment that launches FISH to print the active source directory with python -c 'from pathlib import Path; import fastfish; print(Path(fastfish.__file__).resolve().parents[1])'. The session and catalogue paths refer to the server; local Browse is unavailable for a remote catalogue. Use compatible package versions on both hosts. This does not copy an observation onto the desktop and does not create SSH access. Run processing commands in FISH on the data host, not against server paths in a local FISH prompt.
 
 Calibration procedure
 
@@ -713,6 +521,81 @@ Reference quality. A few nonpositive Tpsr values occur at 1420.28808594 MHz (abo
 
 Real-data repeatability does not establish the true astronomical spectrum or absolute calibration accuracy. The calibration diagnostic plots native frequency as topocentric velocity. The baseline plots, viewer and final spectral table use the bundled real LSRK factors. Baseline and RFI quality still require scientific assessment.
 
+Sessions and reruns
+
+Save or reopen a session
+
+save ~/fish-suna01-session/my-settings.json
+exit
+
+The session JSON stores paths and parameters, not a self-contained data archive. A saved copy still points to the same workspace and input files; it is not a new isolated reduction. To continue, start FISH again and restore ~/fish-suna01-session/my-settings.json. Reopen Qt with fish-viewer --session-state "$HOME/fish-suna01-session/fish_session.json" for the original session, or use the saved settings path to open that snapshot. Keep one active settings file while alternating terminal and viewer edits.
+
+Read the saved spectral table
+
+Python: read product paths through the manifest instead of guessing fingerprinted folder names.
+
+from pathlib import Path
+import json
+import numpy as np
+
+root = Path.home() / "fish-suna01-session"
+manifest = json.loads((root / "table_manifest.json").read_text())
+records = json.loads(Path(manifest["processed"]).read_text())
+product = records[0]["products"][0]
+spectra = np.load(product["data"], mmap_mode="r")
+frequency_ghz = np.asarray(manifest["frequency_ghz"])
+print(spectra.shape)                 # default: (32, 2485)
+print(np.isfinite(spectra).all())     # default: True
+
+Run a command file
+
+Create a plain-text file called sun17-example.fish, containing FISH commands, not operating-system commands. This file assumes the prepared session already exists:
+
+# Run against the existing prepared session.
+restore ~/fish-suna01-session/fish_session.json
+set n_t_cal 10
+set n_t_apply 10
+set protect_kms 250
+set baseline_exclusions_kms []
+set baseline_components [{"function":"sincos","range_kms":null,"period_MHz":null},{"function":"polynomial","degree":1,"range_kms":[-1500,1500]}]
+set spectral_mode rebin
+set n_b 2
+set velocity_range_kms [-250,250]
+tsyscal run
+wait
+applycal run
+wait
+baseline run
+wait
+table run
+wait
+xy_map run --validate
+wait
+xy_map
+exit
+
+Normal terminal:
+
+fish --viewer none --execute sun17-example.fish
+
+The command-file reader stops on a reported command error. Read the printed output and stage log; do not remove wait commands or launch another run into the same workspace.
+
+What must be rerun after a setting change?
+
+Changed setting  Stages to complete with the new settings
+
+ON−OFF / Tpsr filters, or calibration/RFI catalogue  Start with tsyscal run, then calibration, baseline, table and cube, checking each stage. Compatible checkpoints may be reused.
+
+Baseline functions, protected range or extra exclusions  Ensure the required upstream checkpoints exist for the current settings; run baseline, table and cube. If FISH requests a missing dependency, complete the requested upstream stage first.
+
+Rebin/Gaussian choice or output velocity range  Regenerate Table using compatible upstream products, then rebuild the cube.
+
+Cube cell size  Rerun xy_map run --validate --cell-arcmin 0.5 with the desired cell size. FISH reuses the compatible table and saved pointings.
+
+Plot style, display averaging, colors or zoom  No processing rerun. These are drawing controls.
+
+Fingerprints determine product compatibility. The current settings can point to a different stage directory even though older products remain on disk. Use status after an edit; do not rename old products to make a dependency appear satisfied.
+
 Parameter tests and code modification
 
 What you can customize
@@ -743,6 +626,64 @@ The compact extract supports time-filter windows from 1 to 10. Larger windows ne
 Scope of the full reduction workflow
 
 Real reductions add input convention and reference-quality checks, observed RFI detection, consistent pointing/time/Doppler calculations, configurable baseline components, spectral resampling, and spatial gridding. This example demonstrates spectral processing and gridding along one short beam track. Scientific maps and their quality assessment require observations covering the target field. Native channel spacing is not a measurement of the instrumental line-spread function.
+
+Troubleshooting / check before continuing
+
+Common problems and recovery
+
+Installation fails while building cygrid
+
+If pip ends with Could not build wheels for cygrid, look earlier in the output for the first compiler error. When a wheel matching your Python version and architecture is unavailable, pip builds cygrid from source. The macOS wheels for cygrid 2.0.4 on PyPI target Intel Macs. A source build on Apple Silicon needs a C/C++ toolchain with OpenMP support.
+
+If Apple Clang rejects -fopenmp, use Homebrew LLVM and libomp. For example, after installing them with brew install llvm libomp, run these commands from the FISH repository root:
+
+source .fish-venv/bin/activate
+llvm_dir=$(brew --prefix llvm)
+omp_dir=$(brew --prefix libomp)
+CC="$llvm_dir/bin/clang" CXX="$llvm_dir/bin/clang++" \
+CPPFLAGS="-I$omp_dir/include" LDFLAGS="-L$omp_dir/lib" \
+python -m pip install 'numpy<2' -e '.[qt]'
+python -c 'import cygrid; print(cygrid.__version__)'
+
+The cygrid 2.0.4 source build uses NumPy 1.x headers. Keep NumPy below 2 in this environment to avoid a binary compatibility error on import.
+
+If MacPorts GCC reports quick_exit or at_quick_exit errors in libc++ headers, use the LLVM commands above. If the build still fails, include the first compiler error and a few surrounding lines when reporting the problem. See the cygrid installation guide and cygrid 2.0.4 wheel list.
+
+Symptom  Check and next action
+
+fish or fish-viewer is not found / wrong fish program starts  Activate the Python environment where this source was installed. FISH is this package’s executable; an unrelated operating-system fish shell may also exist. From the package root, python -m fastfish.commands.shell --viewer qt explicitly starts the package prompt.
+
+Qt cannot connect to a display  Use a desktop session for Qt. On a headless host run fish --viewer none for processing, or use the remote-viewer route below. Installing Qt alone does not create a display.
+
+Output directory is not empty  Reopen its existing fish_session.json; do not prepare again. For an independent experiment, choose a new output directory.
+
+A file is missing after moving the package  Sessions contain paths to package inputs. Restore the original location or prepare a new session from the new package location. Copying only fish_session.json does not copy SCI/CAL/Tcal.
+
+Build cube unavailable  Open the example or an observation with saved pointings, complete the spectral table, and use the current FISH checkout.
+
+Keyboard shortcuts or vertical zoom seem inactive  Click the canvas and hover the target panel. Use Shift+Z for both axes, or View → Plot ranges. Z alone intentionally preserves spectral Y limits. Escape cancels an armed zoom; B undoes a completed view change.
+
+Period at search limit  Read Details and inspect residuals in both polarizations. Compare justified ranges/functions; widening a bound without evidence is not a quality check.
+
+No red RFI bands  Read the detection count and catalogue/profile. Entries are search priors, not guaranteed contamination. Inspect the observed band; zero detections does not prove every spike is astrophysical.
+
+Need smoothing above 10 timestamps  The compact CAL extract lacks the required context. Use a larger real CAL selection; do not disable the support guard.
+
+Complete upstream stage first  Current settings do not have a compatible dependency checkpoint. Run the named upstream stage, wait and check status, then continue downstream.
+
+Stage stopped or failed  Read the exact job log path in the message. Inspect the last traceback and scheduler status. A stopped process is not completion. Preserve the log and resolve the actual error before starting the next stage.
+
+Want progress without stopping the job  Use status or a bounded wait. Ctrl+C during wait returns to the prompt and leaves processing running. Closing the viewer or leaving FISH does not mean the science job was stopped. Use stop only when you intend to terminate the owned active job.
+
+Using the same viewer with server data
+
+The bundled example runs locally. For a remote session, prepare it on the data host. Use the absolute path to its session JSON and the active FISH source directory on that host. With the package and Qt installed on your desktop and working SSH access, the general form is:
+
+fish-viewer --remote USER@HOST \
+  --remote-source /absolute/server/package/src \
+  --session-state /absolute/server/workspace/fish_session.json
+
+The worker reads spectra on the server using its system /usr/bin/python3. The desktop draws the plots. On the data host, use the Python environment that launches FISH to print the active source directory with python -c 'from pathlib import Path; import fastfish; print(Path(fastfish.__file__).resolve().parents[1])'. The session and catalogue paths refer to the server; local Browse is unavailable for a remote catalogue. Use compatible package versions on both hosts. This does not copy an observation onto the desktop and does not create SSH access. Run processing commands in FISH on the data host, not against server paths in a local FISH prompt.
 
 let_agent_read.md · Guide for AI assistants · 中英双语
 

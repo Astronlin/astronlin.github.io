@@ -5,7 +5,7 @@
 <meta name="description" content="Install FISH and process your own FAST scans or the bundled Sun17 example, from calibration to a validated FITS cube.">
 <title>FISH quick start for FAST observations | Lingrui Lin</title>
 <link rel="stylesheet" href="tutorial.css?v=20261203-guide">
-<script src="tutorial.js?v=20261203-mean" defer></script>
+<script src="tutorial.js?v=20261203-structure" defer></script>
 </head>
 <body id="top" data-guide="quick">
 <a class="skip-link" href="#lesson">Skip to tutorial</a>
@@ -24,18 +24,19 @@
 <p id="search-status" class="search-status" role="status"></p><ul class="search-results"></ul>
 </form>
 <nav class="contents" aria-label="Table of contents">
-<h2>Getting started</h2>
-<a href="#run">1. Install FISH</a>
+<h2>Get started</h2>
+<a href="#run">Install FISH</a>
 <a href="#your-scans">Process your own scans</a>
 <h2>Sun17 example</h2>
-<a href="#inputs">2. Example data</a>
-<a href="#start-here">3. Open a session</a>
-<a href="#viewer">4. Interactive preview</a>
-<a href="#cli">5. Run the stages</a>
-<a href="#results">6. Read the outputs</a>
-<a href="#cube">7. Build a cube</a>
+<a href="#inputs">Example data</a>
+<a href="#start-here">Open the example</a>
+<a href="#viewer">Preview the spectra</a>
+<a href="#cli">Save the spectral table</a>
+<a href="#cube">Build a cube</a>
+<a href="#results">Find the outputs</a>
 <h2>Reference</h2>
 <a href="#modify">Parameters</a>
+<a href="detailed.html#troubleshooting">Troubleshooting</a>
 <a href="let_agent_read.md" download>AI guide · 中文 / English</a>
 </nav>
 
@@ -54,7 +55,7 @@
 </nav>
 </section>
 <section id="run" class="lesson-section">
-<h2>1. Install FISH</h2>
+<h2>Install FISH</h2>
 <p>Install from the <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM">FISH GitHub repository</a>. Use Git and Python 3.8 or later. In a system terminal:</p>
 <pre><code>git clone https://github.com/Astronlin/NJU_FAST_ISM.git
 cd NJU_FAST_ISM
@@ -110,7 +111,7 @@ xy_map</code></pre>
 <p><code>xy_map</code> prints the directory containing the FITS cube, <code>coverage.fits</code> and <code>validation.json</code>. Check <code>passed: true</code> and inspect the spatial coverage. The <a class="inline-link" href="detailed.html#cube">detailed guide for your own scans</a> covers cell size and the output products.</p>
 </section>
 <section id="inputs" class="lesson-section">
-<h2>2. Example data</h2>
+<h2>Bundled Sun17 data</h2>
 <p>The package contains the real SCI, extracted noise-diode ON/OFF data, Tcal reference and pointings needed for this example:</p>
 <pre data-context="Directory structure"><code>examples/minimal_calibration/
   data/
@@ -120,21 +121,21 @@ xy_map</code></pre>
     pointings.npz         # Positions and LSRK factors
     provenance.json       # Input sources and checksums
   README.md               # FISH commands and input descriptions</code></pre>
-<p>The native spectra retain 65,536 channels. Processing produces a <strong>32 × 2,485</strong> spectral table with the default settings. Use the same session to <a class="inline-link" href="#cube">build a cube</a>.</p>
+<p>The 32 integrations are from a short Sun17_A_01 / M01 track. Each native spectrum has 65,536 channels. Follow the example steps below to calibrate the data and build a FITS cube.</p>
 </section>
 <section id="start-here" class="lesson-section">
-<h2>3. Open a session</h2>
+<h2>Open the example</h2>
 <p>From the package folder, start FISH on a desktop:</p>
 <pre><code>fish --viewer qt</code></pre>
 <p>At the <code>fish&gt;</code> prompt, create the session in a fresh directory and open the first spectrum:</p>
 <pre><code>example ~/fish-suna01-session
 get 0
 tsyscal</code></pre>
-<p>On a headless server, start with <code>fish --viewer none</code> and continue to <a class="inline-link" href="#cli">Run the stages</a>. For an existing session, use <code>restore ~/fish-suna01-session/fish_session.json</code>.</p>
+<p>On a headless server, start with <code>fish --viewer none</code> and continue to <a class="inline-link" href="#cli">Save the spectral table</a>. For an existing session, use <code>restore ~/fish-suna01-session/fish_session.json</code>.</p>
 </section>
 <section id="viewer" class="lesson-section">
-<h2>4. Interactive preview</h2>
-<p>Select a spectrum in the footprint, or use <strong>Previous / Next</strong>. Use <strong>Stage</strong> to move through the pages and switch between <strong>AA</strong> and <strong>BB</strong>.</p>
+<h2>Preview the spectra in Qt</h2>
+<p>Select a spectrum in the footprint, or use <strong>Previous / Next</strong>. Use <strong>Stage</strong> to move through the pages. Compare <strong>AA</strong> and <strong>BB</strong> in Apply calibration and Baseline.</p>
 <div class="viewer-choices" role="group" aria-label="Viewer screenshot">
 <button type="button" class="viewer-choice" data-viewer="tsys" aria-pressed="true">Tsys calibration</button>
 <button type="button" class="viewer-choice" data-viewer="apply" aria-pressed="false">Apply calibration</button>
@@ -165,48 +166,49 @@ tsyscal</code></pre>
 </ul>
 </section>
 <section id="cli" class="lesson-section">
-<h2>5. Run the stages</h2>
-<p>Return to the same <code>fish&gt;</code> prompt. Run each stage and wait for <strong>Complete</strong> before continuing.</p>
-<h3 id="cli-reference">5.1 Temperature references</h3>
+<h2>Save the spectral table</h2>
+<p>At the same <code>fish&gt;</code> prompt, run the four stages in order. Continue after each <code>wait</code> reports <strong>Complete</strong>.</p>
 <pre><code>tsyscal run
-wait</code></pre>
-<h3 id="cli-calibration">5.2 Apply calibration and identify RFI</h3>
-<pre><code>applycal run
-wait</code></pre>
-<h3 id="cli-baseline">5.3 Subtract the baseline</h3>
-<pre><code>baseline run
-wait</code></pre>
-<h3 id="cli-table">5.4 Align velocities and save the table</h3>
-<pre><code>table run
 wait
-status</code></pre>
-<p><code>status</code> prints the current product directories and stage status.</p>
+applycal run
+wait
+baseline run
+wait
+table run
+wait</code></pre>
+<p>Each stage is also available in <strong>Processing workflow</strong> in Qt. The last button in this sequence is <strong>Save spectral table</strong>.</p>
+<ul>
+<li id="cli-reference"><a class="inline-link" href="detailed.html#cli-step-4-calculate-and-save-the-temperature-references">Temperature reference</a> derives Tpsr from CAL and Tcal.</li>
+<li id="cli-calibration"><a class="inline-link" href="detailed.html#cli-step-5-inspect-calibration-and-the-rfi-catalogue-then-save-calibration">Apply calibration</a> establishes the gain and identifies RFI candidates.</li>
+<li id="cli-baseline"><a class="inline-link" href="detailed.html#cli-step-6-configure-the-baseline-inspect-it-and-save-its-coefficients">Baseline</a> fits AA and BB separately.</li>
+<li id="cli-table"><a class="inline-link" href="detailed.html#cli-step-7-choose-the-spectral-response-and-save-the-table">Table</a> saves spectra on a common LSRK velocity grid, one row per integration.</li>
+</ul>
+</section>
+<section id="cube" class="lesson-section">
+<h2>Build a cube</h2>
+<p>After saving the example’s spectral table, open <strong>Processing workflow → Cube (xy_map)</strong>. Keep <strong>Validate cube</strong> checked and click <strong>Build cube</strong>. After completion, choose a channel and click <strong>Show channel from saved cube</strong>.</p>
+<p>For the same step at the FISH prompt, run:</p>
+<pre><code>xy_map run --validate
+wait
+xy_map</code></pre>
+<p>After <code>Complete: cube</code>, use <code>xy_map</code> to locate the FITS products.</p>
+<p>The example uses a 0.5 arcmin cell by default. To try a different size, add <code>--cell-arcmin SIZE</code> or set the cell in Qt. FISH reuses the spectral table and saved pointings.</p>
+<p class="note"><strong>Coverage.</strong> The 32 integrations follow one short M01 beam track. Use the cube to practise gridding, validation and channel inspection. Scientific mapping requires scans that cover the target field.</p>
+<p>For a cube from your observations, follow <a class="inline-link" href="#your-scans">Process your own scans</a>.</p>
 </section>
 <section id="results" class="lesson-section">
-<h2>6. Read the outputs</h2>
-<p>Open <code>~/fish-suna01-session</code> and follow the product paths in:</p>
+<h2>Find the outputs</h2>
+<p>The default example table contains <strong>32 × 2,485</strong> samples. Its index and saved session are in <code>~/fish-suna01-session</code>.</p>
 <ul class="viewer-instructions">
 <li><code>table_manifest.json</code> — output frequency axis and spectral-table paths.</li>
 <li><code>stages/</code> — temperature references, gains, RFI intervals, baseline fits and resampled spectra.</li>
+<li><code>*_cube.fits</code>, <code>coverage.fits</code> and <code>validation.json</code> appear in the directory printed by <code>xy_map</code>. Check <code>passed: true</code> and inspect the coverage.</li>
 <li><code>fish_session.json</code> — saved session and parameters.</li>
 </ul>
 <p>Check the baseline residuals in AA/BB and compare the H I profile. The preview is computed for the selected integration. <strong>Save spectral table</strong> writes one row per selected integration.</p>
 <figure><a href="table-spectrum.png"><img src="table-spectrum.png" width="1350" height="600" loading="lazy" alt="Mean of the 32 baseline-subtracted, Doppler-aligned Sun17 example spectra."></a><figcaption>Mean of the 32 output spectra with n_b = 2.</figcaption></figure>
 <p>To continue later, start FISH and restore:</p>
 <pre><code>restore ~/fish-suna01-session/fish_session.json</code></pre>
-</section>
-<section id="cube" class="lesson-section">
-<h2>7. Build a cube</h2>
-<p>After saving the example’s spectral table, open <strong>Processing workflow → Cube (xy_map)</strong>. Keep <strong>Validate cube</strong> checked and click <strong>Build cube</strong>. After completion, choose a channel and click <strong>Show channel from saved cube</strong>.</p>
-<p>For the same step at the FISH prompt, run:</p>
-<pre><code>xy_map run --validate
-wait
-status
-xy_map</code></pre>
-<p>Look for <code>Complete: cube</code>, then open the directory printed by <code>xy_map</code>. It contains <code>*_cube.fits</code>, <code>coverage.fits</code> and <code>validation.json</code>. Check <code>passed: true</code> in the validation report.</p>
-<p>The example uses a 0.5 arcmin cell by default. To try a different size, add <code>--cell-arcmin SIZE</code> or set the cell in Qt. FISH reuses the spectral table and saved pointings.</p>
-<p class="note"><strong>Coverage.</strong> The 32 integrations follow one short M01 beam track. Use the cube to practise gridding, validation and channel inspection. Scientific mapping requires scans that cover the target field.</p>
-<p>For a cube from your observations, follow <a class="inline-link" href="#your-scans">Process your own scans</a>.</p>
 </section>
 <section id="modify" class="lesson-section">
 <h2>Parameters</h2>

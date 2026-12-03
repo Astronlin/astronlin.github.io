@@ -65,13 +65,15 @@ desktop.addEventListener('change', event => { if (event.matches) closeMenu(); })
 const sections = Array.from(document.querySelectorAll('.lesson-section'));
 const links = Array.from(document.querySelectorAll('.contents > a'));
 const subnavs = new Map();
-// Viewer controls and CLI steps can be reached directly without adding a second page.
-for (const id of ['viewer', 'viewer-controls', 'cli', 'cube']) {
+// Add links to step headings in longer sections.
+for (const id of ['your-scans', 'viewer', 'viewer-controls', 'cli', 'cube', 'session-reference']) {
   const section = document.getElementById(id);
   const parentLink = links.find(link => link.getAttribute('href') === '#' + id);
   if (!section || !parentLink || !section.matches('section')) continue;
+  const headings = section.querySelectorAll('h3[id]');
+  if (!headings.length) continue;
   const list = document.createElement('ul'); list.className = 'section-subnav'; list.hidden = true;
-  section.querySelectorAll('h3[id]').forEach(heading => {
+  headings.forEach(heading => {
     const item = document.createElement('li'), link = document.createElement('a');
     link.href = '#' + heading.id;
     link.textContent = heading.childNodes[0].textContent;

@@ -10,7 +10,7 @@ Run the Sun17 example
 
 Detailed guide
 
-1. Install FISH
+Install FISH
 
 Install from the FISH GitHub repository. Use Git and Python 3.8 or later. In a system terminal:
 
@@ -81,7 +81,7 @@ In Qt, run the same stages from Processing workflow. After Save spectral table f
 
 xy_map prints the directory containing the FITS cube, coverage.fits and validation.json. Check passed: true and inspect the spatial coverage. The detailed guide for your own scans covers cell size and the output products.
 
-2. Example data
+Bundled Sun17 data
 
 The package contains the real SCI, extracted noise-diode ON/OFF data, Tcal reference and pointings needed for this example:
 
@@ -94,9 +94,9 @@ examples/minimal_calibration/
     provenance.json       # Input sources and checksums
   README.md               # FISH commands and input descriptions
 
-The native spectra retain 65,536 channels. Processing produces a 32 × 2,485 spectral table with the default settings. Use the same session to build a cube.
+The 32 integrations are from a short Sun17_A_01 / M01 track. Each native spectrum has 65,536 channels. Follow the example steps below to calibrate the data and build a FITS cube.
 
-3. Open a session
+Open the example
 
 From the package folder, start FISH on a desktop:
 
@@ -108,11 +108,11 @@ example ~/fish-suna01-session
 get 0
 tsyscal
 
-On a headless server, start with fish --viewer none and continue to Run the stages. For an existing session, use restore ~/fish-suna01-session/fish_session.json.
+On a headless server, start with fish --viewer none and continue to Save the spectral table. For an existing session, use restore ~/fish-suna01-session/fish_session.json.
 
-4. Interactive preview
+Preview the spectra in Qt
 
-Select a spectrum in the footprint, or use Previous / Next. Use Stage to move through the pages and switch between AA and BB.
+Select a spectrum in the footprint, or use Previous / Next. Use Stage to move through the pages. Compare AA and BB in Apply calibration and Baseline.
 
 Tsys calibration
 Apply calibration
@@ -147,40 +147,56 @@ View → Plot ranges…: enter exact horizontal and vertical limits.
 
 View → Display tools: choose centered steps or lines and display averaging.
 
-5. Run the stages
+Save the spectral table
 
-Return to the same fish> prompt. Run each stage and wait for Complete before continuing.
-
-5.1 Temperature references
+At the same fish> prompt, run the four stages in order. Continue after each wait reports Complete.
 
 tsyscal run
 wait
-
-5.2 Apply calibration and identify RFI
-
 applycal run
 wait
-
-5.3 Subtract the baseline
-
 baseline run
 wait
-
-5.4 Align velocities and save the table
-
 table run
 wait
-status
 
-status prints the current product directories and stage status.
+Each stage is also available in Processing workflow in Qt. The last button in this sequence is Save spectral table.
 
-6. Read the outputs
+Temperature reference derives Tpsr from CAL and Tcal.
 
-Open ~/fish-suna01-session and follow the product paths in:
+Apply calibration establishes the gain and identifies RFI candidates.
+
+Baseline fits AA and BB separately.
+
+Table saves spectra on a common LSRK velocity grid, one row per integration.
+
+Build a cube
+
+After saving the example’s spectral table, open Processing workflow → Cube (xy_map). Keep Validate cube checked and click Build cube. After completion, choose a channel and click Show channel from saved cube.
+
+For the same step at the FISH prompt, run:
+
+xy_map run --validate
+wait
+xy_map
+
+After Complete: cube, use xy_map to locate the FITS products.
+
+The example uses a 0.5 arcmin cell by default. To try a different size, add --cell-arcmin SIZE or set the cell in Qt. FISH reuses the spectral table and saved pointings.
+
+Coverage. The 32 integrations follow one short M01 beam track. Use the cube to practise gridding, validation and channel inspection. Scientific mapping requires scans that cover the target field.
+
+For a cube from your observations, follow Process your own scans.
+
+Find the outputs
+
+The default example table contains 32 × 2,485 samples. Its index and saved session are in ~/fish-suna01-session.
 
 table_manifest.json — output frequency axis and spectral-table paths.
 
 stages/ — temperature references, gains, RFI intervals, baseline fits and resampled spectra.
+
+*_cube.fits, coverage.fits and validation.json appear in the directory printed by xy_map. Check passed: true and inspect the coverage.
 
 fish_session.json — saved session and parameters.
 
@@ -191,25 +207,6 @@ Mean of the 32 output spectra with n_b = 2.
 To continue later, start FISH and restore:
 
 restore ~/fish-suna01-session/fish_session.json
-
-7. Build a cube
-
-After saving the example’s spectral table, open Processing workflow → Cube (xy_map). Keep Validate cube checked and click Build cube. After completion, choose a channel and click Show channel from saved cube.
-
-For the same step at the FISH prompt, run:
-
-xy_map run --validate
-wait
-status
-xy_map
-
-Look for Complete: cube, then open the directory printed by xy_map. It contains *_cube.fits, coverage.fits and validation.json. Check passed: true in the validation report.
-
-The example uses a 0.5 arcmin cell by default. To try a different size, add --cell-arcmin SIZE or set the cell in Qt. FISH reuses the spectral table and saved pointings.
-
-Coverage. The 32 integrations follow one short M01 beam track. Use the cube to practise gridding, validation and channel inspection. Scientific mapping requires scans that cover the target field.
-
-For a cube from your observations, follow Process your own scans.
 
 Parameters
 
