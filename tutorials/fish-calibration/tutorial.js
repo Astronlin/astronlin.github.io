@@ -152,8 +152,8 @@ const viewerImages = {
     description: 'Apply settings refreshes the spectrum preview. Run baseline processes the loaded selection.'
   },
   table: {
-    alt: 'Table preview with the native spectrum above the resampled output, showing channel count and spacing.',
-    caption: 'Table. The lower plot shows the output spectrum and channel spacing.',
+    alt: 'Table view with a footprint and one resampled AA/BB mean spectrum.',
+    caption: 'Table. The resampled AA/BB mean appears with its channel count and velocity spacing.',
     description: 'Set the resampling method and velocity range in Processing workflow, then save the spectral table.'
   },
   cube: {
@@ -166,7 +166,8 @@ document.querySelectorAll('.viewer-choice').forEach(button => {
   button.addEventListener('click', () => {
     const key = button.dataset.viewer;
     const view = viewerImages[key];
-    const src = `viewer-${key}.png?v=20261203-qt`;
+    const version = key === 'table' ? '20261203-table' : '20261203-qt';
+    const src = `viewer-${key}.png?v=${version}`;
     document.querySelector('#viewer-image').src = src;
     document.querySelector('#viewer-image').alt = view.alt;
     document.querySelector('#viewer-image-link').href = src;

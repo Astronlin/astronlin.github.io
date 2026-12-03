@@ -5,7 +5,7 @@
 <meta name="description" content="Install FISH and process the real Sun17 example: prepare a session, inspect calibration and baselines, save a spectral table, and build a cube.">
 <title>FISH quick start | Lingrui Lin</title>
 <link rel="stylesheet" href="tutorial.css?v=20261203-guide">
-<script src="tutorial.js?v=20261203-qt" defer></script>
+<script src="tutorial.js?v=20261203-table" defer></script>
 </head>
 <body id="top" data-guide="quick">
 <a class="skip-link" href="#lesson">Skip to tutorial</a>
@@ -106,7 +106,7 @@ tsyscal</code></pre>
 <tr id="calculation"><td>Tsys calibration</td><td>Set ON−OFF smoothing and Tpsr smoothing. Start with 10 for both.</td></tr>
 <tr><td>Apply calibration</td><td>Compare raw counts above with calibrated temperature below. Inspect AA/BB and the red detected-RFI bands. Load a catalogue through <strong>Processing workflow → Apply calibration → Load catalogue</strong>.</td></tr>
 <tr id="baseline"><td>Baseline</td><td>Use <strong>+ Add component</strong> to add sin/cos or a polynomial. Set each range, period or degree. Inspect the fitted components and residuals.</td></tr>
-<tr id="resampling"><td>Table</td><td>Choose <strong>rebin</strong>, <strong>n_b = 2</strong>, and output velocities <strong>−250 to +250 km/s</strong>.</td></tr>
+<tr id="resampling"><td>Table</td><td>Choose <strong>rebin</strong>, <strong>n_b = 2</strong>, and output velocities <strong>−250 to +250 km/s</strong>. The Table view previews one resampled AA/BB mean spectrum.</td></tr>
 </tbody></table></div>
 <p>Use <strong>Processing workflow</strong> to edit parameters and run stages. <strong>Apply settings</strong> saves the settings and refreshes the spectrum plot.</p>
 <h3 id="viewer-plot-controls">Plot controls</h3>
@@ -144,7 +144,7 @@ status</code></pre>
 <li><code>stages/</code> — temperature references, gains, RFI intervals, baseline fits and resampled spectra.</li>
 <li><code>fish_session.json</code> — saved session and parameters.</li>
 </ul>
-<p>Check the baseline residuals in AA/BB and compare the H I profile. The output table retains one row per selected integration.</p>
+<p>Check the baseline residuals in AA/BB and compare the H I profile. The preview is computed for the selected integration. <strong>Save spectral table</strong> writes one row per selected integration.</p>
 <figure><a href="table-spectrum.png"><img src="table-spectrum.png" width="1350" height="600" loading="lazy" alt="Mean of the 32 baseline-subtracted, Doppler-aligned Sun17 example spectra."></a><figcaption>Mean of the 32 output spectra with n_b = 2.</figcaption></figure>
 <p>To continue later, start FISH and restore:</p>
 <pre><code>restore ~/fish-suna01-session/fish_session.json</code></pre>

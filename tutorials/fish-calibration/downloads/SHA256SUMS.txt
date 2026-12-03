@@ -1,3 +1,3 @@
-d8ec976e636280bb3ecfdf78381d3695591ce4bb4abe9c7a11d63c92942f7919  interactive-and-command-line-guide.txt
-1140bf265ede110f2b82588f1feaa2431a54123124d1ccf6f3f3ca643a35cf99  detailed-guide.txt
+7d96491325b3fed6a5b61f8540466db1f85339d4b8caeacbb065dea164a4475e  interactive-and-command-line-guide.txt
+858b96bb9e2079fb39b89447cbc59e4a407ec5fe94a936b5c792752bec57dea1  detailed-guide.txt
 d83c6ef0ea6c5027bd222d3fa6c48b72c361cab6d1d16b810253fbb712d24b29  ../let_agent_read.md

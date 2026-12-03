@@ -235,7 +235,7 @@ Check clean channels outside protected H I for offsets and coherent structure. A
 
 6. Table: choose the spectral response and output interval
 
-Choose Table. Its upper plot is the selected native spectrum; the lower plot is the resampled product. The lower plot shows each output channel and labels the method, channel count and channel spacing.
+Choose Table. The footprint selects an integration. The spectrum plot shows its resampled AA/BB mean, with one point per output channel. The title shows the method, channel count and velocity spacing. Use Baseline to inspect the native spectrum and fit.
 For the default result choose rebin, n_b = 2, and output velocities −250 to +250 km/s. Update the preview. The output uses the real LSRK factors for each timestamp.
 For a comparison, select gaussian and set n_g, the target final Gaussian FWHM in native-channel units. It must not be smaller than the assumed native FWHM. Output spacing follows n_b in rebin mode or the final Gaussian FWHM in Gaussian mode. These settings change the science response; they are not merely display averaging.
 To preview a spatial-selection mean, place the mouse over the footprint, press R or P, adjust the rectangle/polygon using its handles, and click Region mean. This is a preview limited to at most 128 spectra, with no gridding. It does not redefine which spectra a later stage run processes.
@@ -667,7 +667,7 @@ Inside protected ±250 km/s, the baseline is inferred from outside anchors and t
 
 Generate the final spectral table
 
-The Table stage uses the actual per-spectrum LSRK frequency factors bundled with the example. It aligns baseline-subtracted spectra onto a common output grid and retains one row for each selected timestamp. This is a spectral table, not a spatially gridded cube.
+The Table stage uses the actual per-spectrum LSRK frequency factors bundled with the example. It aligns baseline-subtracted spectra onto a common output grid and retains one row for each selected timestamp. The preview is calculated in memory for the current selection. Save spectral table or table run writes the output arrays for gridding.
 
 Choose Table in Stage. Keep rebin mode with n_b=2 and output velocity limits −250 to +250 km/s for the default example.
 To compare responses, change the rebin factor or select Gaussian with a target n_g in native-channel FWHM units. Apply settings and inspect the result; display averaging is a separate plotting control.

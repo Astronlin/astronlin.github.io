@@ -76,7 +76,7 @@ Apply calibration  Compare raw counts above with calibrated temperature below. I
 
 Baseline  Use + Add component to add sin/cos or a polynomial. Set each range, period or degree. Inspect the fitted components and residuals.
 
-Table  Choose rebin, n_b = 2, and output velocities −250 to +250 km/s.
+Table  Choose rebin, n_b = 2, and output velocities −250 to +250 km/s. The Table view previews one resampled AA/BB mean spectrum.
 
 Use Processing workflow to edit parameters and run stages. Apply settings saves the settings and refreshes the spectrum plot.
 
@@ -127,7 +127,7 @@ stages/ — temperature references, gains, RFI intervals, baseline fits and resa
 
 fish_session.json — saved session and parameters.
 
-Check the baseline residuals in AA/BB and compare the H I profile. The output table retains one row per selected integration.
+Check the baseline residuals in AA/BB and compare the H I profile. The preview is computed for the selected integration. Save spectral table writes one row per selected integration.
 
 Mean of the 32 output spectra with n_b = 2.
 
