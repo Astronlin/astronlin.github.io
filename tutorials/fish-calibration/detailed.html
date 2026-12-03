@@ -294,7 +294,9 @@ llvm_dir=$(brew --prefix llvm)
 omp_dir=$(brew --prefix libomp)
 CC="$llvm_dir/bin/clang" CXX="$llvm_dir/bin/clang++" \
 CPPFLAGS="-I$omp_dir/include" LDFLAGS="-L$omp_dir/lib" \
-python -m pip install -e '.[qt]'</code></pre>
+python -m pip install 'numpy&lt;2' -e '.[qt]'
+python -c 'import cygrid; print(cygrid.__version__)'</code></pre>
+<p>The cygrid 2.0.4 source build uses NumPy 1.x headers. Keep NumPy below 2 in this environment to avoid a binary compatibility error on import.</p>
 <p>If MacPorts GCC reports quick_exit or at_quick_exit errors in libc++ headers, use the LLVM commands above. If the build still fails, include the first compiler error and a few surrounding lines when reporting the problem. See the <a class="inline-link" href="https://bwinkel.github.io/cygrid/latest/install.html">cygrid installation guide</a> and <a class="inline-link" href="https://pypi.org/project/cygrid/2.0.4/#files">cygrid 2.0.4 wheel list</a>.</p>
 <div class="table-scroll"><table class="timing-table"><thead><tr><th>Symptom</th><th>Check and next action</th></tr></thead><tbody>
 <tr><td>fish or fish-viewer is not found / wrong fish program starts</td><td>Activate the Python environment where this source was installed. FISH is this package’s executable; an unrelated operating-system fish shell may also exist. From the package root, <code>python -m fastfish.commands.shell --viewer qt</code> explicitly starts the package prompt.</td></tr>
