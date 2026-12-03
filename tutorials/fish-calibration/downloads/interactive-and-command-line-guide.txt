@@ -1,12 +1,12 @@
 Tools / FISH tutorial
 
-FISH quick start
+FISH quick start for FAST observations
 
-Calibrate 32 real Sun17_A_01 / M01 spectra, subtract their baselines, and build a cube. The repository includes the data for this example.
+Calibrate FAST spectra, subtract baselines and build a FITS cube. Start with your own scans or practise with the 32 spectra from Sun17_A_01 / M01 included with FISH.
 
-Run the example
+Process your own scans
 
-Build a cube
+Run the Sun17 example
 
 Detailed guide
 
@@ -23,6 +23,63 @@ python -m pip install -e '.[qt]'
 For later sessions, activate the environment with source .fish-venv/bin/activate from the package folder.
 
 If installation fails on cygrid, see the installation troubleshooting.
+
+Process your own scans
+
+Use this workflow with your FAST observation after installing FISH. Select scans that cover the region you want to map.
+
+Prepare the data
+
+In the commands below, replace /data/PROJECT with your observation directory. Replace SCAN, DATE and the Tcal FITS path with those for your observation.
+
+/data/PROJECT/
+  org_spec/SCAN/DATE/   Narrow-band SCI FITS
+  feed_info/           Matching feed telemetry spreadsheets
+  org_cal/             Extracted CAL
+  raw_psr/             Raw pulsar-backend PSRFITS, if CAL needs extraction
+
+If you have matching CAL under org_cal/, continue to session setup. To extract CAL from raw PSRFITS, preview the extraction plan in a system terminal, then run the extraction.
+
+fish-extract-cal /data/PROJECT/raw_psr --project /data/PROJECT --dry-run
+fish-extract-cal /data/PROJECT/raw_psr --project /data/PROJECT
+
+Open a session and compute pointings
+
+Start fish --viewer qt from your FISH environment. On a headless server use fish --viewer none. At the fish> prompt, select your SCI files, choose a new run directory and set the path to your Tcal FITS reference.
+
+project /data/PROJECT
+file in org_spec/SCAN/DATE/*_N_*.fits --run-root /data/PROJECT/fish_runs/run01
+list
+set tcal_path /data/PROJECT/calibration/tcal.fits
+set workers 4
+set io_workers 4
+set pointing_workers 4
+set coordinate_frame icrs
+go where
+
+For several scans, pass each SCI pattern to the same file in command.
+
+Use set coordinate_frame galactic before go where for a Galactic map. In Qt, inspect the footprint, calibration and baseline previews. Review the settings in Processing workflow before starting the batch stages.
+
+Run the stages and build a cube
+
+Run each stage at the fish> prompt. Continue after wait reports completion.
+
+tsyscal run
+wait
+applycal run
+wait
+baseline run
+wait
+table run
+wait
+xy_map run --validate
+wait
+xy_map
+
+In Qt, run the same stages from Processing workflow. After Save spectral table finishes, open Cube (xy_map), keep Validate cube checked and click Build cube.
+
+xy_map prints the directory containing the FITS cube, coverage.fits and validation.json. Check passed: true and inspect the spatial coverage. The detailed guide for your own scans covers cell size and the output products.
 
 2. Example data
 
@@ -152,9 +209,7 @@ The example uses a 0.5 arcmin cell by default. To try a different size, add --ce
 
 Coverage. The 32 integrations follow one short M01 beam track. Use the cube to practise gridding, validation and channel inspection. Scientific mapping requires scans that cover the target field.
 
-In a full project, use set tcal_path, set workers and set coordinate_frame in FISH before go where. Use settings to see the defaults and set KEY VALUE to change the current session. See the parameter examples.
-
-Follow the full scan-to-cube walkthrough for project setup, map settings and the product descriptions.
+For a cube from your observations, follow Process your own scans.
 
 Parameters
 

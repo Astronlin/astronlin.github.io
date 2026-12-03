@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Install FISH and process the real Sun17 example: prepare a session, inspect calibration and baselines, save a spectral table, and build a cube.">
-<title>FISH quick start | Lingrui Lin</title>
+<meta name="description" content="Install FISH and process your own FAST scans or the bundled Sun17 example, from calibration to a validated FITS cube.">
+<title>FISH quick start for FAST observations | Lingrui Lin</title>
 <link rel="stylesheet" href="tutorial.css?v=20261203-guide">
 <script src="tutorial.js?v=20261203-mean" defer></script>
 </head>
@@ -26,9 +26,10 @@
 <nav class="contents" aria-label="Table of contents">
 <h2>Getting started</h2>
 <a href="#run">1. Install FISH</a>
+<a href="#your-scans">Process your own scans</a>
+<h2>Sun17 example</h2>
 <a href="#inputs">2. Example data</a>
 <a href="#start-here">3. Open a session</a>
-<h2>Processing</h2>
 <a href="#viewer">4. Interactive preview</a>
 <a href="#cli">5. Run the stages</a>
 <a href="#results">6. Read the outputs</a>
@@ -44,11 +45,11 @@
 <div class="breadcrumb"><a href="../../#tools">Tools</a><span> / FISH tutorial</span></div>
 <section class="intro">
 <img class="tutorial-logo" src="fish-logo.png" alt="FISH — FAST Interstellar HI" width="300">
-<h1>FISH quick start</h1>
-<p class="lede">Calibrate 32 real Sun17_A_01 / M01 spectra, subtract their baselines, and build a cube. The repository includes the data for this example.</p>
+<h1>FISH quick start for FAST observations</h1>
+<p class="lede">Calibrate FAST spectra, subtract baselines and build a FITS cube. Start with your own scans or practise with the 32 spectra from Sun17_A_01 / M01 included with FISH.</p>
 <nav class="guide-actions" aria-label="Choose a workflow">
-  <a class="guide-action primary-action" href="#run">Run the example</a>
-  <a class="guide-action" href="#cube">Build a cube</a>
+  <a class="guide-action primary-action" href="#your-scans">Process your own scans</a>
+  <a class="guide-action" href="#inputs">Run the Sun17 example</a>
   <a class="reference-action" href="detailed.html">Detailed guide</a>
 </nav>
 </section>
@@ -62,6 +63,51 @@ source .fish-venv/bin/activate
 python -m pip install -e '.[qt]'</code></pre>
 <p>For later sessions, activate the environment with <code>source .fish-venv/bin/activate</code> from the package folder.</p>
 <p>If installation fails on <code>cygrid</code>, see the <a class="inline-link" href="detailed.html#troubleshooting-cygrid">installation troubleshooting</a>.</p>
+</section>
+<section id="your-scans" class="lesson-section">
+<h2>Process your own scans</h2>
+<p>Use this workflow with your FAST observation after <a class="inline-link" href="#run">installing FISH</a>. Select scans that cover the region you want to map.</p>
+
+<h3 id="your-scans-prepare">Prepare the data</h3>
+<p>In the commands below, replace <code>/data/PROJECT</code> with your observation directory. Replace <code>SCAN</code>, <code>DATE</code> and the Tcal FITS path with those for your observation.</p>
+<pre data-context="Directory structure"><code>/data/PROJECT/
+  org_spec/SCAN/DATE/   Narrow-band SCI FITS
+  feed_info/           Matching feed telemetry spreadsheets
+  org_cal/             Extracted CAL
+  raw_psr/             Raw pulsar-backend PSRFITS, if CAL needs extraction</code></pre>
+<p>If you have matching CAL under <code>org_cal/</code>, continue to session setup. To extract CAL from raw PSRFITS, preview the extraction plan in a system terminal, then run the extraction.</p>
+<pre><code>fish-extract-cal /data/PROJECT/raw_psr --project /data/PROJECT --dry-run
+fish-extract-cal /data/PROJECT/raw_psr --project /data/PROJECT</code></pre>
+
+<h3 id="your-scans-session">Open a session and compute pointings</h3>
+<p>Start <code>fish --viewer qt</code> from your FISH environment. On a headless server use <code>fish --viewer none</code>. At the <code>fish&gt;</code> prompt, select your SCI files, choose a new run directory and set the path to your Tcal FITS reference.</p>
+<pre><code>project /data/PROJECT
+file in org_spec/SCAN/DATE/*_N_*.fits --run-root /data/PROJECT/fish_runs/run01
+list
+set tcal_path /data/PROJECT/calibration/tcal.fits
+set workers 4
+set io_workers 4
+set pointing_workers 4
+set coordinate_frame icrs
+go where</code></pre>
+<p>For several scans, pass each SCI pattern to the same <code>file in</code> command.</p>
+<p>Use <code>set coordinate_frame galactic</code> before <code>go where</code> for a Galactic map. In Qt, inspect the footprint, calibration and baseline previews. Review the settings in <strong>Processing workflow</strong> before starting the batch stages.</p>
+
+<h3 id="your-scans-run">Run the stages and build a cube</h3>
+<p>Run each stage at the <code>fish&gt;</code> prompt. Continue after <code>wait</code> reports completion.</p>
+<pre><code>tsyscal run
+wait
+applycal run
+wait
+baseline run
+wait
+table run
+wait
+xy_map run --validate
+wait
+xy_map</code></pre>
+<p>In Qt, run the same stages from <strong>Processing workflow</strong>. After <strong>Save spectral table</strong> finishes, open <strong>Cube (xy_map)</strong>, keep <strong>Validate cube</strong> checked and click <strong>Build cube</strong>.</p>
+<p><code>xy_map</code> prints the directory containing the FITS cube, <code>coverage.fits</code> and <code>validation.json</code>. Check <code>passed: true</code> and inspect the spatial coverage. The <a class="inline-link" href="detailed.html#cube">detailed guide for your own scans</a> covers cell size and the output products.</p>
 </section>
 <section id="inputs" class="lesson-section">
 <h2>2. Example data</h2>
@@ -160,8 +206,7 @@ xy_map</code></pre>
 <p>Look for <code>Complete: cube</code>, then open the directory printed by <code>xy_map</code>. It contains <code>*_cube.fits</code>, <code>coverage.fits</code> and <code>validation.json</code>. Check <code>passed: true</code> in the validation report.</p>
 <p>The example uses a 0.5 arcmin cell by default. To try a different size, add <code>--cell-arcmin SIZE</code> or set the cell in Qt. FISH reuses the spectral table and saved pointings.</p>
 <p class="note"><strong>Coverage.</strong> The 32 integrations follow one short M01 beam track. Use the cube to practise gridding, validation and channel inspection. Scientific mapping requires scans that cover the target field.</p>
-<p>In a full project, use <code>set tcal_path</code>, <code>set workers</code> and <code>set coordinate_frame</code> in FISH before <code>go where</code>. Use <code>settings</code> to see the defaults and <code>set KEY VALUE</code> to change the current session. See <a class="inline-link" href="detailed.html#cube-settings">the parameter examples</a>.</p>
-<p>Follow the <a class="inline-link" href="detailed.html#cube">full scan-to-cube walkthrough</a> for project setup, map settings and the product descriptions.</p>
+<p>For a cube from your observations, follow <a class="inline-link" href="#your-scans">Process your own scans</a>.</p>
 </section>
 <section id="modify" class="lesson-section">
 <h2>Parameters</h2>
