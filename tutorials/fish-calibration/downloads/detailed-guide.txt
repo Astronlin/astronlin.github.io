@@ -2,39 +2,13 @@ Tools / FISH spectral workflow
 
 FISH detailed guide
 
-For a short runnable sequence, open the quick start. This page covers parameters, calculations and detailed operating instructions.
+Work through the bundled Sun17 example in Qt or at the FISH prompt. Use the full-observation walkthrough to turn your own scans into a FITS cube.
 
-A practical guide to the complete spectral workflow using a compact real Sun17_A_01 / M01 dataset: load inputs, calibrate, inspect RFI, fit and subtract baselines, align velocities, and save a resampled spectral table. Use the full observation walkthrough to grid your own scans into a FITS cube.
+Run the example
+Make a FITS cube
+Quick start
 
-Sun17_A_01 · M01 · Real dataAA + BBNo server requiredExample included in the GitHub repository
-Run the exampleGitHub project
-
-The repository example contains the README, real SCI/CAL/Tcal extracts, pointings and provenance.
-
-01 / Know the inputs
-
-Sun17_A_01 input dataset
-
-The example contains actual Sun17_A_01 observations from 10 October 2021: M01, 32 consecutive science integrations, and both auto-polarizations. Original zero-based SCI rows 1040–1071 are retained from N_0001. The native band keeps all 65,536 channels over 31.25 MHz.
-
-The selection contains 6.442450944 seconds of exposure. Matching ON/OFF and diode-reference extracts retain context for the two default 10-timestamp filters and the 16-frequency-channel Tcal filter.
-
-These are observed spectra, with no simulated signal or truth array. The original files are preserved. The complete example runs through baseline subtraction and Doppler-aligned resampling. Actual saved pointings and frequency factors are included; there is no need to download full telemetry. Spatial gridding is the only omitted production stage.
-
-science.fits · 16,796,160 bytes
-32 times × 65,536 channels × AA/BB; original counts and scalar metadata.
-on_off.fits · 279,360 bytes
-64 times × OFF/ON × AA/BB × 261 channels.
-tcal_reference.fits · 106,560 bytes
-M01, 4,197 diode-reference channels including smoothing context.
-provenance.json
-Original basenames and slices, midpoint ranges, exact sizes, SHA256 hashes, and extraction comparison.
-
-Data volume. The three FITS files total 17,182,080 bytes (16.39 MiB). All 19 beams of Sun17_A_01 would require 82,037,318,400 bytes of narrow-band SCI and 10,288,290,240 bytes of extracted CAL; the whole scan is unnecessary for this calibration example.
-
-02 / Run it locally
-
-Installation and execution
+Install or update FISH
 
 Use a Python environment with Python ≥3.8 and a compatible scientific stack. The normal package installation includes the full pipeline dependencies; the tutorial itself uses NumPy, SciPy, Astropy, and Matplotlib. No server connection is required. The unattended workflow needs no desktop display; the Qt viewer does.
 
@@ -58,6 +32,33 @@ python -m pip install -e '.[qt]'
 Installation does not finish?
 
 Read the first dependency error. If the build fails on cygrid, see cygrid troubleshooting. The full package includes cygrid, whose installation depends on your platform and available compiled dependencies. Use a compatible scientific Python environment rather than replacing your working system Python.
+
+Update an existing Git checkout
+
+Run these commands from a clean checkout of NJU_FAST_ISM. Activate the environment you used to install FISH and restart FISH and the viewer after updating.
+
+git pull --ff-only
+source .fish-venv/bin/activate
+python -m pip install -e '.[qt]'
+
+Sun17_A_01 input dataset
+
+The example contains actual Sun17_A_01 observations from 10 October 2021: M01, 32 consecutive science integrations, and both auto-polarizations. Original zero-based SCI rows 1040–1071 are retained from N_0001. The native band keeps all 65,536 channels over 31.25 MHz.
+
+The selection contains 6.442450944 seconds of exposure. Matching ON/OFF and diode-reference extracts retain context for the two default 10-timestamp filters and the 16-frequency-channel Tcal filter.
+
+These are observed spectra, with no simulated signal or truth array. The original files are preserved. The complete example runs through baseline subtraction and Doppler-aligned resampling. Actual saved pointings and frequency factors are included; there is no need to download full telemetry. Spatial gridding is the only omitted production stage.
+
+science.fits · 16,796,160 bytes
+32 times × 65,536 channels × AA/BB; original counts and scalar metadata.
+on_off.fits · 279,360 bytes
+64 times × OFF/ON × AA/BB × 261 channels.
+tcal_reference.fits · 106,560 bytes
+M01, 4,197 diode-reference channels including smoothing context.
+provenance.json
+Original basenames and slices, midpoint ranges, exact sizes, SHA256 hashes, and extraction comparison.
+
+Data volume. The three FITS files total 17,182,080 bytes (16.39 MiB). All 19 beams of Sun17_A_01 would require 82,037,318,400 bytes of narrow-band SCI and 10,288,290,240 bytes of extracted CAL; the whole scan is unnecessary for this calibration example.
 
 Start here / choose your route
 
@@ -84,8 +85,6 @@ One session, one set of settings. Use one output directory throughout your chose
 Prepare inputs & pointings→Inspect / adjust→Reference→Calibration + RFI→Baseline→Spectral table
 
 This example starts with extracted ON/OFF data. It does not demonstrate extraction from raw PSR files. Its real pointings and LSRK factors are already supplied; it does not recalculate telemetry. These choices keep the dataset small while exercising all four spectral processing stages.
-
-03 / Desktop interface
 
 Interactive workflow with the Qt viewer
 
@@ -142,11 +141,8 @@ What the bundled example supports. All 32 positions, midpoint times and LSRK fre
 
 5. Save the processing stages with your chosen settings
 
-After inspecting and applying settings in the viewer, open FISH in the same environment and restore that session:
+After applying settings in Qt, return to the FISH prompt that opened the viewer. If you reopened FISH, first run restore ~/fish-suna01-session/fish_session.json.
 
-fish --viewer qt
-
-restore ~/fish-suna01-session/fish_session.json
 tsyscal run
 wait
 applycal run
@@ -440,208 +436,11 @@ Baseline functions, protected range or extra exclusions  Ensure the required ups
 
 Rebin/Gaussian choice or output velocity range  Regenerate Table using compatible upstream products; follow any dependency message.
 
+Cube cell size  Rerun xy_map run --validate --cell-arcmin 0.5 with the desired cell size. FISH reuses the compatible table and saved pointings.
+
 Plot style, display averaging, colors or zoom  No processing rerun. These are drawing controls.
 
 Fingerprints determine product compatibility. The current settings can point to a different stage directory even though older products remain on disk. Use status after an edit; do not rename old products to make a dependency appear satisfied.
-
-Troubleshooting / check before continuing
-
-Common problems and recovery
-
-Installation fails while building cygrid
-
-If pip ends with Could not build wheels for cygrid, look earlier in the output for the first compiler error. When a wheel matching your Python version and architecture is unavailable, pip builds cygrid from source. The macOS wheels for cygrid 2.0.4 on PyPI target Intel Macs. A source build on Apple Silicon needs a C/C++ toolchain with OpenMP support.
-
-If Apple Clang rejects -fopenmp, use Homebrew LLVM and libomp. For example, after installing them with brew install llvm libomp, run these commands from the FISH repository root:
-
-source .fish-venv/bin/activate
-llvm_dir=$(brew --prefix llvm)
-omp_dir=$(brew --prefix libomp)
-CC="$llvm_dir/bin/clang" CXX="$llvm_dir/bin/clang++" \
-CPPFLAGS="-I$omp_dir/include" LDFLAGS="-L$omp_dir/lib" \
-python -m pip install 'numpy<2' -e '.[qt]'
-python -c 'import cygrid; print(cygrid.__version__)'
-
-The cygrid 2.0.4 source build uses NumPy 1.x headers. Keep NumPy below 2 in this environment to avoid a binary compatibility error on import.
-
-If MacPorts GCC reports quick_exit or at_quick_exit errors in libc++ headers, use the LLVM commands above. If the build still fails, include the first compiler error and a few surrounding lines when reporting the problem. See the cygrid installation guide and cygrid 2.0.4 wheel list.
-
-Symptom  Check and next action
-
-fish or fish-viewer is not found / wrong fish program starts  Activate the Python environment where this source was installed. FISH is this package’s executable; an unrelated operating-system fish shell may also exist. From the package root, python -m fastfish.commands.shell --viewer qt explicitly starts the package prompt.
-
-Qt cannot connect to a display  Use a desktop session for Qt. On a headless host run fish --viewer none for processing, or use the remote-viewer route below. Installing Qt alone does not create a display.
-
-Output directory is not empty  Reopen its existing fish_session.json; do not prepare again. For an independent experiment, choose a new output directory.
-
-A file is missing after moving the package  Sessions contain paths to package inputs. Restore the original location or prepare a new session from the new package location. Copying only fish_session.json does not copy SCI/CAL/Tcal.
-
-Unapplied edits / run commands disabled  Click Update preview and wait. Fix a reported validation error, or Reset edits to discard the draft. The previous plot is not confirmation that a rejected change worked.
-
-Keyboard shortcuts or vertical zoom seem inactive  Click the canvas and hover the target panel. Use Shift+Z for both axes, or View → Plot ranges. Z alone intentionally preserves spectral Y limits. Escape cancels an armed zoom; B undoes a completed view change.
-
-Period at search limit  Read Details and inspect residuals in both polarizations. Compare justified ranges/functions; widening a bound without evidence is not a quality check.
-
-No red RFI bands  Read the detection count and catalogue/profile. Entries are search priors, not guaranteed contamination. Inspect the observed band; zero detections does not prove every spike is astrophysical.
-
-Need smoothing above 10 timestamps  The compact CAL extract lacks the required context. Use a larger real CAL selection; do not disable the support guard.
-
-Complete upstream stage first  Current settings do not have a compatible dependency checkpoint. Run the named upstream stage, wait and check status, then continue downstream.
-
-Stage stopped or failed  Read the exact job log path in the message. Inspect the last traceback and scheduler status. A stopped process is not completion. Preserve the log and resolve the actual error before starting the next stage.
-
-Want progress without stopping the job  Use status or a bounded wait. Ctrl+C during wait returns to the prompt and leaves processing running. Closing the viewer or leaving FISH does not mean the science job was stopped. Use stop only when you intend to terminate the owned active job.
-
-Using the same viewer with server data
-
-The bundled example runs locally. For your own remote session, prepare it on the data host and use its absolute session path. With the package and Qt installed on your desktop and working SSH access, the general form is:
-
-fish-viewer --remote USER@HOST \
-  --remote-source /absolute/server/package/src \
-  --session-state /absolute/server/workspace/fish_session.json
-
-The worker reads spectra on the server and the desktop draws the plots. The session and catalogue paths refer to the server; local Browse is unavailable for a remote catalogue. Use compatible package versions on both hosts. This does not copy an observation onto the desktop and does not create SSH access. Run processing commands in FISH on the data host, not against server paths in a local FISH prompt.
-
-04 / Follow the calculation
-
-Calibration procedure
-
-The example calls the production calibration functions. It does not maintain a second estimator just for the tutorial. Open each step to see its meaning and code location.
-
-ON − OFF→Tpsr→Gain→Temperature
-
-01 Measure the noise-diode increment
-
-D = PON − POFF20480 × 20480 + 286722
-
-Smooth this increment along time using n_t_cal (default 10 timestamps). The original code uses ON=20480 and OFF=28672. The official FAST backend manual, Section 4 (p. 4) defines their unit as 4 ns. These settings give unequal diode durations: 81.92 μs ON and 114.688 μs OFF.
-
-Timing values used by the original calibration
-Quantity  Calculation  Duration
-
-Diode ON  20480 × 4 ns  81.92 μs
-
-Diode OFF  28672 × 4 ns  114.688 μs
-
-Cycle  (20480 + 28672) × 4 ns  196.608 μs
-
-PSR sample  Sun17 CAL header TBIN  98.304 μs
-
-The extractor averages alternating equal-length PSR sample bins separately. With the assumed phase alignment, the ON-labelled bin receives injection for only 81.92/98.304 = 5/6 of its duration. The required multiplier is therefore tsample/tON = (20480 + 28672)/(2 × 20480) = 1.2. It is not the inverse of the ON fraction of the entire cycle.
-
-The CRAFTS pipeline paper, Section II.1 also documents the unequal diode durations. The numerical settings here come from the original calibration code; the FAST manual establishes the units, not these observation-specific values. This explanation assumes the pulse is confined to the ON-labelled bin. Different settings or phase alignment require a corresponding timing calculation.
-
-Production: src/fastfish/calibration/extracted.py → rebuild_reference
-
-02 Build and align the temperature reference
-
-Tpsr = Tcal × POFF / smooth(D)
-
-The reader smooths the diode-temperature reference over 16 frequency channels and interpolates it to the CAL grid. It retains the production float32 reference rounding. Then n_t_apply independently smooths Tpsr in time before interpolation to SCI midpoints.
-
-The reader converts original SCI UTOBS start times to midpoints using EXPOSURE/2. CAL timestamps already denote midpoints. Time extrapolation is disabled. Smoothing Tpsr does not time-average the science spectra.
-
-Production: rebuild_reference; time matching: scipy.interpolate.interp1d(..., bounds_error=True)
-
-03 Estimate the frequency-dependent gain
-
-Gain anchors = overlap-averaged SCI counts / Tpsr
-
-SCI is averaged into fully covered CAL frequency bins for comparison. A cubic log-gain is fitted independently at every time and for AA/BB, then evaluated on the native SCI grid. Anchors within ±700 km/s of H I are excluded here; this is a gain-fit exclusion, not a baseline-protection setting.
-
-The example calls the production calibration wrapper, including its chunk-level catalogue-guided RFI search. Only observed detections become exclusions. No intervals were detected for this selected chunk at the current thresholds; this does not establish that every channel is clean.
-
-Production: processing/preview.py → calibrate and processing/spectral.py → frequency_gain
-
-04 Apply gain to native science channels
-
-TSCI = PSCI / Gain
-
-The final spectrum retains native channels. Frequencies outside the CAL support remain NaN; they are not extrapolated. The measured background remains because no continuum or baseline has been removed.
-
-Source: fastfish.processing.preview.calibrate
-
-Array dimensions and units. SCI is (time, channel, polarization); Tpsr is (time, polarization, channel). Frequencies supplied to the gain estimator are GHz, diode-file frequencies are MHz, temperature is K, and gain is counts/K.
-
-05 / RFI exclusions and baseline removal
-
-Fit and inspect the baseline separately in AA and BB
-
-Calibration converts backend counts to temperature; it does not remove the spectral baseline. The baseline stage fits each polarization independently, subtracts its model on native channels, and only then averages the residual polarizations.
-
-Inspect RFI and H I first. In Apply calibration, zoom through the native band and compare AA/BB. Red bands mark detected RFI; gray marks protected H I. Catalogue priors are not automatic masks. The selected sample currently has no catalogue-guided detections, which does not prove that all channels are clean.
-
-Choose Baseline. The component table initially has a full-band sin/cos component and a degree-1 polynomial over −1500:1500 km/s. Components fit sequential residuals in list order. Use the arrows to change order or × to remove a component.
-
-Protect H I. The default protection is ±250 km/s. Protected channels and detected RFI are excluded from fitting anchors, but the model is subtracted beneath the protected line. Choose a different interval only after inspecting the actual profile.
-
-Adjust one component. Choose polynomial and its degree, or sin/cos with automatic, fixed or bounded period in MHz. Set the velocity fit/apply range, then click Update preview. Each component is applied only within that range; a local model is not extrapolated outside it.
-
-Inspect the residual. Check both polarizations, especially offsets and coherent structure outside H I and excluded RFI. Compare plausible models. A flat-looking average or low residual outside H I does not establish the true baseline under the protected interval.
-
-Save the result. After applying settings, run baseline run and wait in the restored FISH session. If calibration settings changed too, complete the upstream reference/calibration stages first.
-
-Reconstructed from the production stage’s saved coefficients, not a separate presentation fit. The upper panels show calibrated spectra, the first component and total baseline; the lower panels show the local model and residual. Display means of 32 channels and clipped H I peaks expose smaller offsets. Steps at ±1500 km/s follow the component’s explicit application boundary.
-
-Extra exclusions and period-search warnings
-
-Additional baseline-only intervals can be entered in Exclude km/s. For example, the FISH syntax set baseline_exclusions_kms [[800,850]] excludes that interval from fitting; it does not identify an RFI there. Use exclusions only when justified by the observed data.
-
-The default demonstration reports a period at its allowed search boundary in one of two processing chunks. Open Details to identify the component/polarization and compare its residual with alternatives. This is a diagnostic, not an automatic pass/fail verdict. The initial model is illustrative and is not asserted to be scientifically optimal.
-
-Inside protected ±250 km/s, the baseline is inferred from outside anchors and the chosen function. The fit alone cannot measure its true error there. Native-channel scatter also contains radiometer noise; the plotted channel means have lower scatter and should not be confused with native noise.
-
-06 / Doppler alignment and resampling
-
-Generate the final spectral table
-
-The Table stage uses the actual per-spectrum LSRK frequency factors bundled with the example. It aligns baseline-subtracted spectra onto a common output grid and retains one row for each selected timestamp. This is a spectral table, not a spatially gridded cube.
-
-Choose Table in Stage. Keep rebin mode with n_b=2 and output velocity limits −250 to +250 km/s for the default example.
-
-To compare responses, change the rebin factor or select Gaussian with a target n_g in native-channel FWHM units. Update preview and inspect the result; display averaging is a separate plotting control.
-
-Optionally select points with R (rectangle) or P (polygon) on the footprint and use Region mean. This previews a mean without spatial gridding.
-
-Run table run, then wait and status in FISH. The default saved table has 32 rows × 2,485 channels. There is no need to run xy_map for this example.
-
-Mean of the saved 32-row spectral table, n_b=2. The table retains individual spectra; averaging here is for this diagnostic figure.
-
-Read the saved table in Python
-
-Replace the workspace path if you chose another output folder:
-
-from pathlib import Path
-import json
-import numpy as np
-root = Path.home() / "fish-suna01-session"
-manifest = json.loads((root / "table_manifest.json").read_text())
-processed = json.loads(Path(manifest["processed"]).read_text())
-product = processed[0]["products"][0]
-spectra = np.load(product["data"], mmap_mode="r")
-frequency_ghz = np.asarray(manifest["frequency_ghz"])
-print(spectra.shape)  # (32, 2485) for the defaults
-
-07 / Check your answer
-
-Saved outputs and verification
-
-Sun17_A_01 / M01. Faint time curves show raw band medians; solid time curves summarize channel-wise filtered data. Spectral panels use display-only means of 32 channels; native calibration arrays are unchanged.
-
-0 KCropped vs original calibrated-spectrum difference on the server26.43 / 27.35 KMedian Tpsr in AA / BB32 × 65,536 × 2Native calibrated output shape
-
-The compact inputs were compared with three surrounding original CAL files and the full original Tcal file. At the default smoothing settings, the effective Tpsr and all calibrated SCI values were exactly equal on the server (maximum difference 0 K). Small floating-point differences across platforms are allowed.
-
-table_manifest.json
-Settings, output frequencies and paths to the saved spectral table.
-stages/
-Reference arrays, gain coefficients, RFI intervals, baseline fits/reports and disk-backed resampled spectra.
-
-The example processes 32 spectra. The default table has 2,485 channels per spectrum.
-
-Reference quality. A few nonpositive Tpsr values occur at 1420.28808594 MHz (about 0.084% of AA and 0.048% of BB reference samples). That channel is inside the excluded H I gain interval and is not used as a gain anchor. These values are reported, not changed or automatically labelled RFI.
-
-Real-data repeatability does not establish the true astronomical spectrum or absolute calibration accuracy. The calibration diagnostic plots native frequency as topocentric velocity. The baseline plots, viewer and final spectral table use the bundled real LSRK factors. Baseline and RFI quality still require scientific assessment.
 
 Build a FITS cube from a full observation
 
@@ -730,7 +529,196 @@ validation.json  Check passed: true, the maximum and RMS direct-versus-merged di
 
 Expect Complete: cube and a passing validation report. If validation fails, use status to locate the job log and check the reported discrepancy. The numerical check measures gridding consistency on sampled channels. Use channel maps, coverage and spectra to assess baseline quality, calibration and interference.
 
-08 / Parameter changes
+Troubleshooting / check before continuing
+
+Common problems and recovery
+
+Installation fails while building cygrid
+
+If pip ends with Could not build wheels for cygrid, look earlier in the output for the first compiler error. When a wheel matching your Python version and architecture is unavailable, pip builds cygrid from source. The macOS wheels for cygrid 2.0.4 on PyPI target Intel Macs. A source build on Apple Silicon needs a C/C++ toolchain with OpenMP support.
+
+If Apple Clang rejects -fopenmp, use Homebrew LLVM and libomp. For example, after installing them with brew install llvm libomp, run these commands from the FISH repository root:
+
+source .fish-venv/bin/activate
+llvm_dir=$(brew --prefix llvm)
+omp_dir=$(brew --prefix libomp)
+CC="$llvm_dir/bin/clang" CXX="$llvm_dir/bin/clang++" \
+CPPFLAGS="-I$omp_dir/include" LDFLAGS="-L$omp_dir/lib" \
+python -m pip install 'numpy<2' -e '.[qt]'
+python -c 'import cygrid; print(cygrid.__version__)'
+
+The cygrid 2.0.4 source build uses NumPy 1.x headers. Keep NumPy below 2 in this environment to avoid a binary compatibility error on import.
+
+If MacPorts GCC reports quick_exit or at_quick_exit errors in libc++ headers, use the LLVM commands above. If the build still fails, include the first compiler error and a few surrounding lines when reporting the problem. See the cygrid installation guide and cygrid 2.0.4 wheel list.
+
+Symptom  Check and next action
+
+fish or fish-viewer is not found / wrong fish program starts  Activate the Python environment where this source was installed. FISH is this package’s executable; an unrelated operating-system fish shell may also exist. From the package root, python -m fastfish.commands.shell --viewer qt explicitly starts the package prompt.
+
+Qt cannot connect to a display  Use a desktop session for Qt. On a headless host run fish --viewer none for processing, or use the remote-viewer route below. Installing Qt alone does not create a display.
+
+Output directory is not empty  Reopen its existing fish_session.json; do not prepare again. For an independent experiment, choose a new output directory.
+
+A file is missing after moving the package  Sessions contain paths to package inputs. Restore the original location or prepare a new session from the new package location. Copying only fish_session.json does not copy SCI/CAL/Tcal.
+
+Unapplied edits / run commands disabled  Click Update preview and wait. Fix a reported validation error, or Reset edits to discard the draft. The previous plot is not confirmation that a rejected change worked.
+
+Keyboard shortcuts or vertical zoom seem inactive  Click the canvas and hover the target panel. Use Shift+Z for both axes, or View → Plot ranges. Z alone intentionally preserves spectral Y limits. Escape cancels an armed zoom; B undoes a completed view change.
+
+Period at search limit  Read Details and inspect residuals in both polarizations. Compare justified ranges/functions; widening a bound without evidence is not a quality check.
+
+No red RFI bands  Read the detection count and catalogue/profile. Entries are search priors, not guaranteed contamination. Inspect the observed band; zero detections does not prove every spike is astrophysical.
+
+Need smoothing above 10 timestamps  The compact CAL extract lacks the required context. Use a larger real CAL selection; do not disable the support guard.
+
+Complete upstream stage first  Current settings do not have a compatible dependency checkpoint. Run the named upstream stage, wait and check status, then continue downstream.
+
+Stage stopped or failed  Read the exact job log path in the message. Inspect the last traceback and scheduler status. A stopped process is not completion. Preserve the log and resolve the actual error before starting the next stage.
+
+Want progress without stopping the job  Use status or a bounded wait. Ctrl+C during wait returns to the prompt and leaves processing running. Closing the viewer or leaving FISH does not mean the science job was stopped. Use stop only when you intend to terminate the owned active job.
+
+Using the same viewer with server data
+
+The bundled example runs locally. For a remote session, prepare it on the data host. Use the absolute path to its session JSON and the active FISH source directory on that host. With the package and Qt installed on your desktop and working SSH access, the general form is:
+
+fish-viewer --remote USER@HOST \
+  --remote-source /absolute/server/package/src \
+  --session-state /absolute/server/workspace/fish_session.json
+
+The worker reads spectra on the server using its system /usr/bin/python3. The desktop draws the plots. On the data host, use the Python environment that launches FISH to print the active source directory with python -c 'from pathlib import Path; import fastfish; print(Path(fastfish.__file__).resolve().parents[1])'. The session and catalogue paths refer to the server; local Browse is unavailable for a remote catalogue. Use compatible package versions on both hosts. This does not copy an observation onto the desktop and does not create SSH access. Run processing commands in FISH on the data host, not against server paths in a local FISH prompt.
+
+Calibration procedure
+
+The example calls the production calibration functions. It does not maintain a second estimator just for the tutorial. Open each step to see its meaning and code location.
+
+ON − OFF→Tpsr→Gain→Temperature
+
+01 Measure the noise-diode increment
+
+D = PON − POFF20480 × 20480 + 286722
+
+Smooth this increment along time using n_t_cal (default 10 timestamps). The original code uses ON=20480 and OFF=28672. The official FAST backend manual, Section 4 (p. 4) defines their unit as 4 ns. These settings give unequal diode durations: 81.92 μs ON and 114.688 μs OFF.
+
+Timing values used by the original calibration
+Quantity  Calculation  Duration
+
+Diode ON  20480 × 4 ns  81.92 μs
+
+Diode OFF  28672 × 4 ns  114.688 μs
+
+Cycle  (20480 + 28672) × 4 ns  196.608 μs
+
+PSR sample  Sun17 CAL header TBIN  98.304 μs
+
+The extractor averages alternating equal-length PSR sample bins separately. With the assumed phase alignment, the ON-labelled bin receives injection for only 81.92/98.304 = 5/6 of its duration. The required multiplier is therefore tsample/tON = (20480 + 28672)/(2 × 20480) = 1.2. It is not the inverse of the ON fraction of the entire cycle.
+
+The CRAFTS pipeline paper, Section II.1 also documents the unequal diode durations. The numerical settings here come from the original calibration code; the FAST manual establishes the units, not these observation-specific values. This explanation assumes the pulse is confined to the ON-labelled bin. Different settings or phase alignment require a corresponding timing calculation.
+
+Production: src/fastfish/calibration/extracted.py → rebuild_reference
+
+02 Build and align the temperature reference
+
+Tpsr = Tcal × POFF / smooth(D)
+
+The reader smooths the diode-temperature reference over 16 frequency channels and interpolates it to the CAL grid. It retains the production float32 reference rounding. Then n_t_apply independently smooths Tpsr in time before interpolation to SCI midpoints.
+
+The reader converts original SCI UTOBS start times to midpoints using EXPOSURE/2. CAL timestamps already denote midpoints. Time extrapolation is disabled. Smoothing Tpsr does not time-average the science spectra.
+
+Production: rebuild_reference; time matching: scipy.interpolate.interp1d(..., bounds_error=True)
+
+03 Estimate the frequency-dependent gain
+
+Gain anchors = overlap-averaged SCI counts / Tpsr
+
+SCI is averaged into fully covered CAL frequency bins for comparison. A cubic log-gain is fitted independently at every time and for AA/BB, then evaluated on the native SCI grid. Anchors within ±700 km/s of H I are excluded here; this is a gain-fit exclusion, not a baseline-protection setting.
+
+The example calls the production calibration wrapper, including its chunk-level catalogue-guided RFI search. Only observed detections become exclusions. No intervals were detected for this selected chunk at the current thresholds; this does not establish that every channel is clean.
+
+Production: processing/preview.py → calibrate and processing/spectral.py → frequency_gain
+
+04 Apply gain to native science channels
+
+TSCI = PSCI / Gain
+
+The final spectrum retains native channels. Frequencies outside the CAL support remain NaN; they are not extrapolated. The measured background remains because no continuum or baseline has been removed.
+
+Source: fastfish.processing.preview.calibrate
+
+Array dimensions and units. SCI is (time, channel, polarization); Tpsr is (time, polarization, channel). Frequencies supplied to the gain estimator are GHz, diode-file frequencies are MHz, temperature is K, and gain is counts/K.
+
+Fit and inspect the baseline separately in AA and BB
+
+Calibration converts backend counts to temperature; it does not remove the spectral baseline. The baseline stage fits each polarization independently, subtracts its model on native channels, and only then averages the residual polarizations.
+
+Inspect RFI and H I first. In Apply calibration, zoom through the native band and compare AA/BB. Red bands mark detected RFI; gray marks protected H I. Catalogue priors are not automatic masks. The selected sample currently has no catalogue-guided detections, which does not prove that all channels are clean.
+
+Choose Baseline. The component table initially has a full-band sin/cos component and a degree-1 polynomial over −1500:1500 km/s. Components fit sequential residuals in list order. Use the arrows to change order or × to remove a component.
+
+Protect H I. The default protection is ±250 km/s. Protected channels and detected RFI are excluded from fitting anchors, but the model is subtracted beneath the protected line. Choose a different interval only after inspecting the actual profile.
+
+Adjust one component. Choose polynomial and its degree, or sin/cos with automatic, fixed or bounded period in MHz. Set the velocity fit/apply range, then click Update preview. Each component is applied only within that range; a local model is not extrapolated outside it.
+
+Inspect the residual. Check both polarizations, especially offsets and coherent structure outside H I and excluded RFI. Compare plausible models. A flat-looking average or low residual outside H I does not establish the true baseline under the protected interval.
+
+Save the result. After applying settings, run baseline run and wait in the restored FISH session. If calibration settings changed too, complete the upstream reference/calibration stages first.
+
+Reconstructed from the production stage’s saved coefficients, not a separate presentation fit. The upper panels show calibrated spectra, the first component and total baseline; the lower panels show the local model and residual. Display means of 32 channels and clipped H I peaks expose smaller offsets. Steps at ±1500 km/s follow the component’s explicit application boundary.
+
+Extra exclusions and period-search warnings
+
+Additional baseline-only intervals can be entered in Exclude km/s. For example, the FISH syntax set baseline_exclusions_kms [[800,850]] excludes that interval from fitting; it does not identify an RFI there. Use exclusions only when justified by the observed data.
+
+The default demonstration reports a period at its allowed search boundary in one of two processing chunks. Open Details to identify the component/polarization and compare its residual with alternatives. This is a diagnostic, not an automatic pass/fail verdict. The initial model is illustrative and is not asserted to be scientifically optimal.
+
+Inside protected ±250 km/s, the baseline is inferred from outside anchors and the chosen function. The fit alone cannot measure its true error there. Native-channel scatter also contains radiometer noise; the plotted channel means have lower scatter and should not be confused with native noise.
+
+Generate the final spectral table
+
+The Table stage uses the actual per-spectrum LSRK frequency factors bundled with the example. It aligns baseline-subtracted spectra onto a common output grid and retains one row for each selected timestamp. This is a spectral table, not a spatially gridded cube.
+
+Choose Table in Stage. Keep rebin mode with n_b=2 and output velocity limits −250 to +250 km/s for the default example.
+
+To compare responses, change the rebin factor or select Gaussian with a target n_g in native-channel FWHM units. Update preview and inspect the result; display averaging is a separate plotting control.
+
+Optionally select points with R (rectangle) or P (polygon) on the footprint and use Region mean. This previews a mean without spatial gridding.
+
+Run table run, then wait and status in FISH. The default saved table has 32 rows × 2,485 channels. There is no need to run xy_map for this example.
+
+Mean of the saved 32-row spectral table, n_b=2. The table retains individual spectra; averaging here is for this diagnostic figure.
+
+Read the saved table in Python
+
+Replace the workspace path if you chose another output folder:
+
+from pathlib import Path
+import json
+import numpy as np
+root = Path.home() / "fish-suna01-session"
+manifest = json.loads((root / "table_manifest.json").read_text())
+processed = json.loads(Path(manifest["processed"]).read_text())
+product = processed[0]["products"][0]
+spectra = np.load(product["data"], mmap_mode="r")
+frequency_ghz = np.asarray(manifest["frequency_ghz"])
+print(spectra.shape)  # (32, 2485) for the defaults
+
+Saved outputs and verification
+
+Sun17_A_01 / M01. Faint time curves show raw band medians; solid time curves summarize channel-wise filtered data. Spectral panels use display-only means of 32 channels; native calibration arrays are unchanged.
+
+0 KCropped vs original calibrated-spectrum difference on the server26.43 / 27.35 KMedian Tpsr in AA / BB32 × 65,536 × 2Native calibrated output shape
+
+The compact inputs were compared with three surrounding original CAL files and the full original Tcal file. At the default smoothing settings, the effective Tpsr and all calibrated SCI values were exactly equal on the server (maximum difference 0 K). Small floating-point differences across platforms are allowed.
+
+table_manifest.json
+Settings, output frequencies and paths to the saved spectral table.
+stages/
+Reference arrays, gain coefficients, RFI intervals, baseline fits/reports and disk-backed resampled spectra.
+
+The example processes 32 spectra. The default table has 2,485 channels per spectrum.
+
+Reference quality. A few nonpositive Tpsr values occur at 1420.28808594 MHz (about 0.084% of AA and 0.048% of BB reference samples). That channel is inside the excluded H I gain interval and is not used as a gain anchor. These values are reported, not changed or automatically labelled RFI.
+
+Real-data repeatability does not establish the true astronomical spectrum or absolute calibration accuracy. The calibration diagnostic plots native frequency as topocentric velocity. The baseline plots, viewer and final spectral table use the bundled real LSRK factors. Baseline and RFI quality still require scientific assessment.
 
 Parameter tests and code modification
 

@@ -4,21 +4,26 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Install FISH and process the real Sun17 example: prepare a session, inspect calibration and baselines, and save a spectral table.">
 <title>FISH quick start | Lingrui Lin</title>
-<link rel="stylesheet" href="tutorial.css?v=20261203-github">
-<script src="tutorial.js?v=20261203-github" defer></script>
+<link rel="stylesheet" href="tutorial.css?v=20261203-guide">
+<script src="tutorial.js?v=20261203-guide" defer></script>
 </head>
 <body id="top" data-guide="quick">
 <a class="skip-link" href="#lesson">Skip to tutorial</a>
 <header class="docs-topbar">
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="docs-sidebar">Contents</button>
 <a class="docs-brand" href="#top">FISH documentation</a><span class="docs-location"> / Sun17 example</span>
-<a class="author-link" href="../../#tools">Lingrui Lin · Tools</a>
+<a class="author-link" href="../../#tools">Tools</a>
 </header>
 <div class="docs-layout">
 <aside id="docs-sidebar" class="docs-sidebar" aria-label="Tutorial navigation">
 <a class="sidebar-title" href="#top">FISH tutorial</a>
 <p class="sidebar-version">Sun17_A_01 · Bundled example</p>
 <nav class="guide-switcher" aria-label="Guide version"><a href="./" aria-current="page">Quick start</a><a href="detailed.html">Detailed guide</a></nav>
+<form class="guide-search" role="search">
+<label for="guide-query">Search this guide</label>
+<div class="search-row"><input id="guide-query" type="search" placeholder="e.g. baseline" autocomplete="off" required><button type="submit">Go</button></div>
+<p id="search-status" class="search-status" role="status"></p><ul class="search-results"></ul>
+</form>
 <nav class="contents" aria-label="Table of contents">
 <h2>Getting started</h2>
 <a href="#run">1. Install FISH</a>
@@ -33,21 +38,20 @@
 <a href="#modify">Parameters</a>
 <a href="let_agent_read.md" download>AI guide · 中文 / English</a>
 </nav>
-<form class="guide-search" role="search">
-<label for="guide-query">Search this guide</label>
-<div class="search-row"><input id="guide-query" type="search" placeholder="e.g. baseline" autocomplete="off" required><button type="submit">Go</button></div>
-<p id="search-status" class="search-status" role="status"></p><ul class="search-results"></ul>
-</form>
+
 <a class="sidebar-download" href="https://github.com/Astronlin/NJU_FAST_ISM">GitHub project</a>
 </aside>
-<main id="lesson" class="docs-content">
+<main id="lesson" class="docs-content" tabindex="-1">
 <div class="breadcrumb"><a href="../../#tools">Tools</a><span> / FISH tutorial</span></div>
 <section class="intro">
-<img src="fish-logo.png" alt="FISH — FAST Interstellar HI" width="520" style="display:block;max-width:100%;height:auto;margin:0 0 1.5rem;">
+<img class="tutorial-logo" src="fish-logo.png" alt="FISH — FAST Interstellar HI" width="300">
 <h1>FISH quick start</h1>
-<p>Follow the steps below. For explanations and more options, open the <a class="inline-link" href="detailed.html">detailed guide</a>.</p>
-<p>Use the real Sun17_A_01 / M01 example to calibrate spectra, inspect RFI, subtract baselines and save a spectral table.</p>
-<p class="small">The example contains 32 science integrations and both AA/BB polarizations. Its inputs and measured pointings are included in the repository.</p>
+<p class="lede">Calibrate 32 real Sun17_A_01 / M01 spectra, subtract their baselines, and save a spectral table. The repository includes the data for this example.</p>
+<nav class="guide-actions" aria-label="Choose a workflow">
+  <a class="guide-action primary-action" href="#run">Run the example</a>
+  <a class="guide-action" href="#cube">Make a FITS cube</a>
+  <a class="reference-action" href="detailed.html">Detailed guide</a>
+</nav>
 </section>
 <section id="run" class="lesson-section">
 <h2>1. Install FISH</h2>
@@ -58,6 +62,7 @@ python3 -m venv .fish-venv
 source .fish-venv/bin/activate
 python -m pip install -e '.[qt]'</code></pre>
 <p>For later sessions, activate the environment with <code>source .fish-venv/bin/activate</code> from the package folder.</p>
+<p>If installation fails on <code>cygrid</code>, see the <a class="inline-link" href="detailed.html#troubleshooting-cygrid">installation troubleshooting</a>.</p>
 </section>
 <section id="inputs" class="lesson-section">
 <h2>2. Example data</h2>
@@ -80,7 +85,7 @@ python -m pip install -e '.[qt]'</code></pre>
 <pre><code>example ~/fish-suna01-session
 get 0
 tsyscal</code></pre>
-<p>For command-line processing on a server, start with <code>fish --viewer none</code> and enter the same FISH commands.</p>
+<p>On a headless server, start with <code>fish --viewer none</code> and continue to <a class="inline-link" href="#cli">Run the stages</a>. For an existing session, use <code>restore ~/fish-suna01-session/fish_session.json</code>.</p>
 </section>
 <section id="viewer" class="lesson-section">
 <h2>4. Interactive preview</h2>

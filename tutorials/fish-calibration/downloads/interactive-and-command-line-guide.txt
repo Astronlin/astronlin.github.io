@@ -2,11 +2,11 @@ Tools / FISH tutorial
 
 FISH quick start
 
-Follow the steps below. For explanations and more options, open the detailed guide.
+Calibrate 32 real Sun17_A_01 / M01 spectra, subtract their baselines, and save a spectral table. The repository includes the data for this example.
 
-Use the real Sun17_A_01 / M01 example to calibrate spectra, inspect RFI, subtract baselines and save a spectral table.
-
-The example contains 32 science integrations and both AA/BB polarizations. Its inputs and measured pointings are included in the repository.
+Run the example
+Make a FITS cube
+Detailed guide
 
 1. Install FISH
 
@@ -19,6 +19,8 @@ source .fish-venv/bin/activate
 python -m pip install -e '.[qt]'
 
 For later sessions, activate the environment with source .fish-venv/bin/activate from the package folder.
+
+If installation fails on cygrid, see the installation troubleshooting.
 
 2. Example data
 
@@ -47,7 +49,7 @@ example ~/fish-suna01-session
 get 0
 tsyscal
 
-For command-line processing on a server, start with fish --viewer none and enter the same FISH commands.
+On a headless server, start with fish --viewer none and continue to Run the stages. For an existing session, use restore ~/fish-suna01-session/fish_session.json.
 
 4. Interactive preview
 
