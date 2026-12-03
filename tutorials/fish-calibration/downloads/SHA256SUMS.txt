@@ -1,3 +1,3 @@
-69904d25eeabc1ca1ab29a7648c8211a6791fa4388a325696035b9a77fbc5d5b  interactive-and-command-line-guide.txt
-8b20644985a218f9b11175055e5dffc613e24a079afe09678f8bc8489d6285f1  detailed-guide.txt
-b9346d06b5ec5d93dd2bfaed4911103b698904e95c438766f65ed1736785f7eb  ../let_agent_read.md
+9200757cde72d4bb074422b7d447de180d0f186ca53ef0ebe9d407f419089019  interactive-and-command-line-guide.txt
+db4a92bbf45435685434f2aba04712b3e12a6b36b93ddadb5e26e4514a8dacd1  detailed-guide.txt
+a4c3e57dc424c678003f96d152d799d59fb08b9c1a2f13e8bc85da3b50bb5b99  ../let_agent_read.md

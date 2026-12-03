@@ -143,6 +143,8 @@ Look for Complete: cube, then open the directory printed by xy_map. It contains 
 
 To choose the spatial pixel size, add --cell-arcmin 0.5 to xy_map run --validate for 30 arcsec pixels. FISH reuses the spectral table and saved pointings.
 
+In a full project, use set tcal_path, set workers and set coordinate_frame in FISH before go where. Use settings to see the defaults and set KEY VALUE to change the current session. See the parameter examples.
+
 Follow the full scan-to-cube walkthrough for project setup, map settings and the product descriptions.
 
 Parameters

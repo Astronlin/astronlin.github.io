@@ -660,12 +660,28 @@ project /data/PROJECT
 file in org_spec/SCAN/DATE/*_N_*.fits --run-root /data/PROJECT/fish_runs/run01
 list
 
-In the generated fish_runs/run01/config.json, set tcal_path to your observation’s Tcal FITS file. Choose the map coordinate frame before running go where (icrs or galactic). You can select the output cell size at the gridding step below.
+In the same FISH session, set your Tcal file, worker limits and map frame before computing pointings. The example uses ICRS coordinates. Use set coordinate_frame galactic for Galactic coordinates.
 
-go where /workers 4
+set tcal_path "/opt/FISH/Tcal/observation.fits"
+set workers 4
+set io_workers 4
+set pointing_workers 4
+set coordinate_frame icrs
+settings
+go where
+
+Adjust the defaults for this run
+
+settings shows the current values. Use set KEY VALUE before batch processing. The following values are a starting point. Adjust them after inspecting the footprint, calibration and baseline fits.
+
+set n_t_cal 10
+set n_t_apply 10
+set protect_kms 250
+set n_b 2
+set velocity_range_kms [-250,250]
 settings
 
-Inspect the footprint and preview calibration and baseline fits. Confirm that the spectral output range and sampling match your science goal.
+The viewer's Update preview also saves session settings. After a change, use status to see which stage products match the active settings.
 
 2. Save the spectral table and grid it
 
