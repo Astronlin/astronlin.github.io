@@ -51,8 +51,8 @@ Install in a separate environment
 
 Create and activate a Python environment, then install from the repository root.
 
-python3 -m venv .venv-fish
-source .venv-fish/bin/activate
+python3 -m venv .fish-venv
+source .fish-venv/bin/activate
 python -m pip install -e '.[qt]'
 
 Installation does not finish?

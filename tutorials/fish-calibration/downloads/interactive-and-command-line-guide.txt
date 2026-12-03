@@ -14,11 +14,11 @@ Install from the FISH GitHub repository. Use Git and Python 3.8 or later. In a s
 
 git clone https://github.com/Astronlin/NJU_FAST_ISM.git
 cd NJU_FAST_ISM
-python3 -m venv .venv-fish
-source .venv-fish/bin/activate
+python3 -m venv .fish-venv
+source .fish-venv/bin/activate
 python -m pip install -e '.[qt]'
 
-For later sessions, activate the environment with source .venv-fish/bin/activate from the package folder.
+For later sessions, activate the environment with source .fish-venv/bin/activate from the package folder.
 
 2. Example data
 
