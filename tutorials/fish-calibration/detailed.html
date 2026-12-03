@@ -70,8 +70,8 @@
 <p class="section-lede">Use a Python environment with Python ≥3.8 and a compatible scientific stack. The normal package installation includes the full pipeline dependencies; the tutorial itself uses NumPy, SciPy, Astropy, and Matplotlib. No server connection is required. The unattended workflow needs no desktop display; the Qt viewer does.</p>
 <article class="run-step"><span class="step-number">1</span><div><h3 id="run-download-and-unpack">Clone the repository<a class="heading-anchor" href="#run-download-and-unpack" aria-label="Link to this section">¶</a></h3><p>Get the source and bundled example from <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM">GitHub</a>:</p><pre><code>git clone https://github.com/Astronlin/NJU_FAST_ISM.git
 cd NJU_FAST_ISM</code></pre></div></article>
-<article class="run-step"><span class="step-number">2</span><div><h3 id="run-install-in-a-separate-environment">Install in a separate environment<a class="heading-anchor" href="#run-install-in-a-separate-environment" aria-label="Link to this section">¶</a></h3><p>Create and activate a Python environment, then install from the repository root.</p><pre><code>python3 -m venv .venv
-source .venv/bin/activate
+<article class="run-step"><span class="step-number">2</span><div><h3 id="run-install-in-a-separate-environment">Install in a separate environment<a class="heading-anchor" href="#run-install-in-a-separate-environment" aria-label="Link to this section">¶</a></h3><p>Create and activate a Python environment, then install from the repository root.</p><pre><code>python3 -m venv .venv-fish
+source .venv-fish/bin/activate
 python -m pip install -e '.[qt]'</code></pre><details><summary>Installation does not finish?</summary><p>Read the first dependency error. The full package includes cygrid, whose installation depends on your platform and available compiled dependencies. Use a compatible scientific Python environment rather than replacing your working system Python.</p></details></div></article>
 
 </section>
