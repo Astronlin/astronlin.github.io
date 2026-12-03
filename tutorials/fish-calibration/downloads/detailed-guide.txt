@@ -57,7 +57,7 @@ python -m pip install -e '.[qt]'
 
 Installation does not finish?
 
-Read the first dependency error. The full package includes cygrid, whose installation depends on your platform and available compiled dependencies. Use a compatible scientific Python environment rather than replacing your working system Python.
+Read the first dependency error. If the build fails on cygrid, see “Installation fails while building cygrid” below. The full package includes cygrid, whose installation depends on your platform and available compiled dependencies. Use a compatible scientific Python environment rather than replacing your working system Python.
 
 Start here / choose your route
 
@@ -471,6 +471,17 @@ Fingerprints determine product compatibility. The current settings can point to 
 Troubleshooting / check before continuing
 
 Common problems and recovery
+
+Installation fails while building cygrid
+
+If pip ends with Could not build wheels for cygrid, look earlier in the output for the first compiler error. When a wheel matching your Python version and architecture is unavailable, pip builds cygrid from source. The macOS wheels for cygrid 2.0.4 on PyPI target Intel Macs. A source build on Apple Silicon needs a C/C++ toolchain with OpenMP support.
+
+On a Mac with MacPorts GCC 14 already installed at the paths below, retry from the FISH repository root in your system terminal:
+
+source .fish-venv/bin/activate
+CC=/opt/local/bin/gcc-mp-14 CXX=/opt/local/bin/g++-mp-14 python -m pip install -e '.[qt]'
+
+Use the paths for your installed OpenMP-capable compilers if they differ. If the build still fails, include the first compiler error and a few surrounding lines when reporting the problem. See the cygrid installation guide and cygrid 2.0.4 wheel list.
 
 Symptom  Check and next action
 
