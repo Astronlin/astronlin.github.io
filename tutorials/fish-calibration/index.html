@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Install FISH and process the real Sun17 example: prepare a session, inspect calibration and baselines, and save a spectral table.">
+<meta name="description" content="Install FISH and process the real Sun17 example: prepare a session, inspect calibration and baselines, save a spectral table, and build a teaching cube.">
 <title>FISH quick start | Lingrui Lin</title>
 <link rel="stylesheet" href="tutorial.css?v=20261203-guide">
 <script src="tutorial.js?v=20261203-guide" defer></script>
@@ -33,7 +33,7 @@
 <a href="#viewer">4. Interactive preview</a>
 <a href="#cli">5. Run the stages</a>
 <a href="#results">6. Read the outputs</a>
-<a href="#cube">7. Make a cube from your scans</a>
+<a href="#cube">7. Build the teaching cube</a>
 <h2>Reference</h2>
 <a href="#modify">Parameters</a>
 <a href="let_agent_read.md" download>AI guide · 中文 / English</a>
@@ -46,7 +46,7 @@
 <section class="intro">
 <img class="tutorial-logo" src="fish-logo.png" alt="FISH — FAST Interstellar HI" width="300">
 <h1>FISH quick start</h1>
-<p class="lede">Calibrate 32 real Sun17_A_01 / M01 spectra, subtract their baselines, and save a spectral table. The repository includes the data for this example.</p>
+<p class="lede">Calibrate 32 real Sun17_A_01 / M01 spectra, subtract their baselines, and build a teaching cube. The repository includes the data for this example.</p>
 <nav class="guide-actions" aria-label="Choose a workflow">
   <a class="guide-action primary-action" href="#run">Run the example</a>
   <a class="guide-action" href="#cube">Make a FITS cube</a>
@@ -75,7 +75,7 @@ python -m pip install -e '.[qt]'</code></pre>
     pointings.npz         # Positions and LSRK factors
     provenance.json       # Input sources and checksums
   README.md               # FISH commands and input descriptions</code></pre>
-<p>The native spectra retain 65,536 channels. Processing produces a <strong>32 × 2,485</strong> spectral table with the default settings. For spatial gridding, follow the <a class="inline-link" href="#cube">cube steps for your own scan data</a>.</p>
+<p>The native spectra retain 65,536 channels. Processing produces a <strong>32 × 2,485</strong> spectral table with the default settings. Use the same session to <a class="inline-link" href="#cube">build the teaching cube</a>.</p>
 </section>
 <section id="start-here" class="lesson-section">
 <h2>3. Open a session</h2>
@@ -102,18 +102,18 @@ tsyscal</code></pre>
 <thead><tr><th>Page</th><th>What to do</th></tr></thead>
 <tbody>
 <tr id="calculation"><td>Tsys calibration</td><td>Set ON−OFF smoothing and Tpsr smoothing. Start with 10 for both.</td></tr>
-<tr><td>Apply calibration</td><td>Compare raw counts above with calibrated temperature below. Inspect AA/BB and the red detected-RFI bands. Load a catalogue through <strong>Workflow → RFI catalogue…</strong>.</td></tr>
+<tr><td>Apply calibration</td><td>Compare raw counts above with calibrated temperature below. Inspect AA/BB and the red detected-RFI bands. Load a catalogue through <strong>Processing workflow → Apply calibration → Load catalogue</strong>.</td></tr>
 <tr id="baseline"><td>Baseline</td><td>Use <strong>+ Add component</strong> to add sin/cos or a polynomial. Set each range, period or degree. Inspect the fitted components and residuals.</td></tr>
 <tr id="resampling"><td>Table</td><td>Choose <strong>rebin</strong>, <strong>n_b = 2</strong>, and output velocities <strong>−250 to +250 km/s</strong>.</td></tr>
 </tbody></table></div>
-<p>After editing parameters, click <strong>Update preview</strong> and wait for <strong>Settings applied</strong>.</p>
+<p>Use <strong>Processing workflow</strong> to edit parameters and run stages. <strong>Apply settings</strong> saves the settings and refreshes the spectrum plot.</p>
 <h3 id="viewer-plot-controls">Plot controls</h3>
 <ul class="viewer-instructions">
 <li><strong>Z</strong>: drag to zoom in velocity. <strong>Shift+Z</strong>: zoom both axes.</li>
 <li><strong>B / F</strong>: previous view / full view.</li>
 <li><strong>View → Plot ranges…</strong>: enter exact horizontal and vertical limits.</li>
 <li><strong>View → Display tools</strong>: choose centered steps or lines and display averaging.</li>
-<li><strong>Settings</strong>: show the parameter console; its menu can detach it into a separate window.</li>
+
 </ul>
 </section>
 <section id="cli" class="lesson-section">
@@ -148,14 +148,16 @@ status</code></pre>
 <pre><code>restore ~/fish-suna01-session/fish_session.json</code></pre>
 </section>
 <section id="cube" class="lesson-section">
-<h2>7. Make a cube from your own scans</h2>
-<p>The bundled example saves a spectral table. For a FITS cube, prepare your own full scan selection with matching CAL and pointings. After <code>table run</code> completes for that observation, enter these commands in the same FISH session:</p>
+<h2>7. Build the teaching cube</h2>
+<p>After saving the example’s spectral table, open <strong>Processing workflow → Cube (xy_map)</strong>. Keep <strong>Validate cube</strong> checked and click <strong>Build cube</strong>. After completion, choose a channel and click <strong>Show channel from saved cube</strong>.</p>
+<p>For the same step at the FISH prompt, run:</p>
 <pre><code>xy_map run --validate
 wait
 status
 xy_map</code></pre>
 <p>Look for <code>Complete: cube</code>, then open the directory printed by <code>xy_map</code>. It contains <code>*_cube.fits</code>, <code>coverage.fits</code> and <code>validation.json</code>. Check <code>passed: true</code> in the validation report.</p>
-<p>To choose the spatial pixel size, add <code>--cell-arcmin 0.5</code> to <code>xy_map run --validate</code> for 30 arcsec pixels. FISH reuses the spectral table and saved pointings.</p>
+<p>The example uses a 0.5 arcmin cell by default. To try a different size, add <code>--cell-arcmin SIZE</code> or set the cell in Qt. FISH reuses the spectral table and saved pointings.</p>
+<p class="note"><strong>Teaching cube.</strong> The 32 integrations follow one short M01 beam track. Use the cube to practise gridding, validation and channel inspection. Scientific mapping requires scans that cover the target field.</p>
 <p>In a full project, use <code>set tcal_path</code>, <code>set workers</code> and <code>set coordinate_frame</code> in FISH before <code>go where</code>. Use <code>settings</code> to see the defaults and <code>set KEY VALUE</code> to change the current session. See <a class="inline-link" href="detailed.html#cube-settings">the parameter examples</a>.</p>
 <p>Follow the <a class="inline-link" href="detailed.html#cube">full scan-to-cube walkthrough</a> for project setup, map settings and the product descriptions.</p>
 </section>
@@ -181,7 +183,7 @@ xy_map</code></pre>
 <tr><td>Rebin n_b</td><td>2</td><td>Spectral rebinning factor.</td></tr>
 <tr><td>Output velocity</td><td>−250 to +250 km/s</td><td>LSRK interval retained in the spectral table.</td></tr>
 </tbody></table></div>
-<p>Set parameters in the viewer and apply them with <strong>Update preview</strong>. For a reported period at the search limit, open <strong>Details…</strong> and inspect the residual.</p>
+<p>Set parameters in <strong>Processing workflow</strong> and click <strong>Apply settings</strong>. For a reported period at the search limit, open <strong>Details…</strong> and inspect the residual.</p>
 </section>
 <footer class="tutorial-footer"><p><a class="inline-link" href="let_agent_read.md" download>let_agent_read.md · Guide for AI assistants · 中英双语</a></p>
 <p><a class="inline-link" href="downloads/interactive-and-command-line-guide.txt" download>Text guide</a> · <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/tree/main/examples/minimal_calibration">Example README</a> · <a class="inline-link" href="downloads/SHA256SUMS.txt">Checksums</a> · <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM">Project repository</a></p>

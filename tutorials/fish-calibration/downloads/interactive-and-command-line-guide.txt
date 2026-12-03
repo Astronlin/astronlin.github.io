@@ -2,10 +2,12 @@ Tools / FISH tutorial
 
 FISH quick start
 
-Calibrate 32 real Sun17_A_01 / M01 spectra, subtract their baselines, and save a spectral table. The repository includes the data for this example.
+Calibrate 32 real Sun17_A_01 / M01 spectra, subtract their baselines, and build a teaching cube. The repository includes the data for this example.
 
 Run the example
+
 Make a FITS cube
+
 Detailed guide
 
 1. Install FISH
@@ -35,7 +37,7 @@ examples/minimal_calibration/
     provenance.json       # Input sources and checksums
   README.md               # FISH commands and input descriptions
 
-The native spectra retain 65,536 channels. Processing produces a 32 × 2,485 spectral table with the default settings. For spatial gridding, follow the cube steps for your own scan data.
+The native spectra retain 65,536 channels. Processing produces a 32 × 2,485 spectral table with the default settings. Use the same session to build the teaching cube.
 
 3. Open a session
 
@@ -67,13 +69,13 @@ Page  What to do
 
 Tsys calibration  Set ON−OFF smoothing and Tpsr smoothing. Start with 10 for both.
 
-Apply calibration  Compare raw counts above with calibrated temperature below. Inspect AA/BB and the red detected-RFI bands. Load a catalogue through Workflow → RFI catalogue….
+Apply calibration  Compare raw counts above with calibrated temperature below. Inspect AA/BB and the red detected-RFI bands. Load a catalogue through Processing workflow → Apply calibration → Load catalogue.
 
 Baseline  Use + Add component to add sin/cos or a polynomial. Set each range, period or degree. Inspect the fitted components and residuals.
 
 Table  Choose rebin, n_b = 2, and output velocities −250 to +250 km/s.
 
-After editing parameters, click Update preview and wait for Settings applied.
+Use Processing workflow to edit parameters and run stages. Apply settings saves the settings and refreshes the spectrum plot.
 
 Plot controls
 
@@ -84,8 +86,6 @@ B / F: previous view / full view.
 View → Plot ranges…: enter exact horizontal and vertical limits.
 
 View → Display tools: choose centered steps or lines and display averaging.
-
-Settings: show the parameter console; its menu can detach it into a separate window.
 
 5. Run the stages
 
@@ -132,9 +132,11 @@ To continue later, start FISH and restore:
 
 restore ~/fish-suna01-session/fish_session.json
 
-7. Make a cube from your own scans
+7. Build the teaching cube
 
-The bundled example saves a spectral table. For a FITS cube, prepare your own full scan selection with matching CAL and pointings. After table run completes for that observation, enter these commands in the same FISH session:
+After saving the example’s spectral table, open Processing workflow → Cube (xy_map). Keep Validate cube checked and click Build cube. After completion, choose a channel and click Show channel from saved cube.
+
+For the same step at the FISH prompt, run:
 
 xy_map run --validate
 wait
@@ -143,7 +145,9 @@ xy_map
 
 Look for Complete: cube, then open the directory printed by xy_map. It contains *_cube.fits, coverage.fits and validation.json. Check passed: true in the validation report.
 
-To choose the spatial pixel size, add --cell-arcmin 0.5 to xy_map run --validate for 30 arcsec pixels. FISH reuses the spectral table and saved pointings.
+The example uses a 0.5 arcmin cell by default. To try a different size, add --cell-arcmin SIZE or set the cell in Qt. FISH reuses the spectral table and saved pointings.
+
+Teaching cube. The 32 integrations follow one short M01 beam track. Use the cube to practise gridding, validation and channel inspection. Scientific mapping requires scans that cover the target field.
 
 In a full project, use set tcal_path, set workers and set coordinate_frame in FISH before go where. Use settings to see the defaults and set KEY VALUE to change the current session. See the parameter examples.
 
@@ -179,7 +183,7 @@ Rebin n_b  2  Spectral rebinning factor.
 
 Output velocity  −250 to +250 km/s  LSRK interval retained in the spectral table.
 
-Set parameters in the viewer and apply them with Update preview. For a reported period at the search limit, open Details… and inspect the residual.
+Set parameters in Processing workflow and click Apply settings. For a reported period at the search limit, open Details… and inspect the residual.
 
 let_agent_read.md · Guide for AI assistants · 中英双语
 

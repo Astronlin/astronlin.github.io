@@ -2,10 +2,12 @@ Tools / FISH spectral workflow
 
 FISH detailed guide
 
-Work through the bundled Sun17 example in Qt or at the FISH prompt. Use the full-observation walkthrough to turn your own scans into a FITS cube.
+Work through the bundled Sun17 example in Qt or at the FISH prompt. Build a teaching FITS cube, then use the full-observation walkthrough for your own scans.
 
 Run the example
-Make a FITS cube
+
+Build the teaching cube
+
 Quick start
 
 Install or update FISH
@@ -13,6 +15,7 @@ Install or update FISH
 Use a Python environment with Python ≥3.8 and a compatible scientific stack. The normal package installation includes the full pipeline dependencies; the tutorial itself uses NumPy, SciPy, Astropy, and Matplotlib. No server connection is required. The unattended workflow needs no desktop display; the Qt viewer does.
 
 1
+
 Clone the repository
 
 Get the source and bundled example from GitHub:
@@ -21,6 +24,7 @@ git clone https://github.com/Astronlin/NJU_FAST_ISM.git
 cd NJU_FAST_ISM
 
 2
+
 Install in a separate environment
 
 Create and activate a Python environment, then install from the repository root.
@@ -47,15 +51,22 @@ The example contains actual Sun17_A_01 observations from 10 October 2021: M01, 3
 
 The selection contains 6.442450944 seconds of exposure. Matching ON/OFF and diode-reference extracts retain context for the two default 10-timestamp filters and the 16-frequency-channel Tcal filter.
 
-These are observed spectra, with no simulated signal or truth array. The original files are preserved. The complete example runs through baseline subtraction and Doppler-aligned resampling. Actual saved pointings and frequency factors are included; there is no need to download full telemetry. Spatial gridding is the only omitted production stage.
+These are observed spectra, with no simulated signal or truth array. The original files are preserved. The complete example runs through baseline subtraction and Doppler-aligned resampling. Actual saved pointings and frequency factors are included; there is no need to download full telemetry. The saved pointings also support a teaching cube along the short M01 track.
 
 science.fits · 16,796,160 bytes
+
 32 times × 65,536 channels × AA/BB; original counts and scalar metadata.
+
 on_off.fits · 279,360 bytes
+
 64 times × OFF/ON × AA/BB × 261 channels.
+
 tcal_reference.fits · 106,560 bytes
+
 M01, 4,197 diode-reference channels including smoothing context.
+
 provenance.json
+
 Original basenames and slices, midpoint ranges, exact sizes, SHA256 hashes, and extraction comparison.
 
 Data volume. The three FITS files total 17,182,080 bytes (16.39 MiB). All 19 beams of Sun17_A_01 would require 82,037,318,400 bytes of narrow-band SCI and 10,288,290,240 bytes of extracted CAL; the whole scan is unnecessary for this calibration example.
@@ -70,7 +81,7 @@ Complete installation above first. All operating-system commands below are enter
 
 Route A · inspect, then process
 
-Recommended for your first attempt. Prepare an empty session, inspect every stage in the Qt viewer, apply your settings, then save the four processing stages from FISH.
+Recommended for your first attempt. Prepare an empty session, inspect every stage in the Qt viewer, apply your settings, then save the processing stages and teaching cube.
 
 Follow the viewer walkthrough and the control reference, then save from the command line.
 
@@ -82,9 +93,9 @@ Follow the command-line walkthrough.
 
 One session, one set of settings. Use one output directory throughout your chosen route. The examples below use ~/fish-suna01-session. Use a fresh directory for a new session. Original inputs remain in the cloned repository, so keep that package at the same location while using its session.
 
-Prepare inputs & pointings→Inspect / adjust→Reference→Calibration + RFI→Baseline→Spectral table
+Prepare inputs & pointings→Inspect / adjust→Reference→Calibration + RFI→Baseline→Spectral table→Teaching cube
 
-This example starts with extracted ON/OFF data. It does not demonstrate extraction from raw PSR files. Its real pointings and LSRK factors are already supplied; it does not recalculate telemetry. These choices keep the dataset small while exercising all four spectral processing stages.
+This example starts with extracted ON/OFF data. It does not demonstrate extraction from raw PSR files. Its real pointings and LSRK factors are already supplied; it does not recalculate telemetry. These choices keep the dataset small while exercising calibration through gridding.
 
 Interactive workflow with the Qt viewer
 
@@ -112,32 +123,24 @@ Run the viewer on a machine with a desktop display; a headless Linux server need
 2. Inspect the temperature reference
 
 Select Tsys calibration in the Stage menu. Click one of the 32 points in the footprint; Previous / Next also changes the selected spectrum.
-
-Keep Tpsr smoothing = 10, change ON−OFF smoothing from 10 to 5, then click Update preview. Compare the reference curves. This first filter changes the ON−OFF used to derive Tpsr.
-
+In Processing workflow → Tsys calibration, keep Tpsr smoothing = 10, change ON−OFF smoothing from 10 to 5, then click Apply settings. Compare the reference curves. This first filter changes the ON−OFF used to derive Tpsr.
 Restore ON−OFF smoothing to 10, change Tpsr smoothing to 5 and update again. This second filter acts on Tpsr before matching SCI timestamps. The two changes need not have identical effects.
-
-Use Reset edits to discard pending, unapplied edits. Once an edit has been applied, restore a value explicitly and click Update preview. Use values 1–10; larger filters require a longer CAL extract and are rejected in this teaching session.
+Use smoothing windows from 1 to 10 for this teaching session. Restore both values to 10 for the default result.
 
 3. Inspect calibrated spectra
 
 Choose Apply calibration. The upper plot is raw SCI counts; the lower plot is temperature in K for the same observation. No baseline has yet been subtracted.
-
 Switch between AA and BB. Compare their gain-calibrated spectra; do not expect the backend counts or bandpass to be identical.
-
 Use Z for horizontal zoom, Shift+Z for both axes, B for the previous view, F for full extent, and Escape to cancel selection. For exact limits, use View → Plot ranges….
-
 Open View → Display tools to switch between centered steps and lines, or adjust display averaging. These settings affect drawing, not the calibration arrays.
 
 4. Try baseline and spectral-output previews
 
 Choose Baseline. Inspect the observed spectrum, fitted components and residual. The initial list contains sin/cos plus a local degree-1 polynomial. Each component fits and applies only within its listed range; protected H I and detected RFI do not anchor the fit.
+In Processing workflow → Baseline, use + Add component, choose a function and range, then Apply settings. Change one parameter at a time. If a period reaches its search limit, open Details… and inspect the residual rather than assuming the fit is correct.
+Choose Table. In the workflow’s Table page, set rebinning n_b or the Gaussian target n_g, and the output velocity limits. Update the preview. Select a region on the footprint with R (rectangle) or P (polygon), then use Region mean to inspect its mean spectrum.
 
-Use + Add component, choose a function and range, then Update preview. Change one parameter at a time. If a period reaches its search limit, open Details… and inspect the residual rather than assuming the fit is correct.
-
-Choose Table. Set rebinning n_b or the Gaussian target n_g, and the output velocity limits. Update the preview. Select a region on the footprint with R (rectangle) or P (polygon), then use Region mean to inspect its mean spectrum.
-
-What the bundled example supports. All 32 positions, midpoint times and LSRK frequency factors are real values saved from the verified Sun17 reduction. No sky coordinates are invented. The desktop viewer and complete workflow use these LSRK factors. This short, one-beam extract supports saving all four spectral stages, but is unsuitable for a meaningful spatial cube. Only gridding is disabled. The full raw telemetry and full scan are not needed to run it.
+What the bundled example supports. All 32 positions, midpoint times and LSRK frequency factors are real values saved from the verified Sun17 reduction. No sky coordinates are invented. The desktop viewer and complete workflow use these LSRK factors. The saved inputs are sufficient to generate the example cube. Its 32 positions span one short beam track and are suited to gridding practice and channel inspection.
 
 5. Save the processing stages with your chosen settings
 
@@ -151,9 +154,11 @@ baseline run
 wait
 table run
 wait
-status
+xy_map run --validate
+wait
+xy_map
 
-Run the commands one stage at a time and inspect any failure before proceeding. These commands process the compact dataset itself. Run commands… copies this same sequence, ending at Table. If editing settings in the terminal while the viewer is open, refresh the viewer before making further edits. Different settings receive different stage fingerprints; previous results are retained.
+Run the commands one stage at a time and inspect any failure before proceeding. These commands process the compact dataset itself. Run commands… copies the full sequence. If editing settings in the terminal while the viewer is open, refresh the viewer before making further edits. Different settings receive different stage fingerprints; previous results are retained.
 
 For your own scan data, follow Build a FITS cube for project setup and the complete run sequence.
 
@@ -175,11 +180,8 @@ example ~/fish-suna01-session
 tsyscal
 
 Check that Stage = Footprint. This example contains only 32 positions from M01, so the map is a short track, not a two-dimensional survey.
-
 Choose Tsys calibration. Click a point on the map, or use Previous / Next. Confirm the selection line changes. Row 0 corresponds to original SCI row 1040; row 31 corresponds to original row 1071.
-
 To select another spectrum later, click a pointing again. Selecting it updates the requested preview; it does not discard other loaded spectra or change the batch selection.
-
 Keep the same session open for the remaining steps. To reopen the viewer, run fish-viewer --session-state "$HOME/fish-suna01-session/fish_session.json" in a system terminal.
 
 2. Understand the main controls before changing science settings
@@ -190,73 +192,51 @@ Stage / Next step →  Select the inspection page.  The displayed diagnostic, no
 
 AA / BB / average  Inspect AA and BB individually before their mean.  The displayed polarization. Baseline processing fits AA/BB separately.
 
-Settings  Show or hide the parameter area. Its arrow menu offers Detach parameter console; select Attach parameter console to put it back.  Window layout only.
+Processing workflow…  Open the separate window for parameters and batch runs.  The spectrum window handles selection, zoom and display.
 
-Update preview  After editing parameters, click once and wait for the result.  Saves the accepted settings to this session and recalculates the requested preview. It does not run all spectra or replace completed stage files.
-
-Reset edits  Discard unapplied edits.  Restores the controls to the session’s saved settings. It is not an undo for already applied edits.
+Apply settings  After editing parameters, click once and wait for the result.  Saves the accepted settings to this session and recalculates the requested preview. It does not run all spectra or replace completed stage files.
 
 Refresh  Reload the session after changes made elsewhere, especially in the FISH prompt.  Synchronizes the window with current saved state.
 
-Run commands…  Read the run folder, then use Copy commands only and paste into FISH.  Copies commands; clicking it does not start processing. This example’s list ends at Table.
+Run commands…  Read the run folder, then use Copy commands only and paste into FISH.  Copies commands; clicking it does not start processing. The sequence includes the teaching cube.
 
-How to confirm an edit: after changing a field, the window reports Unapplied edits · Update preview. After a successful update it reports Settings applied. If an error appears, read it and correct the value; do not treat the old plotted curve as the result of the rejected edit. Before copying run commands, apply all intended edits and wait for the preview to finish.
+How to confirm an edit: click Apply settings in Processing workflow and inspect the updated spectrum. The stage run button saves the settings and processes the loaded selection.
 
 3. Tsys calibration: choose the two time filters
 
 Use the Tsys calibration page. The upper plot compares raw and filtered Tpsr; the lower plot displays filtered Tpsr separately. These frequency summaries are diagnostics, not a replacement for the channel-dependent reference.
-
 Start with ON−OFF smoothing = 10 and Tpsr smoothing = 10. The first smooths the increment used to calculate Tpsr; the second smooths Tpsr before matching science times. Neither averages SCI timestamps together.
-
 Change only ON−OFF smoothing to 5, update and inspect AA/BB. Then restore it to 10. Change only Tpsr smoothing to 5 and compare. Restore both to 10 before reproducing the supplied default result.
-
 Values 1–10 are supported by this extract; 1 disables that time filter. Larger values need additional CAL context. Do not bypass the context check.
-
 Look for discontinuities, extreme values or invalid reference anchors. A visually smooth reference alone does not guarantee valid calibration. Continue to the calibrated spectra before deciding whether a setting is acceptable.
 
 4. Apply calibration: inspect temperatures and RFI
 
 Choose Apply calibration. The upper plot is raw SCI backend counts, the lower plot is calibrated K for the same timestamp/polarization. Their vertical scales differ because their units differ. Baseline subtraction has not yet happened.
-
 Inspect AA, then BB. Zoom across the full band as well as around H I. The central bright line is not automatically interference.
-
 Read the mask legend: Detected RFI is shown with red bands and a count; Protected H I is gray. A count of zero means no detections by the current search, not proof of an interference-free spectrum.
-
-To load a catalogue, open Workflow → RFI catalogue… (also available from the display tools). Enter packaged for the distributed reference, or a compatible catalogue JSON path. Use Browse for a local file. For a remote viewer, enter the path on the data server. Choose a profile only if it matches the observation; leave it blank for catalogue statistics only, then click Open.
-
+To load a catalogue, open Processing workflow → Apply calibration → Load catalogue. Enter packaged for the distributed reference, or a compatible catalogue JSON path. Use Browse for a local file. For a remote viewer, enter the path on the data server. Choose a profile only if it matches the observation; leave it blank for catalogue statistics only, then click Load catalogue.
 Catalogue entries guide the observed-spectrum search. They are not unconditional channel masks. Loading saves the choice for later runs and refreshes the preview; it does not rewrite completed products. A manually chosen baseline exclusion is also not an automatic RFI identification.
 
 5. Baseline: build, inspect and revise the component list
 
 Choose Baseline, select AA and inspect the upper observed/model curves and lower residual. Repeat for BB. First keep the supplied sin/cos followed by a degree-1 polynomial.
-
 Each row is one component. Choose sin/cos or polynomial. For a polynomial set its degree n. For sin/cos enter a period in MHz as auto, a fixed value, or min:max. The degree control does not select the sinusoidal period.
-
 Use Fit & apply range = full for the full native band or -1500:1500 for that LSRK interval. A component fits the residual left by preceding rows and is subtracted only inside its own range. A local function is not extrapolated outside its range.
-
 Use + Add component to add a function, ↑ / ↓ to change order and × to remove it. Order matters because fitting is sequential. Change one item at a time, then update and inspect the result.
-
 Keep Protect ±km/s = 250 for reproducing the example. This excludes the central H I range from fitting anchors; it does not leave the baseline unsubtracted beneath H I. Detected RFI and extra exclusions are also omitted from anchors.
-
 For an additional baseline-only exclusion, enter paired intervals such as [[800,850],[-900,-850]] in Exclude km/s. Use [] for none. These are syntax examples, not identified contamination in this dataset. Do not exclude real emission without examining it.
-
 Use Baseline zoom or set exact plot limits to inspect small offsets. The H I peak may extend beyond a tight intensity range; that is display clipping, not lost channels.
-
 If Period at search limit appears, open Details…. It means the selected period lies at an allowed search boundary. Compare the residual and alternative justified functions/ranges. It does not by itself prove either a good fit or a failed fit.
-
 Check clean channels outside protected H I for offsets and coherent structure. Also compare H I profiles between reasonable choices. Because the protected interval is not fitted, a low outside residual cannot establish the true baseline underneath it.
 
 6. Table: choose the spectral response and output interval
 
-Choose Table. Its upper plot is the selected native spectrum; the lower plot is the resampled product. The two plots can differ in channel spacing and response.
-
+Choose Table. Its upper plot is the selected native spectrum; the lower plot is the resampled product. The lower plot shows each output channel and labels the method, channel count and channel spacing.
 For the default result choose rebin, n_b = 2, and output velocities −250 to +250 km/s. Update the preview. The output uses the real LSRK factors for each timestamp.
-
 For a comparison, select gaussian and set n_g, the target final Gaussian FWHM in native-channel units. It must not be smaller than the assumed native FWHM. Output spacing follows n_b in rebin mode or the final Gaussian FWHM in Gaussian mode. These settings change the science response; they are not merely display averaging.
-
 To preview a spatial-selection mean, place the mouse over the footprint, press R or P, adjust the rectangle/polygon using its handles, and click Region mean. This is a preview limited to at most 128 spectra, with no gridding. It does not redefine which spectra a later stage run processes.
-
-Return to the default settings if reproducing the default example. Check Settings applied and continue to the command-line saving steps below.
+Return to the default settings if reproducing the default example. Click Apply settings and continue to the command-line saving steps below.
 
 7. Zoom, vertical ranges and plotting style
 
@@ -369,7 +349,7 @@ table run
 wait
 status
 
-Expected: Complete: resample, with a root-level table_manifest.json. The default disk-backed table has 32 rows × 2,485 channels. Each row is one selected timestamp; its spectrum has been baseline-subtracted, Doppler-aligned and resampled. For a cube from a full observation, continue with spatial gridding.
+Expected: Complete: resample, with a root-level table_manifest.json. The default disk-backed table has 32 rows × 2,485 channels. Each row is one selected timestamp; its spectrum has been baseline-subtracted, Doppler-aligned and resampled. Continue with the teaching cube.
 
 Step 7 · save your session and leave safely
 
@@ -442,9 +422,29 @@ Plot style, display averaging, colors or zoom  No processing rerun. These are dr
 
 Fingerprints determine product compatibility. The current settings can point to a different stage directory even though older products remain on disk. Use status after an edit; do not rename old products to make a dependency appear satisfied.
 
+Build the Sun17 teaching cube
+
+Use the same session after the spectral table completes. The cube uses the example’s measured sky positions and the default 0.5 arcmin cells.
+
+Qt workflow
+
+Open Processing workflow → Cube (xy_map). Keep Validate cube checked.
+Click Build cube and wait for completion.
+Set a channel index and click Show channel from saved cube. Check the velocity next to the channel number.
+
+FISH prompt
+
+xy_map run --validate
+wait
+xy_map
+
+Open the directory printed by xy_map. Inspect Sun17_A_01_M01_teaching_cube.fits and coverage.fits, and check passed: true in validation.json. You can also use --cell-arcmin SIZE to choose a different pixel size.
+
+Teaching use. All 32 integrations are from one short M01 beam track. Use the cube to learn gridding, numerical validation and channel inspection. The kernel spreads weight around the track, so the visible footprint does not represent independent two-dimensional sky coverage.
+
 Build a FITS cube from a full observation
 
-Use a scan selection with pointings that cover your target on the sky. The bundled Sun17 extract is a short single-beam track and demonstrates the workflow through the spectral table. The steps here use your own observation to make a cube.
+Use a scan selection with pointings that cover your target on the sky. For the included Sun17 track, start with the teaching cube. Use this section to prepare and grid your own observation.
 
 1. Prepare CAL, science spectra and pointings
 
@@ -480,7 +480,7 @@ set n_b 2
 set velocity_range_kms [-250,250]
 settings
 
-The viewer's Update preview also saves session settings. After a change, use status to see which stage products match the active settings.
+The viewer's Apply settings also saves session settings. After a change, use status to see which stage products match the active settings.
 
 2. Save the spectral table and grid it
 
@@ -561,7 +561,7 @@ Output directory is not empty  Reopen its existing fish_session.json; do not pre
 
 A file is missing after moving the package  Sessions contain paths to package inputs. Restore the original location or prepare a new session from the new package location. Copying only fish_session.json does not copy SCI/CAL/Tcal.
 
-Unapplied edits / run commands disabled  Click Update preview and wait. Fix a reported validation error, or Reset edits to discard the draft. The previous plot is not confirmation that a rejected change worked.
+Build cube unavailable  Open the example or an observation with saved pointings, complete the spectral table, and use the current FISH checkout.
 
 Keyboard shortcuts or vertical zoom seem inactive  Click the canvas and hover the target panel. Use Shift+Z for both axes, or View → Plot ranges. Z alone intentionally preserves spectral Y limits. Escape cancels an armed zoom; B undoes a completed view change.
 
@@ -599,15 +599,10 @@ D = PON − POFF20480 × 20480 + 286722
 
 Smooth this increment along time using n_t_cal (default 10 timestamps). The original code uses ON=20480 and OFF=28672. The official FAST backend manual, Section 4 (p. 4) defines their unit as 4 ns. These settings give unequal diode durations: 81.92 μs ON and 114.688 μs OFF.
 
-Timing values used by the original calibration
-Quantity  Calculation  Duration
-
+Timing values used by the original calibrationQuantity  Calculation  Duration
 Diode ON  20480 × 4 ns  81.92 μs
-
 Diode OFF  28672 × 4 ns  114.688 μs
-
 Cycle  (20480 + 28672) × 4 ns  196.608 μs
-
 PSR sample  Sun17 CAL header TBIN  98.304 μs
 
 The extractor averages alternating equal-length PSR sample bins separately. With the assumed phase alignment, the ON-labelled bin receives injection for only 81.92/98.304 = 5/6 of its duration. The required multiplier is therefore tsample/tON = (20480 + 28672)/(2 × 20480) = 1.2. It is not the inverse of the ON fraction of the entire cycle.
@@ -651,15 +646,10 @@ Fit and inspect the baseline separately in AA and BB
 Calibration converts backend counts to temperature; it does not remove the spectral baseline. The baseline stage fits each polarization independently, subtracts its model on native channels, and only then averages the residual polarizations.
 
 Inspect RFI and H I first. In Apply calibration, zoom through the native band and compare AA/BB. Red bands mark detected RFI; gray marks protected H I. Catalogue priors are not automatic masks. The selected sample currently has no catalogue-guided detections, which does not prove that all channels are clean.
-
 Choose Baseline. The component table initially has a full-band sin/cos component and a degree-1 polynomial over −1500:1500 km/s. Components fit sequential residuals in list order. Use the arrows to change order or × to remove a component.
-
 Protect H I. The default protection is ±250 km/s. Protected channels and detected RFI are excluded from fitting anchors, but the model is subtracted beneath the protected line. Choose a different interval only after inspecting the actual profile.
-
-Adjust one component. Choose polynomial and its degree, or sin/cos with automatic, fixed or bounded period in MHz. Set the velocity fit/apply range, then click Update preview. Each component is applied only within that range; a local model is not extrapolated outside it.
-
+Adjust one component. Choose polynomial and its degree, or sin/cos with automatic, fixed or bounded period in MHz. Set the velocity fit/apply range, then click Apply settings. Each component is applied only within that range; a local model is not extrapolated outside it.
 Inspect the residual. Check both polarizations, especially offsets and coherent structure outside H I and excluded RFI. Compare plausible models. A flat-looking average or low residual outside H I does not establish the true baseline under the protected interval.
-
 Save the result. After applying settings, run baseline run and wait in the restored FISH session. If calibration settings changed too, complete the upstream reference/calibration stages first.
 
 Reconstructed from the production stage’s saved coefficients, not a separate presentation fit. The upper panels show calibrated spectra, the first component and total baseline; the lower panels show the local model and residual. Display means of 32 channels and clipped H I peaks expose smaller offsets. Steps at ±1500 km/s follow the component’s explicit application boundary.
@@ -677,12 +667,9 @@ Generate the final spectral table
 The Table stage uses the actual per-spectrum LSRK frequency factors bundled with the example. It aligns baseline-subtracted spectra onto a common output grid and retains one row for each selected timestamp. This is a spectral table, not a spatially gridded cube.
 
 Choose Table in Stage. Keep rebin mode with n_b=2 and output velocity limits −250 to +250 km/s for the default example.
-
-To compare responses, change the rebin factor or select Gaussian with a target n_g in native-channel FWHM units. Update preview and inspect the result; display averaging is a separate plotting control.
-
+To compare responses, change the rebin factor or select Gaussian with a target n_g in native-channel FWHM units. Apply settings and inspect the result; display averaging is a separate plotting control.
 Optionally select points with R (rectangle) or P (polygon) on the footprint and use Region mean. This previews a mean without spatial gridding.
-
-Run table run, then wait and status in FISH. The default saved table has 32 rows × 2,485 channels. There is no need to run xy_map for this example.
+Run table run, then wait and status in FISH. The default saved table has 32 rows × 2,485 channels. Continue with the teaching cube.
 
 Mean of the saved 32-row spectral table, n_b=2. The table retains individual spectra; averaging here is for this diagnostic figure.
 
@@ -710,8 +697,11 @@ Sun17_A_01 / M01. Faint time curves show raw band medians; solid time curves sum
 The compact inputs were compared with three surrounding original CAL files and the full original Tcal file. At the default smoothing settings, the effective Tpsr and all calibrated SCI values were exactly equal on the server (maximum difference 0 K). Small floating-point differences across platforms are allowed.
 
 table_manifest.json
+
 Settings, output frequencies and paths to the saved spectral table.
+
 stages/
+
 Reference arrays, gain coefficients, RFI intervals, baseline fits/reports and disk-backed resampled spectra.
 
 The example processes 32 spectra. The default table has 2,485 channels per spectrum.
@@ -749,7 +739,7 @@ The compact extract supports time-filter windows from 1 to 10. Larger windows ne
 
 Scope of the full reduction workflow
 
-Real reductions add input convention and reference-quality checks, observed RFI detection, consistent pointing/time/Doppler calculations, configurable baseline components, spectral resampling, and spatial gridding. This compact tutorial demonstrates the spectral stages; spatial gridding and full-observation quality assessment require a larger dataset. Native channel spacing is not a measurement of the instrumental line-spread function.
+Real reductions add input convention and reference-quality checks, observed RFI detection, consistent pointing/time/Doppler calculations, configurable baseline components, spectral resampling, and spatial gridding. This example demonstrates spectral processing and gridding along one short beam track. Scientific maps and their quality assessment require observations covering the target field. Native channel spacing is not a measurement of the instrumental line-spread function.
 
 let_agent_read.md · Guide for AI assistants · 中英双语
 
