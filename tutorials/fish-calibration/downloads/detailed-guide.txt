@@ -235,7 +235,7 @@ Check clean channels outside protected H I for offsets and coherent structure. A
 
 6. Table: choose the spectral response and output interval
 
-Choose Table. The footprint selects an integration. The spectrum plot shows its resampled AA/BB mean, with one point per output channel. The title shows the method, channel count and velocity spacing. Use Baseline to inspect the native spectrum and fit.
+Choose Table. The footprint selects an integration. The spectrum plot shows its resampled (AA + BB) / 2, with one point per output channel. The title shows the method, channel count and velocity spacing. Use Baseline to inspect the native spectrum and fit.
 For the default result choose rebin, n_b = 2, and output velocities −250 to +250 km/s. Update the preview. The output uses the real LSRK factors for each timestamp.
 For a comparison, select gaussian and set n_g, the target final Gaussian FWHM in native-channel units. It must not be smaller than the assumed native FWHM. Output spacing follows n_b in rebin mode or the final Gaussian FWHM in Gaussian mode. These settings change the science response; they are not merely display averaging.
 To preview a spatial-selection mean, place the mouse over the footprint, press R or P, adjust the rectangle/polygon using its handles, and click Region mean. This is a preview limited to at most 128 spectra, with no gridding. It does not redefine which spectra a later stage run processes.
