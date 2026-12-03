@@ -29,6 +29,7 @@
     <a href="#viewer">Qt viewer walkthrough</a>
     <a href="#viewer-controls">Viewer controls</a>
     <a href="#cli">Command-line walkthrough</a>
+    <a href="#cube">Build a FITS cube</a>
     <a href="#troubleshooting">Troubleshooting</a>
     <h2>Methods</h2>
     <a href="#calculation">Calibration</a>
@@ -54,7 +55,7 @@
 <img src="fish-logo.png" alt="FISH — FAST Interstellar HI" width="520" style="display:block;max-width:100%;height:auto;margin:0 0 1.5rem;">
 <h1>FISH detailed guide</h1>
 <p>For a short runnable sequence, open the <a class="inline-link" href="./">quick start</a>. This page covers parameters, calculations and detailed operating instructions.</p>
-<p class="lede">A practical guide to the complete spectral workflow using a compact real Sun17_A_01 / M01 dataset: load inputs, calibrate, inspect RFI, fit and subtract baselines, align velocities, and save a resampled spectral table. Only spatial gridding is omitted.</p>
+<p class="lede">A practical guide to the complete spectral workflow using a compact real Sun17_A_01 / M01 dataset: load inputs, calibrate, inspect RFI, fit and subtract baselines, align velocities, and save a resampled spectral table. Use the <a class="inline-link" href="#cube">full observation walkthrough</a> to grid your own scans into a FITS cube.</p>
 <div class="badges"><span class="pill">Sun17_A_01 · M01 · Real data</span><span class="pill">AA + BB</span><span class="pill">No server required</span><span class="pill">Example included in the GitHub repository</span></div>
 <div class="actions"><a class="primary" href="#run">Run the example</a><a class="text-link" href="https://github.com/Astronlin/NJU_FAST_ISM">GitHub project</a></div>
 <p class="small">The <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/tree/main/examples/minimal_calibration">repository example</a> contains the README, real SCI/CAL/Tcal extracts, pointings and provenance.</p>
@@ -118,26 +119,7 @@ table run
 wait
 status</code></pre>
 <p>Run the commands one stage at a time and inspect any failure before proceeding. These commands process the compact dataset itself. <strong>Run commands…</strong> copies this same sequence, ending at Table. If editing settings in the terminal while the viewer is open, refresh the viewer before making further edits. Different settings receive different stage fingerprints; previous results are retained.</p>
-<details><summary>Use the same workflow with your own full observation project</summary>
-<p>Prepare a project with <code>org_spec/</code>, <code>org_cal/</code>, and matching <code>feed_info/</code> telemetry, plus its appropriate Tcal reference. In FISH, select the files before calculating their footprint:</p>
-<pre><code>fish --viewer qt</code></pre>
-<pre><code>project /path/to/your/project
-file in org_spec/your_scan/your_date/*.fits
-list
-go where /workers 4
-tsyscal</code></pre>
-<p>Inspect Tsys, Apply calibration, Baseline and Table previews, applying the settings you intend to use. Only then run the batch stages in the FISH prompt, waiting and checking each stage before continuing:</p>
-<pre><code>tsyscal run
-wait
-applycal run
-wait
-baseline run
-wait
-table run
-wait
-status</code></pre>
-<p><strong>Run commands…</strong> copies stage commands for a full project; it does not execute them. This guide ends at the spectral table. Finite output does not establish true baseline quality or absolute calibration accuracy. Do not use a project path or Tcal reference from another observation without checking compatibility.</p>
-</details>
+<p>For your own scan data, follow <a class="inline-link" href="#cube">Build a FITS cube</a> for project setup and the complete run sequence.</p>
 </section>
 <section id="viewer-controls" class="lesson-section">
 <p class="eyebrow">Interactive tool / detailed operating reference</p><h2>How to operate the viewer at each step</h2>
@@ -231,7 +213,7 @@ table</code></pre>
 <pre><code>table run
 wait
 status</code></pre>
-<p><strong>Expected:</strong> Complete: resample, with a root-level <code>table_manifest.json</code>. The default disk-backed table has <strong>32 rows × 2,485 channels</strong>. Each row is one selected timestamp; its spectrum has been baseline-subtracted, Doppler-aligned and resampled. No spatial gridding occurs. Do not run xy_map in this compact session.</p>
+<p><strong>Expected:</strong> Complete: resample, with a root-level <code>table_manifest.json</code>. The default disk-backed table has <strong>32 rows × 2,485 channels</strong>. Each row is one selected timestamp; its spectrum has been baseline-subtracted, Doppler-aligned and resampled. For a cube from a full observation, continue with <a class="inline-link" href="#cube">spatial gridding</a>.</p>
 <h3 id="cli-step-8-save-your-session-and-leave-safely">Step 7 · save your session and leave safely<a class="heading-anchor" href="#cli-step-8-save-your-session-and-leave-safely" aria-label="Link to this section">¶</a></h3>
 <pre><code>save ~/fish-suna01-session/my-settings.json
 exit</code></pre>
@@ -366,6 +348,47 @@ print(spectra.shape)  # (32, 2485) for the defaults</code></pre></details>
 <p>The example processes 32 spectra. The default table has 2,485 channels per spectrum.</p>
 <p class="note"><strong>Reference quality.</strong> A few nonpositive Tpsr values occur at 1420.28808594 MHz (about 0.084% of AA and 0.048% of BB reference samples). That channel is inside the excluded H I gain interval and is not used as a gain anchor. These values are reported, not changed or automatically labelled RFI.</p>
 <p class="note">Real-data repeatability does not establish the true astronomical spectrum or absolute calibration accuracy. The calibration diagnostic plots native frequency as topocentric velocity. The baseline plots, viewer and final spectral table use the bundled real LSRK factors. Baseline and RFI quality still require scientific assessment.</p>
+</section>
+<section id="cube" class="lesson-section">
+<h2>Build a FITS cube from a full observation</h2>
+<p>Use a scan selection with pointings that cover your target on the sky. The bundled Sun17 extract is a short single-beam track and demonstrates the workflow through the spectral table. The steps here use your own observation to make a cube.</p>
+<h3 id="cube-prepare">1. Prepare CAL, science spectra and pointings</h3>
+<p>Place your narrow-band SCI files under <code>org_spec/</code> and the matching telemetry under <code>feed_info/</code>. If you are starting from raw pulsar-backend PSRFITS, run these commands in a system terminal to check the extraction plan and create <code>org_cal/</code>:</p>
+<pre><code>fish-extract-cal /data/PROJECT/raw_psr --project /data/PROJECT --dry-run
+fish-extract-cal /data/PROJECT/raw_psr --project /data/PROJECT</code></pre>
+<p>Start <code>fish --viewer qt</code> in a system terminal, or use <code>fish --viewer none</code> on a headless host. At the FISH prompt, replace the example paths and pattern with your actual project and scan selection:</p>
+<pre><code>project /data/PROJECT
+file in org_spec/SCAN/DATE/*_N_*.fits --run-root /data/PROJECT/fish_runs/run01
+list</code></pre>
+<p>In the generated <code>fish_runs/run01/config.json</code>, set <code>tcal_path</code> to your observation’s Tcal FITS file. To use an automatically sized map, keep <code>header</code> set to <code>null</code>. Before running <code>go where</code>, set <code>coordinate_frame</code> to <code>icrs</code> or <code>galactic</code>, and choose <code>pixel_arcmin</code> for the angular pixel spacing. The default pixel spacing is 1 arcmin. Gridding uses a Gaussian with 1.5 arcmin FWHM and 3σ support.</p>
+<pre><code>go where /workers 4
+settings</code></pre>
+<p>Inspect the footprint and preview calibration and baseline fits. Confirm that the spectral output range and sampling match your science goal.</p>
+<h3 id="cube-run">2. Save the spectral table and grid it</h3>
+<p>Run each stage at the FISH prompt. Continue after <code>wait</code> reports completion. If you already have a completed table for this selection and these settings, start at <code>xy_map run --validate</code>.</p>
+<pre><code>tsyscal run
+wait
+applycal run
+wait
+baseline run
+wait
+table run
+wait
+xy_map run --validate
+wait
+status
+xy_map</code></pre>
+<p><code>table run</code> puts the baseline-subtracted spectra on a common LSRK grid. <code>xy_map run --validate</code> uses the spectra and pointings to grid the scans, combine them by spatial weight and check selected channels against direct gridding. <code>xy_map</code> prints the active cube directory, typically under <code>fish_runs/run01/stages/cube/</code>.</p>
+<h3 id="cube-products">3. Find and check the FITS products</h3>
+<div class="table-scroll"><table class="timing-table"><thead><tr><th>File</th><th>What to inspect</th></tr></thead><tbody>
+<tr><td><code>*_cube.fits</code></td><td>Science cube. Use its FITS WCS to inspect channel maps and spectra at fixed sky positions.</td></tr>
+<tr><td><code>coverage.fits</code></td><td>Two-dimensional spatial weight map. Check the footprint and identify low-weight edges or gaps. Uncovered cube voxels are NaN.</td></tr>
+<tr><td><code>rfi_contribution_fraction.fits</code></td><td>Weighted contribution of samples flagged as candidate RFI in each voxel. Use it to identify regions that need inspection.</td></tr>
+<tr><td><code>baseline_sensitivity.fits</code></td><td>Baseline fit-window sensitivity where available. When produced, <code>baseline_sensitivity_missing_fraction.fits</code> records the weighted fraction with an unavailable estimate.</td></tr>
+<tr><td><code>summary.json</code></td><td>Cube shape in (spectral channels, y, x) order, processed spectrum count and scan count.</td></tr>
+<tr><td><code>validation.json</code></td><td>Check <code>passed: true</code>, the maximum and RMS direct-versus-merged differences in kelvin, and the finite voxel fraction.</td></tr>
+</tbody></table></div>
+<p>Expect <code>Complete: cube</code> and a passing validation report. If validation fails, use <code>status</code> to locate the job log and check the reported discrepancy. The numerical check measures gridding consistency on sampled channels. Use channel maps, coverage and spectra to assess baseline quality, calibration and interference.</p>
 </section>
 <section id="modify" class="lesson-section">
 <p class="eyebrow">08 / Parameter changes</p><h2>Parameter tests and code modification</h2>

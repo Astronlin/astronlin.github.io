@@ -28,6 +28,7 @@
 <a href="#viewer">4. Interactive preview</a>
 <a href="#cli">5. Run the stages</a>
 <a href="#results">6. Read the outputs</a>
+<a href="#cube">7. Make a cube from your scans</a>
 <h2>Reference</h2>
 <a href="#modify">Parameters</a>
 <a href="let_agent_read.md" download>AI guide · 中文 / English</a>
@@ -69,7 +70,7 @@ python -m pip install -e '.[qt]'</code></pre>
     pointings.npz         # Positions and LSRK factors
     provenance.json       # Input sources and checksums
   README.md               # FISH commands and input descriptions</code></pre>
-<p>The native spectra retain 65,536 channels. Processing produces a <strong>32 × 2,485</strong> spectral table with the default settings. Spatial gridding uses a larger scan dataset.</p>
+<p>The native spectra retain 65,536 channels. Processing produces a <strong>32 × 2,485</strong> spectral table with the default settings. For spatial gridding, follow the <a class="inline-link" href="#cube">cube steps for your own scan data</a>.</p>
 </section>
 <section id="start-here" class="lesson-section">
 <h2>3. Open a session</h2>
@@ -140,6 +141,16 @@ status</code></pre>
 <figure><a href="table-spectrum.png"><img src="table-spectrum.png" width="1350" height="600" loading="lazy" alt="Mean of the 32 baseline-subtracted, Doppler-aligned Sun17 example spectra."></a><figcaption>Mean of the 32 output spectra with n_b = 2.</figcaption></figure>
 <p>To continue later, start FISH and restore:</p>
 <pre><code>restore ~/fish-suna01-session/fish_session.json</code></pre>
+</section>
+<section id="cube" class="lesson-section">
+<h2>7. Make a cube from your own scans</h2>
+<p>The bundled example saves a spectral table. For a FITS cube, prepare your own full scan selection with matching CAL and pointings. After <code>table run</code> completes for that observation, enter these commands in the same FISH session:</p>
+<pre><code>xy_map run --validate
+wait
+status
+xy_map</code></pre>
+<p>Look for <code>Complete: cube</code>, then open the directory printed by <code>xy_map</code>. It contains <code>*_cube.fits</code>, <code>coverage.fits</code> and <code>validation.json</code>. Check <code>passed: true</code> in the validation report.</p>
+<p>Follow the <a class="inline-link" href="detailed.html#cube">full scan-to-cube walkthrough</a> for project setup, map settings and the product descriptions.</p>
 </section>
 <section id="modify" class="lesson-section">
 <h2>Parameters</h2>

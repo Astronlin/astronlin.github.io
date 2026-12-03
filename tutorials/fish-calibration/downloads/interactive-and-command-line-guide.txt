@@ -33,7 +33,7 @@ examples/minimal_calibration/
     provenance.json       # Input sources and checksums
   README.md               # FISH commands and input descriptions
 
-The native spectra retain 65,536 channels. Processing produces a 32 × 2,485 spectral table with the default settings. Spatial gridding uses a larger scan dataset.
+The native spectra retain 65,536 channels. Processing produces a 32 × 2,485 spectral table with the default settings. For spatial gridding, follow the cube steps for your own scan data.
 
 3. Open a session
 
@@ -129,6 +129,19 @@ Mean of the 32 output spectra with n_b = 2.
 To continue later, start FISH and restore:
 
 restore ~/fish-suna01-session/fish_session.json
+
+7. Make a cube from your own scans
+
+The bundled example saves a spectral table. For a FITS cube, prepare your own full scan selection with matching CAL and pointings. After table run completes for that observation, enter these commands in the same FISH session:
+
+xy_map run --validate
+wait
+status
+xy_map
+
+Look for Complete: cube, then open the directory printed by xy_map. It contains *_cube.fits, coverage.fits and validation.json. Check passed: true in the validation report.
+
+Follow the full scan-to-cube walkthrough for project setup, map settings and the product descriptions.
 
 Parameters
 
