@@ -143,6 +143,14 @@ status</code></pre>
 </section>
 <section id="modify" class="lesson-section">
 <h2>Parameters</h2>
+<h3>What you can customize</h3>
+<ul>
+<li><strong>Python environment name.</strong> <code>.fish-venv</code> is a suggested directory name. For example, use <code>python3 -m venv my-fish-env</code> and activate it with <code>source my-fish-env/bin/activate</code>. Use the same directory name when you activate it again.</li>
+<li><strong>Workspace path.</strong> At the FISH prompt, <code>example ~/my-fish-run</code> creates the example in a directory you choose. Use that same path to find the session and outputs.</li>
+<li><strong>Processing settings.</strong> Adjust time smoothing, baseline components and fit ranges, the RFI catalogue, and the output velocity range or rebinning. Use <code>settings</code> to inspect the active values. The compact example supports smoothing windows from 1 to 10 timestamps.</li>
+</ul>
+<p>For changes to the processing algorithms or viewer, use the <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/blob/main/src/README.md">developer guide</a> to find the relevant modules.</p>
+
 <div class="table-scroll"><table class="timing-table">
 <thead><tr><th>Setting</th><th>Starting value</th><th>Meaning</th></tr></thead>
 <tbody>
