@@ -141,6 +141,8 @@ xy_map
 
 Look for Complete: cube, then open the directory printed by xy_map. It contains *_cube.fits, coverage.fits and validation.json. Check passed: true in the validation report.
 
+To choose the spatial pixel size, add --cell-arcmin 0.5 to xy_map run --validate for 30 arcsec pixels. FISH reuses the spectral table and saved pointings.
+
 Follow the full scan-to-cube walkthrough for project setup, map settings and the product descriptions.
 
 Parameters

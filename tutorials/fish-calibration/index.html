@@ -150,6 +150,7 @@ wait
 status
 xy_map</code></pre>
 <p>Look for <code>Complete: cube</code>, then open the directory printed by <code>xy_map</code>. It contains <code>*_cube.fits</code>, <code>coverage.fits</code> and <code>validation.json</code>. Check <code>passed: true</code> in the validation report.</p>
+<p>To choose the spatial pixel size, add <code>--cell-arcmin 0.5</code> to <code>xy_map run --validate</code> for 30 arcsec pixels. FISH reuses the spectral table and saved pointings.</p>
 <p>Follow the <a class="inline-link" href="detailed.html#cube">full scan-to-cube walkthrough</a> for project setup, map settings and the product descriptions.</p>
 </section>
 <section id="modify" class="lesson-section">

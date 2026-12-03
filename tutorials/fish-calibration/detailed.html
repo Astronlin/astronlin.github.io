@@ -360,7 +360,7 @@ fish-extract-cal /data/PROJECT/raw_psr --project /data/PROJECT</code></pre>
 <pre><code>project /data/PROJECT
 file in org_spec/SCAN/DATE/*_N_*.fits --run-root /data/PROJECT/fish_runs/run01
 list</code></pre>
-<p>In the generated <code>fish_runs/run01/config.json</code>, set <code>tcal_path</code> to your observation’s Tcal FITS file. To use an automatically sized map, keep <code>header</code> set to <code>null</code>. Before running <code>go where</code>, set <code>coordinate_frame</code> to <code>icrs</code> or <code>galactic</code>, and choose <code>pixel_arcmin</code> for the angular pixel spacing. The default pixel spacing is 1 arcmin. Gridding uses a Gaussian with 1.5 arcmin FWHM and 3σ support.</p>
+<p>In the generated <code>fish_runs/run01/config.json</code>, set <code>tcal_path</code> to your observation’s Tcal FITS file. Choose the map coordinate frame before running <code>go where</code> (<code>icrs</code> or <code>galactic</code>). You can select the output cell size at the gridding step below.</p>
 <pre><code>go where /workers 4
 settings</code></pre>
 <p>Inspect the footprint and preview calibration and baseline fits. Confirm that the spectral output range and sampling match your science goal.</p>
@@ -379,6 +379,12 @@ wait
 status
 xy_map</code></pre>
 <p><code>table run</code> puts the baseline-subtracted spectra on a common LSRK grid. <code>xy_map run --validate</code> uses the spectra and pointings to grid the scans, combine them by spatial weight and check selected channels against direct gridding. <code>xy_map</code> prints the active cube directory, typically under <code>fish_runs/run01/stages/cube/</code>.</p>
+<h3 id="cube-cell">Choose the output cell size</h3>
+<p>To make a cube with 0.5 arcmin (30 arcsec) spatial pixels, run these commands after the spectral table is ready:</p>
+<pre><code>xy_map run --validate --cell-arcmin 0.5
+wait
+xy_map</code></pre>
+<p>FISH builds a new spatial WCS from the saved pointings and reuses the compatible spectral table. Cubes with different cell sizes have separate output directories. Omitting the option uses the original spatial grid, including any custom boundaries. The Gaussian gridding kernel retains its 1.5 arcmin FWHM.</p>
 <h3 id="cube-products">3. Find and check the FITS products</h3>
 <div class="table-scroll"><table class="timing-table"><thead><tr><th>File</th><th>What to inspect</th></tr></thead><tbody>
 <tr><td><code>*_cube.fits</code></td><td>Science cube. Use its FITS WCS to inspect channel maps and spectra at fixed sky positions.</td></tr>

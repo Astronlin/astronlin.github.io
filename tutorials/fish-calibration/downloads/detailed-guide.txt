@@ -660,7 +660,7 @@ project /data/PROJECT
 file in org_spec/SCAN/DATE/*_N_*.fits --run-root /data/PROJECT/fish_runs/run01
 list
 
-In the generated fish_runs/run01/config.json, set tcal_path to your observation’s Tcal FITS file. To use an automatically sized map, keep header set to null. Before running go where, set coordinate_frame to icrs or galactic, and choose pixel_arcmin for the angular pixel spacing. The default pixel spacing is 1 arcmin. Gridding uses a Gaussian with 1.5 arcmin FWHM and 3σ support.
+In the generated fish_runs/run01/config.json, set tcal_path to your observation’s Tcal FITS file. Choose the map coordinate frame before running go where (icrs or galactic). You can select the output cell size at the gridding step below.
 
 go where /workers 4
 settings
@@ -685,6 +685,16 @@ status
 xy_map
 
 table run puts the baseline-subtracted spectra on a common LSRK grid. xy_map run --validate uses the spectra and pointings to grid the scans, combine them by spatial weight and check selected channels against direct gridding. xy_map prints the active cube directory, typically under fish_runs/run01/stages/cube/.
+
+Choose the output cell size
+
+To make a cube with 0.5 arcmin (30 arcsec) spatial pixels, run these commands after the spectral table is ready:
+
+xy_map run --validate --cell-arcmin 0.5
+wait
+xy_map
+
+FISH builds a new spatial WCS from the saved pointings and reuses the compatible spectral table. Cubes with different cell sizes have separate output directories. Omitting the option uses the original spatial grid, including any custom boundaries. The Gaussian gridding kernel retains its 1.5 arcmin FWHM.
 
 3. Find and check the FITS products
 
