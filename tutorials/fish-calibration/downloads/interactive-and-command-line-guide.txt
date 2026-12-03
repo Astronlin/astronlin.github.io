@@ -2,11 +2,11 @@ Tools / FISH tutorial
 
 FISH quick start
 
-Calibrate 32 real Sun17_A_01 / M01 spectra, subtract their baselines, and build a teaching cube. The repository includes the data for this example.
+Calibrate 32 real Sun17_A_01 / M01 spectra, subtract their baselines, and build a cube. The repository includes the data for this example.
 
 Run the example
 
-Make a FITS cube
+Build a cube
 
 Detailed guide
 
@@ -37,7 +37,7 @@ examples/minimal_calibration/
     provenance.json       # Input sources and checksums
   README.md               # FISH commands and input descriptions
 
-The native spectra retain 65,536 channels. Processing produces a 32 × 2,485 spectral table with the default settings. Use the same session to build the teaching cube.
+The native spectra retain 65,536 channels. Processing produces a 32 × 2,485 spectral table with the default settings. Use the same session to build a cube.
 
 3. Open a session
 
@@ -60,10 +60,13 @@ Select a spectrum in the footprint, or use Previous / Next. Use Stage to move th
 Tsys calibration
 Apply calibration
 Baseline
+Processing workflow
+Table
+Cube
 
-Tsys calibration. Click the image to enlarge.
+Tsys calibration. The orange line marks the selected SCI integration.
 
-Compare the reference curves and set the ON−OFF and Tpsr smoothing windows.
+Click a position in the footprint to move the time marker. Adjust smoothing in Processing workflow.
 
 Page  What to do
 
@@ -132,7 +135,7 @@ To continue later, start FISH and restore:
 
 restore ~/fish-suna01-session/fish_session.json
 
-7. Build the teaching cube
+7. Build a cube
 
 After saving the example’s spectral table, open Processing workflow → Cube (xy_map). Keep Validate cube checked and click Build cube. After completion, choose a channel and click Show channel from saved cube.
 
@@ -147,7 +150,7 @@ Look for Complete: cube, then open the directory printed by xy_map. It contains 
 
 The example uses a 0.5 arcmin cell by default. To try a different size, add --cell-arcmin SIZE or set the cell in Qt. FISH reuses the spectral table and saved pointings.
 
-Teaching cube. The 32 integrations follow one short M01 beam track. Use the cube to practise gridding, validation and channel inspection. Scientific mapping requires scans that cover the target field.
+Coverage. The 32 integrations follow one short M01 beam track. Use the cube to practise gridding, validation and channel inspection. Scientific mapping requires scans that cover the target field.
 
 In a full project, use set tcal_path, set workers and set coordinate_frame in FISH before go where. Use settings to see the defaults and set KEY VALUE to change the current session. See the parameter examples.
 

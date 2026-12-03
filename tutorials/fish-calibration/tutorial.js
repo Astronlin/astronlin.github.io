@@ -130,21 +130,46 @@ search.addEventListener('submit', event => {
   }
 });
 
-const viewerImages = document.body.dataset.guide === 'detailed' ? {
-  tsys: {src:'viewer-tsys.png', alt:'Actual FISH Qt Tsys calibration page for Sun17_A_01 M01 extract row 0 (original row 1040), with ON-OFF and Tpsr smoothing controls.', caption:'Tsys calibration: compare raw and filtered Tpsr, then adjust the two smoothing controls. Click the screenshot to enlarge it.', description:'The upper-right panel compares raw and smoothed Tpsr. The lower-right panel shows the smoothed curve separately. Both summarize the temperature reference used for the selected spectrum.'},
-  apply: {src:'viewer-apply.png', alt:'Actual FISH Qt Apply calibration page for Sun17_A_01 M01 extract row 0 (original row 1040), with raw SCI counts above calibrated AA temperature.', caption:'Apply calibration: raw counts above and calibrated temperature below, for the same selected timestamp and polarization. Click the screenshot to enlarge it.', description:'The upper spectrum is SCI backend counts; the lower spectrum is calibrated temperature in K. These are the same selected observation in different units, not two independent observations. The gray band marks protected H I; Detected RFI (0) reports the current search result, not proof that all channels are clean. The viewer uses the LSRK velocity axis from the bundled pointings and Doppler factors.'},
-  baseline: {src:'viewer-baseline.png',alt:'FISH Baseline page with ordered sin/cos and polynomial components, protected H I, fit boundary warning and residual spectrum.',caption:'Baseline: edit functions and ranges, inspect AA and BB, then update the preview. Click to enlarge.',description:'The upper panel shows the observed spectrum and fitted components; the lower panel shows their subtraction. The example reports a period at the search limit: inspect residuals and fit details. Detected RFI (0) is a search result, not proof of no interference.'}
-} : {
-  tsys: {src:'viewer-tsys.png', alt:'FISH Tsys calibration page for the real Sun17 example.', caption:'Tsys calibration. Click the image to enlarge.', description:'Compare the reference curves and set the ON−OFF and Tpsr smoothing windows.'},
-  apply: {src:'viewer-apply.png', alt:'FISH Apply calibration page for the real Sun17 example.', caption:'Apply calibration. Click the image to enlarge.', description:'Compare raw counts above with calibrated temperature below. Inspect AA/BB and detected RFI.'},
-  baseline: {src:'viewer-baseline.png', alt:'FISH Baseline page with sin/cos and polynomial components.', caption:'Baseline. Click the image to enlarge.', description:'Edit the component list, click Update preview and inspect the residual in AA and BB.'}
+const viewerImages = {
+  tsys: {
+    alt: 'Tsys calibration with the selected SCI midpoint marked on both time plots.',
+    caption: 'Tsys calibration. The orange line marks the selected SCI integration.',
+    description: 'Click a position in the footprint to move the time marker. Adjust smoothing in Processing workflow.'
+  },
+  apply: {
+    alt: 'Apply calibration with raw SCI counts above calibrated AA temperature.',
+    caption: 'Apply calibration. Compare counts and calibrated temperature for the same integration.',
+    description: 'Select AA or BB in the spectrum window. The shaded band marks the protected H I interval.'
+  },
+  baseline: {
+    alt: 'Baseline plot with fitted components above and the residual spectrum below.',
+    caption: 'Baseline. Inspect the fitted components and the residual.',
+    description: 'Use the fit details to check a period at its search limit. Edit functions and ranges in Processing workflow.'
+  },
+  workflow: {
+    alt: 'Separate Processing workflow window with ordered baseline components, fit ranges and equivalent FISH commands.',
+    caption: 'Processing workflow. Set the ordered baseline components and inspect the equivalent commands.',
+    description: 'Apply settings refreshes the spectrum preview. Run baseline processes the loaded selection.'
+  },
+  table: {
+    alt: 'Table preview with the native spectrum above the resampled output, showing channel count and spacing.',
+    caption: 'Table. The lower plot shows the output spectrum and channel spacing.',
+    description: 'Set the resampling method and velocity range in Processing workflow, then save the spectral table.'
+  },
+  cube: {
+    alt: 'Cube page with Build cube, passing validation and a saved channel map.',
+    caption: 'Cube. Inspect an output channel after gridding and validation.',
+    description: 'After Build cube completes, choose a channel and click Show channel from saved cube.'
+  }
 };
 document.querySelectorAll('.viewer-choice').forEach(button => {
   button.addEventListener('click', () => {
-    const view = viewerImages[button.dataset.viewer];
-    document.querySelector('#viewer-image').src = view.src;
+    const key = button.dataset.viewer;
+    const view = viewerImages[key];
+    const src = `viewer-${key}.png?v=20261203-qt`;
+    document.querySelector('#viewer-image').src = src;
     document.querySelector('#viewer-image').alt = view.alt;
-    document.querySelector('#viewer-image-link').href = view.src;
+    document.querySelector('#viewer-image-link').href = src;
     document.querySelector('#viewer-caption').textContent = view.caption;
     document.querySelector('#viewer-description').textContent = view.description;
     document.querySelectorAll('.viewer-choice').forEach(other => other.setAttribute('aria-pressed', String(other === button)));

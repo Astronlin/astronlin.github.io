@@ -2,11 +2,11 @@ Tools / FISH spectral workflow
 
 FISH detailed guide
 
-Work through the bundled Sun17 example in Qt or at the FISH prompt. Build a teaching FITS cube, then use the full-observation walkthrough for your own scans.
+Work through the bundled Sun17 example in Qt or at the FISH prompt. Build a FITS cube, then use the full-observation walkthrough for your own scans.
 
 Run the example
 
-Build the teaching cube
+Build a cube
 
 Quick start
 
@@ -51,7 +51,7 @@ The example contains actual Sun17_A_01 observations from 10 October 2021: M01, 3
 
 The selection contains 6.442450944 seconds of exposure. Matching ON/OFF and diode-reference extracts retain context for the two default 10-timestamp filters and the 16-frequency-channel Tcal filter.
 
-These are observed spectra, with no simulated signal or truth array. The original files are preserved. The complete example runs through baseline subtraction and Doppler-aligned resampling. Actual saved pointings and frequency factors are included; there is no need to download full telemetry. The saved pointings also support a teaching cube along the short M01 track.
+These are observed spectra, with no simulated signal or truth array. The original files are preserved. The complete example runs through baseline subtraction and Doppler-aligned resampling. Actual saved pointings and frequency factors are included; there is no need to download full telemetry. The saved pointings also support gridding a cube along the short M01 track.
 
 science.fits · 16,796,160 bytes
 
@@ -81,7 +81,7 @@ Complete installation above first. All operating-system commands below are enter
 
 Route A · inspect, then process
 
-Recommended for your first attempt. Prepare an empty session, inspect every stage in the Qt viewer, apply your settings, then save the processing stages and teaching cube.
+Recommended for your first attempt. Prepare an empty session, inspect every stage in the Qt viewer, apply your settings, then save the processing stages and cube.
 
 Follow the viewer walkthrough and the control reference, then save from the command line.
 
@@ -93,19 +93,22 @@ Follow the command-line walkthrough.
 
 One session, one set of settings. Use one output directory throughout your chosen route. The examples below use ~/fish-suna01-session. Use a fresh directory for a new session. Original inputs remain in the cloned repository, so keep that package at the same location while using its session.
 
-Prepare inputs & pointings→Inspect / adjust→Reference→Calibration + RFI→Baseline→Spectral table→Teaching cube
+Prepare inputs & pointings→Inspect / adjust→Reference→Calibration + RFI→Baseline→Spectral table→Cube
 
 This example starts with extracted ON/OFF data. It does not demonstrate extraction from raw PSR files. Its real pointings and LSRK factors are already supplied; it does not recalculate telemetry. These choices keep the dataset small while exercising calibration through gridding.
 
 Interactive workflow with the Qt viewer
 
-Use the bundled Sun17 example to run the actual FISH desktop viewer on your own computer. For the detailed click-by-click instructions, see the viewer operating reference. The overview below creates a session with 32 real spectra and their measured sky positions; no connection to the original data server is required. The screenshots show the calibration and baseline pages.
+Use the bundled Sun17 example to run the actual FISH desktop viewer on your own computer. For the detailed click-by-click instructions, see the viewer operating reference. The overview below creates a session with 32 real spectra and their measured sky positions; no connection to the original data server is required. The screenshots follow the example from temperature reference through the cube channel preview.
 
 Tsys calibrationApply calibrationBaseline
+Processing workflow
+Table
+Cube
 
-Tsys calibration: compare raw and filtered Tpsr, then adjust the two smoothing controls. Click the screenshot to enlarge it.
+Tsys calibration. The orange line marks the selected SCI integration.
 
-The upper-right panel compares raw and smoothed Tpsr. The lower-right panel shows the smoothed curve separately. Both summarize the temperature reference used for the selected spectrum.
+Click a position in the footprint to move the time marker. Adjust smoothing in Processing workflow.
 
 1. Install and open the bundled example
 
@@ -198,7 +201,7 @@ Apply settings  After editing parameters, click once and wait for the result.  S
 
 Refresh  Reload the session after changes made elsewhere, especially in the FISH prompt.  Synchronizes the window with current saved state.
 
-Run commands…  Read the run folder, then use Copy commands only and paste into FISH.  Copies commands; clicking it does not start processing. The sequence includes the teaching cube.
+Run commands…  Read the run folder, then use Copy commands only and paste into FISH.  Copies commands; clicking it does not start processing. The sequence includes gridding.
 
 How to confirm an edit: click Apply settings in Processing workflow and inspect the updated spectrum. The stage run button saves the settings and processes the loaded selection.
 
@@ -254,7 +257,7 @@ Previous / full view  B / F over the panel  Restores the previous view / full ex
 
 Exact X and Y limits  View → Plot ranges…  Enter shared X limits and independent upper/lower Y limits, then Apply. Minimum must be below maximum. On Tsys, X is MJD; on spectra, it is km/s.
 
-Steps / lines / averaging  View → Display tools (style, colors, images)  Choose centered steps or lines and Display mean points. A value of 32 averages channels only for drawing; 1 displays native sampling. Stored data and fit settings are unaffected.
+Steps / lines / averaging  View → Display tools (style, colors, images)  Choose centered steps or lines and Display bin (ch). A value of 32 averages channels only for drawing; 1 displays native sampling. Stored data and fit settings are unaffected.
 
 Read cursor / help  V / H  Reports cursor coordinates in the status bar / opens keyboard help.
 
@@ -349,7 +352,7 @@ table run
 wait
 status
 
-Expected: Complete: resample, with a root-level table_manifest.json. The default disk-backed table has 32 rows × 2,485 channels. Each row is one selected timestamp; its spectrum has been baseline-subtracted, Doppler-aligned and resampled. Continue with the teaching cube.
+Expected: Complete: resample, with a root-level table_manifest.json. The default disk-backed table has 32 rows × 2,485 channels. Each row is one selected timestamp; its spectrum has been baseline-subtracted, Doppler-aligned and resampled. Continue with the example cube.
 
 Step 7 · save your session and leave safely
 
@@ -422,7 +425,7 @@ Plot style, display averaging, colors or zoom  No processing rerun. These are dr
 
 Fingerprints determine product compatibility. The current settings can point to a different stage directory even though older products remain on disk. Use status after an edit; do not rename old products to make a dependency appear satisfied.
 
-Build the Sun17 teaching cube
+Build a cube
 
 Use the same session after the spectral table completes. The cube uses the example’s measured sky positions and the default 0.5 arcmin cells.
 
@@ -440,11 +443,11 @@ xy_map
 
 Open the directory printed by xy_map. Inspect Sun17_A_01_M01_teaching_cube.fits and coverage.fits, and check passed: true in validation.json. You can also use --cell-arcmin SIZE to choose a different pixel size.
 
-Teaching use. All 32 integrations are from one short M01 beam track. Use the cube to learn gridding, numerical validation and channel inspection. The kernel spreads weight around the track, so the visible footprint does not represent independent two-dimensional sky coverage.
+Coverage. All 32 integrations are from one short M01 beam track. Use the cube to learn gridding, numerical validation and channel inspection. The kernel spreads weight around the track, so the visible footprint does not represent independent two-dimensional sky coverage.
 
 Build a FITS cube from a full observation
 
-Use a scan selection with pointings that cover your target on the sky. For the included Sun17 track, start with the teaching cube. Use this section to prepare and grid your own observation.
+Use a scan selection with pointings that cover your target on the sky. For the included Sun17 track, start with the example cube. Use this section to prepare and grid your own observation.
 
 1. Prepare CAL, science spectra and pointings
 
@@ -669,7 +672,7 @@ The Table stage uses the actual per-spectrum LSRK frequency factors bundled with
 Choose Table in Stage. Keep rebin mode with n_b=2 and output velocity limits −250 to +250 km/s for the default example.
 To compare responses, change the rebin factor or select Gaussian with a target n_g in native-channel FWHM units. Apply settings and inspect the result; display averaging is a separate plotting control.
 Optionally select points with R (rectangle) or P (polygon) on the footprint and use Region mean. This previews a mean without spatial gridding.
-Run table run, then wait and status in FISH. The default saved table has 32 rows × 2,485 channels. Continue with the teaching cube.
+Run table run, then wait and status in FISH. The default saved table has 32 rows × 2,485 channels. Continue with the example cube.
 
 Mean of the saved 32-row spectral table, n_b=2. The table retains individual spectra; averaging here is for this diagnostic figure.
 
