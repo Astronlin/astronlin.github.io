@@ -288,10 +288,14 @@ exit</code></pre>
 <p class="eyebrow">Troubleshooting / check before continuing</p><h2>Common problems and recovery</h2>
 <h3 id="troubleshooting-cygrid">Installation fails while building cygrid</h3>
 <p>If pip ends with <code>Could not build wheels for cygrid</code>, look earlier in the output for the first compiler error. When a wheel matching your Python version and architecture is unavailable, pip builds cygrid from source. The macOS wheels for cygrid 2.0.4 on PyPI target Intel Macs. A source build on Apple Silicon needs a C/C++ toolchain with OpenMP support.</p>
-<p>On a Mac with MacPorts GCC 14 already installed at the paths below, retry from the FISH repository root in your system terminal:</p>
+<p>If Apple Clang rejects -fopenmp, use Homebrew LLVM and libomp. For example, after installing them with brew install llvm libomp, run these commands from the FISH repository root:</p>
 <pre><code>source .fish-venv/bin/activate
-CC=/opt/local/bin/gcc-mp-14 CXX=/opt/local/bin/g++-mp-14 python -m pip install -e '.[qt]'</code></pre>
-<p>Use the paths for your installed OpenMP-capable compilers if they differ. If the build still fails, include the first compiler error and a few surrounding lines when reporting the problem. See the <a class="inline-link" href="https://bwinkel.github.io/cygrid/latest/install.html">cygrid installation guide</a> and <a class="inline-link" href="https://pypi.org/project/cygrid/2.0.4/#files">cygrid 2.0.4 wheel list</a>.</p>
+llvm_dir=$(brew --prefix llvm)
+omp_dir=$(brew --prefix libomp)
+CC="$llvm_dir/bin/clang" CXX="$llvm_dir/bin/clang++" \
+CPPFLAGS="-I$omp_dir/include" LDFLAGS="-L$omp_dir/lib" \
+python -m pip install -e '.[qt]'</code></pre>
+<p>If MacPorts GCC reports quick_exit or at_quick_exit errors in libc++ headers, use the LLVM commands above. If the build still fails, include the first compiler error and a few surrounding lines when reporting the problem. See the <a class="inline-link" href="https://bwinkel.github.io/cygrid/latest/install.html">cygrid installation guide</a> and <a class="inline-link" href="https://pypi.org/project/cygrid/2.0.4/#files">cygrid 2.0.4 wheel list</a>.</p>
 <div class="table-scroll"><table class="timing-table"><thead><tr><th>Symptom</th><th>Check and next action</th></tr></thead><tbody>
 <tr><td>fish or fish-viewer is not found / wrong fish program starts</td><td>Activate the Python environment where this source was installed. FISH is this package’s executable; an unrelated operating-system fish shell may also exist. From the package root, <code>python -m fastfish.commands.shell --viewer qt</code> explicitly starts the package prompt.</td></tr>
 <tr><td>Qt cannot connect to a display</td><td>Use a desktop session for Qt. On a headless host run <code>fish --viewer none</code> for processing, or use the remote-viewer route below. Installing Qt alone does not create a display.</td></tr>
