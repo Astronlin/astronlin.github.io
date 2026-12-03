@@ -1,51 +1,28 @@
-FISH GitHub project: https://github.com/Astronlin/NJU_FAST_ISM
-Bundled example: https://github.com/Astronlin/NJU_FAST_ISM/tree/main/examples/minimal_calibration
-
 Tools / FISH tutorial
 
 FISH quick start
 
-
-
 Follow the steps below. For explanations and more options, open the detailed guide.
-
-
 
 Use the real Sun17_A_01 / M01 example to calibrate spectra, inspect RFI, subtract baselines and save a spectral table.
 
-
-
 The example contains 32 science integrations and both AA/BB polarizations. Its inputs and measured pointings are included in the repository.
-
-
 
 1. Install FISH
 
-
-
 Install from the FISH GitHub repository. Use Git and Python 3.8 or later. In a system terminal:
-
-
 
 git clone https://github.com/Astronlin/NJU_FAST_ISM.git
 cd NJU_FAST_ISM
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[notebook,qt]'
-
-
+python -m pip install -e '.[qt]'
 
 For later sessions, activate the environment with source .venv/bin/activate from the package folder.
 
-
-
 2. Example data
 
-
-
 The package contains the real SCI, extracted noise-diode ON/OFF data, Tcal reference and pointings needed for this example:
-
-
 
 examples/minimal_calibration/
   data/
@@ -53,219 +30,132 @@ examples/minimal_calibration/
     on_off.fits           # Extracted CAL
     tcal_reference.fits   # Noise-diode temperature reference
     pointings.npz         # Positions and LSRK factors
-  prepare_viewer.py       # Create a working session
-  run_workflow.py         # Run the spectral workflow
-  walkthrough.ipynb       # Calculation examples
-
-
+    provenance.json       # Input sources and checksums
+  README.md               # FISH commands and input descriptions
 
 The native spectra retain 65,536 channels. Processing produces a 32 × 2,485 spectral table with the default settings. Spatial gridding uses a larger scan dataset.
 
-
-
 3. Open a session
 
+From the package folder, start FISH on a desktop:
 
-
-From the package folder, create a new workspace and start FISH on a desktop:
-
-
-
-python examples/minimal_calibration/prepare_viewer.py \
-  --output "$HOME/fish-suna01-session"
 fish --viewer qt
 
+At the fish> prompt, create the session in a fresh directory and open the first spectrum:
 
-
-At the fish> prompt, restore the session and open the first spectrum:
-
-
-
-restore ~/fish-suna01-session/fish_session.json
+example ~/fish-suna01-session
 get 0
 tsyscal
 
-
-
-For command-line processing on a server, start with fish --viewer none and restore the same session.
-
-
+For command-line processing on a server, start with fish --viewer none and enter the same FISH commands.
 
 4. Interactive preview
 
-
-
 Select a spectrum in the footprint, or use Previous / Next. Use Stage to move through the pages and switch between AA and BB.
 
-  Tsys calibration Apply calibration Baseline  Tsys calibration. Click the image to enlarge.
+Tsys calibration
+Apply calibration
+Baseline
+
+Tsys calibration. Click the image to enlarge.
 
 Compare the reference curves and set the ON−OFF and Tpsr smoothing windows.
 
+Page  What to do
 
+Tsys calibration  Set ON−OFF smoothing and Tpsr smoothing. Start with 10 for both.
 
- | Page | What to do
+Apply calibration  Compare raw counts above with calibrated temperature below. Inspect AA/BB and the red detected-RFI bands. Load a catalogue through Workflow → RFI catalogue….
 
+Baseline  Use + Add component to add sin/cos or a polynomial. Set each range, period or degree. Inspect the fitted components and residuals.
 
-
- | Tsys calibration | Set ON−OFF smoothing and Tpsr smoothing. Start with 10 for both.
-
-
-
- | Apply calibration | Compare raw counts above with calibrated temperature below. Inspect AA/BB and the red detected-RFI bands. Load a catalogue through Workflow → RFI catalogue….
-
-
-
- | Baseline | Use + Add component to add sin/cos or a polynomial. Set each range, period or degree. Inspect the fitted components and residuals.
-
-
-
- | Table | Choose rebin, n_b = 2, and output velocities −250 to +250 km/s.
-
-
+Table  Choose rebin, n_b = 2, and output velocities −250 to +250 km/s.
 
 After editing parameters, click Update preview and wait for Settings applied.
 
-
-
 Plot controls
 
+Z: drag to zoom in velocity. Shift+Z: zoom both axes.
 
+B / F: previous view / full view.
 
+View → Plot ranges…: enter exact horizontal and vertical limits.
 
-- Z: drag to zoom in velocity. Shift+Z: zoom both axes.
-- B / F: previous view / full view.
-- View → Plot ranges…: enter exact horizontal and vertical limits.
-- View → Display tools: choose centered steps or lines and display averaging.
-- Settings: show the parameter console; its menu can detach it into a separate window.
+View → Display tools: choose centered steps or lines and display averaging.
 
-
+Settings: show the parameter console; its menu can detach it into a separate window.
 
 5. Run the stages
 
-
-
 Return to the same fish> prompt. Run each stage and wait for Complete before continuing.
 
-
-
 5.1 Temperature references
-
-
 
 tsyscal run
 wait
 
-
-
 5.2 Apply calibration and identify RFI
-
-
 
 applycal run
 wait
 
-
-
 5.3 Subtract the baseline
-
-
 
 baseline run
 wait
 
-
-
 5.4 Align velocities and save the table
-
-
 
 table run
 wait
 status
 
-
-
 status prints the current product directories and stage status.
-
-
 
 6. Read the outputs
 
-
-
 Open ~/fish-suna01-session and follow the product paths in:
 
+table_manifest.json — output frequency axis and spectral-table paths.
 
+stages/ — temperature references, gains, RFI intervals, baseline fits and resampled spectra.
 
-
-- table_manifest.json — output frequency axis and spectral-table paths.
-- stages/ — temperature references, gains, RFI intervals, baseline fits and resampled spectra.
-- fish_session.json — saved session and parameters.
-
-
+fish_session.json — saved session and parameters.
 
 Check the baseline residuals in AA/BB and compare the H I profile. The output table retains one row per selected integration.
 
- Mean of the 32 output spectra with n_b = 2.
+Mean of the 32 output spectra with n_b = 2.
 
 To continue later, start FISH and restore:
 
-
-
 restore ~/fish-suna01-session/fish_session.json
-
-
 
 Parameters
 
+Setting  Starting value  Meaning
 
+ON−OFF smoothing  10 timestamps  Time filter on the diode increment. The example supports windows of 1–10.
 
- | Setting | Starting value | Meaning
+Tpsr smoothing  10 timestamps  Time filter on the temperature reference before matching SCI times.
 
+Protect ±km/s  250  H I interval excluded from baseline fitting anchors.
 
+Baseline components  Full-band sin/cos, then local polynomial  Fit components in list order. Start with degree 1 over −1500:1500 km/s for the polynomial.
 
- | ON−OFF smoothing | 10 timestamps | Time filter on the diode increment. The example supports windows of 1–10.
+Period MHz  auto  Search for a sinusoidal period. Enter a value for a fixed period, or min:max for a search range.
 
+RFI catalogue  packaged  Search priors. Observed detections are excluded from baseline anchors.
 
+Rebin n_b  2  Spectral rebinning factor.
 
- | Tpsr smoothing | 10 timestamps | Time filter on the temperature reference before matching SCI times.
-
-
-
- | Protect ±km/s | 250 | H I interval excluded from baseline fitting anchors.
-
-
-
- | Baseline components | Full-band sin/cos, then local polynomial | Fit components in list order. Start with degree 1 over −1500:1500 km/s for the polynomial.
-
-
-
- | Period MHz | auto | Search for a sinusoidal period. Enter a value for a fixed period, or min:max for a search range.
-
-
-
- | RFI catalogue | packaged | Search priors. Observed detections are excluded from baseline anchors.
-
-
-
- | Rebin n_b | 2 | Spectral rebinning factor.
-
-
-
- | Output velocity | −250 to +250 km/s | LSRK interval retained in the spectral table.
-
-
+Output velocity  −250 to +250 km/s  LSRK interval retained in the spectral table.
 
 Set parameters in the viewer and apply them with Update preview. For a reported period at the search limit, open Details… and inspect the residual.
 
-
-
 let_agent_read.md · Guide for AI assistants · 中英双语
 
-
-
-Text guide · Notebook in GitHub · Checksums · Project repository
-
-
+Text guide · Example README · Checksums · Project repository
 
 FISH · Lingrui Lin · Guide updated 3 December 2026 · Example: examples/minimal_calibration/
+
+Package documentation · RFI catalogue · CUDA guide

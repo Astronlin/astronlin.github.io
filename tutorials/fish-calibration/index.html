@@ -55,7 +55,7 @@
 cd NJU_FAST_ISM
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[notebook,qt]'</code></pre>
+python -m pip install -e '.[qt]'</code></pre>
 <p>For later sessions, activate the environment with <code>source .venv/bin/activate</code> from the package folder.</p>
 </section>
 <section id="inputs" class="lesson-section">
@@ -67,22 +67,19 @@ python -m pip install -e '.[notebook,qt]'</code></pre>
     on_off.fits           # Extracted CAL
     tcal_reference.fits   # Noise-diode temperature reference
     pointings.npz         # Positions and LSRK factors
-  prepare_viewer.py       # Create a working session
-  run_workflow.py         # Run the spectral workflow
-  walkthrough.ipynb       # Calculation examples</code></pre>
+    provenance.json       # Input sources and checksums
+  README.md               # FISH commands and input descriptions</code></pre>
 <p>The native spectra retain 65,536 channels. Processing produces a <strong>32 × 2,485</strong> spectral table with the default settings. Spatial gridding uses a larger scan dataset.</p>
 </section>
 <section id="start-here" class="lesson-section">
 <h2>3. Open a session</h2>
-<p>From the package folder, create a new workspace and start FISH on a desktop:</p>
-<pre><code>python examples/minimal_calibration/prepare_viewer.py \
-  --output "$HOME/fish-suna01-session"
-fish --viewer qt</code></pre>
-<p>At the <code>fish&gt;</code> prompt, restore the session and open the first spectrum:</p>
-<pre><code>restore ~/fish-suna01-session/fish_session.json
+<p>From the package folder, start FISH on a desktop:</p>
+<pre><code>fish --viewer qt</code></pre>
+<p>At the <code>fish&gt;</code> prompt, create the session in a fresh directory and open the first spectrum:</p>
+<pre><code>example ~/fish-suna01-session
 get 0
 tsyscal</code></pre>
-<p>For command-line processing on a server, start with <code>fish --viewer none</code> and restore the same session.</p>
+<p>For command-line processing on a server, start with <code>fish --viewer none</code> and enter the same FISH commands.</p>
 </section>
 <section id="viewer" class="lesson-section">
 <h2>4. Interactive preview</h2>
@@ -161,9 +158,9 @@ status</code></pre>
 <p>Set parameters in the viewer and apply them with <strong>Update preview</strong>. For a reported period at the search limit, open <strong>Details…</strong> and inspect the residual.</p>
 </section>
 <footer class="tutorial-footer"><p><a class="inline-link" href="let_agent_read.md" download>let_agent_read.md · Guide for AI assistants · 中英双语</a></p>
-<p><a class="inline-link" href="downloads/interactive-and-command-line-guide.txt" download>Text guide</a> · <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/blob/main/examples/minimal_calibration/walkthrough.ipynb">Notebook in GitHub</a> · <a class="inline-link" href="downloads/SHA256SUMS.txt">Checksums</a> · <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM">Project repository</a></p>
+<p><a class="inline-link" href="downloads/interactive-and-command-line-guide.txt" download>Text guide</a> · <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/tree/main/examples/minimal_calibration">Example README</a> · <a class="inline-link" href="downloads/SHA256SUMS.txt">Checksums</a> · <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM">Project repository</a></p>
 <p>FISH · Lingrui Lin · Guide updated 3 December 2026 · Example: examples/minimal_calibration/</p>
-</footer>
+<p><a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/blob/main/docs/README.md">Package documentation</a> · <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/blob/main/docs/rfi_reference.md">RFI catalogue</a> · <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/blob/main/docs/gpu.md">CUDA guide</a></p></footer>
 </main></div>
 <div class="sr-only" role="status" id="copy-status"></div>
 </body></html>
