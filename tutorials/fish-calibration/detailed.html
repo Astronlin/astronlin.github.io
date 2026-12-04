@@ -63,6 +63,7 @@
 </section>
 <section id="run" class="lesson-section">
 <h2>Install or update FISH</h2>
+<p>For a fixed version, see <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/releases/tag/v0.1.1">FISH v0.1.1</a>.</p>
 <p class="section-lede">Use a Python environment with Python ≥3.8 and a compatible scientific stack. The normal package installation includes the full pipeline dependencies; the tutorial itself uses NumPy, SciPy, Astropy, and Matplotlib. No server connection is required. The unattended workflow needs no desktop display; the Qt viewer does.</p>
 <article class="run-step"><span class="step-number">1</span><div><h3 id="run-download-and-unpack">Clone the repository<a class="heading-anchor" href="#run-download-and-unpack" aria-label="Link to this section">¶</a></h3><p>Get the source and bundled example from <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM">GitHub</a>:</p><pre><code>git clone https://github.com/Astronlin/NJU_FAST_ISM.git
 cd NJU_FAST_ISM</code></pre></div></article>
@@ -105,6 +106,7 @@ set pointing_workers 4
 set coordinate_frame icrs
 settings
 go where</code></pre>
+<p>Use the original <code>feed_info/*.xlsx</code> spreadsheets. With yaw, pitch and roll present, FISH reconstructs each beam from the full cabin pose. A legacy sheet with only position and feed rotation uses tangent-plane offsets. Check <code>pointing_models</code> in <code>selection.json</code>. To recalculate an older observation with the current version, open a new session and run <code>go where</code>.</p>
 <h3 id="cube-settings">2. Adjust the settings</h3>
 <p><code>settings</code> shows the current values. Use <code>set KEY VALUE</code> before batch processing. The following values are a starting point. Adjust them after inspecting the footprint, calibration and baseline fits.</p>
 <pre><code>set n_t_cal 10

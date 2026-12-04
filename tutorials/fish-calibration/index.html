@@ -57,6 +57,7 @@
 </section>
 <section id="run" class="lesson-section">
 <h2>Install FISH</h2>
+<p>For a fixed version, see <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/releases/tag/v0.1.1">FISH v0.1.1</a>.</p>
 <p>Install from the <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM">FISH GitHub repository</a>. Use Git and Python 3.8 or later. In a system terminal:</p>
 <pre><code>git clone https://github.com/Astronlin/NJU_FAST_ISM.git
 cd NJU_FAST_ISM
@@ -93,6 +94,7 @@ set pointing_workers 4
 set coordinate_frame icrs
 go where</code></pre>
 <p>For several scans, pass each SCI pattern to the same <code>file in</code> command.</p>
+<p>Keep the original spreadsheets in <code>feed_info/</code> so FISH can use the full cabin pose to reconstruct each beam. Check the footprint after <code>go where</code>.</p>
 <p>Use <code>set coordinate_frame galactic</code> before <code>go where</code> for a Galactic map. In Qt, inspect the footprint, calibration and baseline previews. Review the settings in <strong>Processing workflow</strong> before starting the batch stages.</p>
 
 <h3 id="your-scans-run">Run the stages and build a cube</h3>

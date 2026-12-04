@@ -60,6 +60,8 @@ go where
 
 For several scans, pass each SCI pattern to the same file in command.
 
+Keep the original feed_info spreadsheets so FISH can use the full cabin pose.
+
 Use set coordinate_frame galactic before go where for a Galactic map. In Qt, inspect the footprint, calibration and baseline previews. Review the settings in Processing workflow before starting the batch stages.
 
 Run the stages and build a cube
