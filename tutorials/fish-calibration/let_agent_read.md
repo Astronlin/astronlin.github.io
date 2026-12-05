@@ -59,12 +59,13 @@ English: Prepare narrow-band SCI, matching feed telemetry, the Tcal FITS referen
   fish_runs/                      # Sessions and products
 ```
 
-中文：在 `feed_info/` 使用原始遥测表。`go where` 有完整舱姿态时逐波束计算指向，
-旧格式则用切平面近似。在 `selection.json` 的 `pointing_models` 查看每条扫描的模型。
+中文：在 `feed_info/` 使用原始遥测表。姿态完整时，`go where` 默认逐波束计算三维指向。
+旧表三列姿态均缺失时用球面近似。在 `selection.json` 的 `pointing_models` 查看采用的模型。
 
-English: Keep the original telemetry spreadsheets in `feed_info/`. With full
-cabin pose, `go where` reconstructs each beam in three dimensions. Legacy
-sheets use tangent-plane offsets. See `pointing_models` in `selection.json`.
+English: Keep the original telemetry spreadsheets in `feed_info/`. With complete
+cabin pose, `go where` defaults to three-dimensional pointing. Legacy sheets
+with none of the pose columns use spherical offsets. See `pointing_models` in
+`selection.json`.
 
 中文：当前版本提供 `fish-extract-cal`；先查看帮助和提取计划，再执行批量提取。仓库内置示例自带已提取的 CAL。
 

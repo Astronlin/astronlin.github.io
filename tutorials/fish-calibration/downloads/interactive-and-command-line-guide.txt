@@ -23,7 +23,7 @@ python -m pip install -e '.[qt]'
 
 For later sessions, activate the environment with source .fish-venv/bin/activate from the package folder.
 
-If installation fails on cygrid, see the installation troubleshooting.
+For older checkouts that require cygrid, see the installation troubleshooting.
 
 Process your own scans
 
@@ -60,7 +60,7 @@ go where
 
 For several scans, pass each SCI pattern to the same file in command.
 
-Keep the original feed_info spreadsheets so FISH can use the full cabin pose.
+Keep the original feed_info spreadsheets. go where defaults to full cabin pose and uses spherical offsets for legacy sheets without pose columns.
 
 Use set coordinate_frame galactic before go where for a Galactic map. In Qt, inspect the footprint, calibration and baseline previews. Review the settings in Processing workflow before starting the batch stages.
 

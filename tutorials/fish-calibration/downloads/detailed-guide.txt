@@ -36,7 +36,7 @@ python -m pip install -e '.[qt]'
 
 Installation does not finish?
 
-Read the first dependency error. If the build fails on cygrid, see cygrid troubleshooting. The full package includes cygrid, whose installation depends on your platform and available compiled dependencies. Use a compatible scientific Python environment rather than replacing your working system Python.
+Read the first dependency error. For older checkouts that require cygrid, see cygrid troubleshooting.
 
 Update an existing Git checkout
 
@@ -85,9 +85,9 @@ set coordinate_frame icrs
 settings
 go where
 
-Use the original feed_info/*.xlsx spreadsheets. FISH reconstructs each beam
-from the full cabin pose when yaw, pitch and roll are present. Legacy sheets
-use tangent-plane offsets. Look up pointing_models in selection.json.
+Use the original feed_info/*.xlsx spreadsheets. When yaw, pitch and roll are
+present, go where defaults to three-dimensional pointing. A legacy sheet with
+none of these columns uses spherical offsets. Look up pointing_models in selection.json.
 
 2. Adjust the settings
 
@@ -636,7 +636,7 @@ Troubleshooting / check before continuing
 
 Common problems and recovery
 
-Installation fails while building cygrid
+Building cygrid for an older checkout
 
 If pip ends with Could not build wheels for cygrid, look earlier in the output for the first compiler error. When a wheel matching your Python version and architecture is unavailable, pip builds cygrid from source. The macOS wheels for cygrid 2.0.4 on PyPI target Intel Macs. A source build on Apple Silicon needs a C/C++ toolchain with OpenMP support.
 

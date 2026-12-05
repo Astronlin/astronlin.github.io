@@ -57,7 +57,6 @@
 </section>
 <section id="run" class="lesson-section">
 <h2>Install FISH</h2>
-<p>For a fixed version, see <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/releases/tag/v0.1.1">FISH v0.1.1</a>.</p>
 <p>Install from the <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM">FISH GitHub repository</a>. Use Git and Python 3.8 or later. In a system terminal:</p>
 <pre><code>git clone https://github.com/Astronlin/NJU_FAST_ISM.git
 cd NJU_FAST_ISM
@@ -65,7 +64,7 @@ python3 -m venv .fish-venv
 source .fish-venv/bin/activate
 python -m pip install -e '.[qt]'</code></pre>
 <p>For later sessions, activate the environment with <code>source .fish-venv/bin/activate</code> from the package folder.</p>
-<p>If installation fails on <code>cygrid</code>, see the <a class="inline-link" href="detailed.html#troubleshooting-cygrid">installation troubleshooting</a>.</p>
+<p>For older checkouts that require <code>cygrid</code>, see the <a class="inline-link" href="detailed.html#troubleshooting-cygrid">installation troubleshooting</a>.</p>
 </section>
 <section id="your-scans" class="lesson-section">
 <h2>Process your own scans</h2>
@@ -94,7 +93,7 @@ set pointing_workers 4
 set coordinate_frame icrs
 go where</code></pre>
 <p>For several scans, pass each SCI pattern to the same <code>file in</code> command.</p>
-<p>Keep the original spreadsheets in <code>feed_info/</code> so FISH can use the full cabin pose to reconstruct each beam. Check the footprint after <code>go where</code>.</p>
+<p>Keep the original spreadsheets in <code>feed_info/</code>. <code>go where</code> defaults to three-dimensional pointing with complete cabin pose, and uses spherical offsets for legacy sheets without pose columns. Check the footprint after <code>go where</code>.</p>
 <p>Use <code>set coordinate_frame galactic</code> before <code>go where</code> for a Galactic map. In Qt, inspect the footprint, calibration and baseline previews. Review the settings in <strong>Processing workflow</strong> before starting the batch stages.</p>
 
 <h3 id="your-scans-run">Run the stages and build a cube</h3>

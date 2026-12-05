@@ -63,13 +63,12 @@
 </section>
 <section id="run" class="lesson-section">
 <h2>Install or update FISH</h2>
-<p>For a fixed version, see <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/releases/tag/v0.1.1">FISH v0.1.1</a>.</p>
 <p class="section-lede">Use a Python environment with Python ≥3.8 and a compatible scientific stack. The normal package installation includes the full pipeline dependencies; the tutorial itself uses NumPy, SciPy, Astropy, and Matplotlib. No server connection is required. The unattended workflow needs no desktop display; the Qt viewer does.</p>
 <article class="run-step"><span class="step-number">1</span><div><h3 id="run-download-and-unpack">Clone the repository<a class="heading-anchor" href="#run-download-and-unpack" aria-label="Link to this section">¶</a></h3><p>Get the source and bundled example from <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM">GitHub</a>:</p><pre><code>git clone https://github.com/Astronlin/NJU_FAST_ISM.git
 cd NJU_FAST_ISM</code></pre></div></article>
 <article class="run-step"><span class="step-number">2</span><div><h3 id="run-install-in-a-separate-environment">Install in a separate environment<a class="heading-anchor" href="#run-install-in-a-separate-environment" aria-label="Link to this section">¶</a></h3><p>Create and activate a Python environment, then install from the repository root.</p><pre><code>python3 -m venv .fish-venv
 source .fish-venv/bin/activate
-python -m pip install -e '.[qt]'</code></pre><details><summary>Installation does not finish?</summary><p>Read the first dependency error. If the build fails on cygrid, see <a class="inline-link" href="#troubleshooting-cygrid">cygrid troubleshooting</a>. The full package includes cygrid, whose installation depends on your platform and available compiled dependencies. Use a compatible scientific Python environment rather than replacing your working system Python.</p></details></div></article>
+python -m pip install -e '.[qt]'</code></pre><details><summary>Installation does not finish?</summary><p>Read the first dependency error. Earlier checkouts used cygrid for CPU gridding. For those checkouts, see <a class="inline-link" href="#troubleshooting-cygrid">cygrid troubleshooting</a>.</p></details></div></article>
 
 <details id="update-installation">
 <summary>Update an existing Git checkout</summary>
@@ -106,7 +105,8 @@ set pointing_workers 4
 set coordinate_frame icrs
 settings
 go where</code></pre>
-<p>Use the original <code>feed_info/*.xlsx</code> spreadsheets. With yaw, pitch and roll present, FISH reconstructs each beam from the full cabin pose. A legacy sheet with only position and feed rotation uses tangent-plane offsets. Check <code>pointing_models</code> in <code>selection.json</code>. To recalculate an older observation with the current version, open a new session and run <code>go where</code>.</p>
+<p>Use the original <code>feed_info/*.xlsx</code> spreadsheets. With yaw, pitch and roll present, <code>go where</code> defaults to three-dimensional pointing from the measured cabin pose. A legacy sheet with none of these columns uses spherical offsets. If only some are present, supply the complete sheet. Check <code>pointing_models</code> in <code>selection.json</code>. To recalculate an older observation, open a new session and run <code>go where</code>.</p>
+<p>The mechanical zero direction must be projected onto the sky before it can be compared with celestial east. The 3C138 calibrator check that motivated the change is described in the <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/blob/main/docs/user_guide_zh.md#意外发现" lang="zh-CN" hreflang="zh-CN">中文指南 · 意外发现</a>.</p>
 <h3 id="cube-settings">2. Adjust the settings</h3>
 <p><code>settings</code> shows the current values. Use <code>set KEY VALUE</code> before batch processing. The following values are a starting point. Adjust them after inspecting the footprint, calibration and baseline fits.</p>
 <pre><code>set n_t_cal 10
@@ -400,7 +400,7 @@ tsyscal</code></pre><p>Enter these commands at the FISH prompt in a fresh worksp
 </section>
 <section id="troubleshooting" class="lesson-section">
 <p class="eyebrow">Troubleshooting / check before continuing</p><h2>Common problems and recovery</h2>
-<h3 id="troubleshooting-cygrid">Installation fails while building cygrid</h3>
+<h3 id="troubleshooting-cygrid">Building cygrid for an older checkout</h3>
 <p>If pip ends with <code>Could not build wheels for cygrid</code>, look earlier in the output for the first compiler error. When a wheel matching your Python version and architecture is unavailable, pip builds cygrid from source. The macOS wheels for cygrid 2.0.4 on PyPI target Intel Macs. A source build on Apple Silicon needs a C/C++ toolchain with OpenMP support.</p>
 <p>If Apple Clang rejects -fopenmp, use Homebrew LLVM and libomp. For example, after installing them with brew install llvm libomp, run these commands from the FISH repository root:</p>
 <pre><code>source .fish-venv/bin/activate
