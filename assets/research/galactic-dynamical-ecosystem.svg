@@ -47,14 +47,12 @@
     <!-- Logarithmic-style spiral arms -->
     <path d="M 24 -10 C 56 -30, 88 -12, 86 24 C 84 58, 36 80, -20 75 C -68 70, -96 42, -96 6" fill="none" stroke="#8f86d6" stroke-width="2" stroke-linecap="round"/>
     <path d="M -24 10 C -56 30, -88 12, -86 -24 C -84 -58, -36 -80, 20 -75 C 68 -70, 96 -42, 96 -6" fill="none" stroke="#8f86d6" stroke-width="2" stroke-linecap="round"/>
-    <path d="M 14 8 C 38 22, 54 42, 46 60" fill="none" stroke="#6f67ad" stroke-width="1.2" stroke-linecap="round"/>
-    <path d="M -14 -8 C -38 -22, -54 -42, -46 -60" fill="none" stroke="#6f67ad" stroke-width="1.2" stroke-linecap="round"/>
     <!-- Bar & bulge -->
     <ellipse cx="0" cy="0" rx="30" ry="9.5" transform="rotate(-22)" fill="#423978" stroke="#a69ee6" stroke-width="1.2"/>
     <ellipse cx="0" cy="0" rx="10" ry="7" transform="rotate(-22)" fill="#8a81d4"/>
-    <!-- Rotation arrows -->
-    <path d="M 94 -64 A 122 102 0 0 1 124 -6" fill="none" stroke="#9a92d8" stroke-width="1.5" marker-end="url(#arr-disk)"/>
-    <path d="M -94 64 A 122 102 0 0 1 -124 6" fill="none" stroke="#9a92d8" stroke-width="1.5" marker-end="url(#arr-disk)"/>
+    <!-- Rotation arrows (counter-clockwise so spiral arms are trailing) -->
+    <path d="M 124 -6 A 122 102 0 0 0 94 -64" fill="none" stroke="#9a92d8" stroke-width="1.5" marker-end="url(#arr-disk)"/>
+    <path d="M -124 6 A 122 102 0 0 0 -94 64" fill="none" stroke="#9a92d8" stroke-width="1.5" marker-end="url(#arr-disk)"/>
     <!-- Zoom frame -->
     <rect x="44" y="-17" width="32" height="32" rx="3" fill="#6fb8b8" fill-opacity="0.10" stroke="#6fb8b8" stroke-width="1.4"/>
   </g>
