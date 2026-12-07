@@ -43,8 +43,9 @@ h1,h2,h3 { line-height:1.25; font-weight:600; }
 h1 { font-size:36px; color:var(--ink); margin:0 0 12px; letter-spacing:-.4px; }
 h2 { font-size:25px; color:var(--accent); margin:0 0 18px; }
 h3 { font-size:20px; margin:30px 0 14px; }
-p { margin:0 0 16px; }
-.lede,.section-lede { font-size:16px; line-height:1.7; margin:0 0 20px; }
+p { margin:0 0 16px; max-width:70ch; }
+.docs-content > section > ul,.docs-content > section > ol { max-width:70ch; }
+.lede,.section-lede { font-size:17px; line-height:1.72; margin:0 0 20px; color:#2b4257; }
 .intro { padding-bottom:6px; }
 .tutorial-logo { width:min(300px, 85%); margin:0 0 12px; }
 .guide-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px 12px; margin:18px 0 6px; }
@@ -82,13 +83,15 @@ pre code { color:#262626; font-size:14px; line-height:1.7; white-space:pre; over
 .run-step { margin:26px 0; display:grid; grid-template-columns:26px minmax(0,1fr); gap:8px; }
 .run-step h3 { margin-top:0; }
 .step-number { font-weight:600; color:var(--accent); font-size:20px; line-height:1.25; }
-.route-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:20px 0; }
-.route-card { border:1px solid var(--line); border-radius:7px; padding:16px 18px; background:#f8fbfd; }
-.route-card h3 { margin-top:0; }
+.route-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:20px 0 24px; }
+.route-card { border:1px solid var(--line); border-radius:10px; padding:18px 20px; background:#f8fbfd; transition:border-color .2s,box-shadow .2s; }
+.route-card:hover { border-color:#8cb3d4; box-shadow:0 6px 18px #15375110; }
+.route-card h3 { margin:0 0 8px; font-size:18px; color:var(--accent); }
+.route-card p { font-size:14px; margin-bottom:10px; }
 .route-card p:last-child { margin-bottom:0; }
-.flow { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:22px 0; font-size:14px; }
-.flow span { background:#f2f2f2; border:1px solid #ddd; padding:5px 10px; }
-.flow b { color:#666; font-weight:400; }
+.flow { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin:20px 0 24px; font-size:14px; }
+.flow span { background:#f0f6fb; border:1px solid #c9dceb; border-radius:6px; padding:6px 12px; font-weight:500; color:var(--ink); }
+.flow b { color:var(--accent); font-weight:600; }
 details { margin:18px 0; border:1px solid var(--line); }
 summary { padding:10px 14px; background:#f0f6fb; cursor:pointer; font-weight:600; }
 details > :not(summary) { margin:16px; }

@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Install FISH and process your own FAST scans or the bundled Sun17 example, from calibration to a validated FITS cube.">
 <title>FISH quick start for FAST observations | Lingrui Lin</title>
-<link rel="stylesheet" href="tutorial.css?v=20261203-guide">
+<link rel="stylesheet" href="tutorial.css?v=20261207-readability">
 <script src="tutorial.js?v=20261203-structure" defer></script>
 </head>
 <body id="top" data-guide="quick">
@@ -24,18 +24,20 @@
 <p id="search-status" class="search-status" role="status"></p><ul class="search-results"></ul>
 </form>
 <nav class="contents" aria-label="Table of contents">
-<h2>Get started</h2>
+<h2>Overview</h2>
+<a href="#overview">Pipeline at a glance</a>
 <a href="#run">Install FISH</a>
+<h2>Your observations</h2>
 <a href="#your-scans">Process your own scans</a>
 <h2>Sun17 example</h2>
 <a href="#inputs">Example data</a>
 <a href="#start-here">Open the example</a>
-<a href="#viewer">Preview the spectra</a>
+<a href="#viewer">Preview in Qt</a>
 <a href="#cli">Save the spectral table</a>
 <a href="#cube">Build a cube</a>
 <a href="#results">Find the outputs</a>
 <h2>Reference</h2>
-<a href="#modify">Parameters</a>
+<a href="#modify">Parameters &amp; defaults</a>
 <a href="detailed.html#troubleshooting">Troubleshooting</a>
 <a href="let_agent_read.md" download>AI guide · 中文 / English</a>
 </nav>
@@ -44,46 +46,77 @@
 </aside>
 <main id="lesson" class="docs-content" tabindex="-1">
 <div class="breadcrumb"><a href="../../#tools">Tools</a><span> / FISH tutorial</span></div>
-<section class="intro">
+
+<section class="intro" id="overview">
 <img class="tutorial-logo" src="fish-logo.png" alt="FISH — FAST Interstellar HI" width="300">
 <h1>FISH quick start for FAST observations</h1>
-<p class="lede">Calibrate FAST spectra, subtract baselines and build a FITS cube. Start with your own scans or practise with the 32 spectra from Sun17_A_01 / M01 included with FISH.</p>
-<nav class="guide-actions" aria-label="Choose a workflow">
-  <a class="guide-action primary-action" href="#your-scans">Process your own scans</a>
-  <a class="guide-action" href="#inputs">Run the Sun17 example</a>
-  <a class="reference-action" href="detailed.html">Detailed guide</a>
+<p class="lede">Calibrate FAST 19-beam Pulsar+Spectral commensal observations, remove RFI-masked baselines, and grid spectra onto an LSRK FITS cube.</p>
+
+<div class="flow" aria-label="Pipeline stages">
+  <span>1. Raw / CAL &rarr; T<sub>psr</sub></span><b>&rarr;</b>
+  <span>2. Frequency-dependent gain + RFI mask</span><b>&rarr;</b>
+  <span>3. Masked baseline fit</span><b>&rarr;</b>
+  <span>4. Per-spectrum Doppler + rebin</span><b>&rarr;</b>
+  <span>5. Spatial gridding (FITS cube)</span>
+</div>
+
+<div class="route-grid">
+  <div class="route-card">
+    <h3>Process your own FAST scans</h3>
+    <p>Start from raw spectral FITS, extracted CAL (or raw PSRFITS), feed telemetry, and a Tcal reference to map your target field.</p>
+    <p><a class="inline-link primary" href="#your-scans">Go to full-scan workflow &rarr;</a></p>
+  </div>
+  <div class="route-card">
+    <h3>Try the bundled Sun17 example</h3>
+    <p>Practise interactively in 5 minutes using 32 real integrations from <code>Sun17_A_01 / M01</code> included in the repository.</p>
+    <p><a class="inline-link primary" href="#inputs">Start the Sun17 example &rarr;</a></p>
+  </div>
+</div>
+
+<nav class="guide-actions" aria-label="Additional documentation">
+  <a class="reference-action" href="detailed.html">Detailed reference guide</a>
   <a class="reference-action" href="https://github.com/Astronlin/NJU_FAST_ISM/blob/main/docs/user_guide_zh.md" lang="zh-CN" hreflang="zh-CN">中文指南</a>
+  <a class="reference-action" href="https://github.com/Astronlin/NJU_FAST_ISM">GitHub repository</a>
 </nav>
 </section>
+
 <section id="run" class="lesson-section">
 <h2>Install FISH</h2>
-<p>Install from the <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM">FISH GitHub repository</a>. Use Git and Python 3.8 or later. In a system terminal:</p>
+<p>Install from the <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM">FISH GitHub repository</a> using Git and Python 3.8 or later:</p>
 <pre><code>git clone https://github.com/Astronlin/NJU_FAST_ISM.git
 cd NJU_FAST_ISM
 python3 -m venv .fish-venv
 source .fish-venv/bin/activate
 python -m pip install -e '.[qt]'</code></pre>
-<p>For later sessions, activate the environment with <code>source .fish-venv/bin/activate</code> from the package folder.</p>
-<p>For older checkouts that require <code>cygrid</code>, see the <a class="inline-link" href="detailed.html#troubleshooting-cygrid">installation troubleshooting</a>.</p>
+<p class="small">In later terminal sessions, reactivate the environment with <code>source .fish-venv/bin/activate</code>. For older checkouts requiring <code>cygrid</code>, see <a class="inline-link" href="detailed.html#troubleshooting-cygrid">installation troubleshooting</a>.</p>
 </section>
+
 <section id="your-scans" class="lesson-section">
 <h2>Process your own scans</h2>
-<p>Use this workflow with your FAST observation after <a class="inline-link" href="#run">installing FISH</a>. Select scans that cover the region you want to map.</p>
+<p>Use this workflow after <a class="inline-link" href="#run">installing FISH</a>. Replace <code>/data/PROJECT</code>, <code>SCAN</code>, and <code>DATE</code> with your observation paths.</p>
 
-<h3 id="your-scans-prepare">Prepare the data</h3>
-<p>In the commands below, replace <code>/data/PROJECT</code> with your observation directory. Replace <code>SCAN</code>, <code>DATE</code> and the Tcal FITS path with those for your observation.</p>
-<pre data-context="Directory structure"><code>/data/PROJECT/
-  org_spec/SCAN/DATE/   Narrow-band SCI FITS
-  feed_info/           Matching feed telemetry spreadsheets
-  org_cal/             Extracted CAL
-  raw_psr/             Raw pulsar-backend PSRFITS, if CAL needs extraction</code></pre>
-<p>If you have matching CAL under <code>org_cal/</code>, continue to session setup. To extract CAL from raw PSRFITS, preview the extraction plan in a system terminal, then run the extraction.</p>
-<pre><code>fish-extract-cal /data/PROJECT/raw_psr --project /data/PROJECT --dry-run
+<div class="run-step">
+  <div class="step-number">1</div>
+  <div>
+    <h3 id="your-scans-prepare">Organize the input directories</h3>
+    <p>Place your observation files in this layout. If you already have extracted CAL files under <code>org_cal/</code>, skip the extraction command below.</p>
+    <pre data-context="Directory structure"><code>/data/PROJECT/
+  org_spec/SCAN/DATE/   Narrow-band SCI FITS (*_N_*.fits)
+  feed_info/            Matching feed telemetry spreadsheets (.xlsx)
+  org_cal/              Extracted CAL products
+  raw_psr/              Raw pulsar-backend PSRFITS (only if CAL needs extraction)</code></pre>
+    <p>To extract CAL from raw PSRFITS, preview the plan first and then run:</p>
+    <pre><code>fish-extract-cal /data/PROJECT/raw_psr --project /data/PROJECT --dry-run
 fish-extract-cal /data/PROJECT/raw_psr --project /data/PROJECT</code></pre>
+  </div>
+</div>
 
-<h3 id="your-scans-session">Open a session and compute pointings</h3>
-<p>Start <code>fish --viewer qt</code> from your FISH environment. On a headless server use <code>fish --viewer none</code>. At the <code>fish&gt;</code> prompt, select your SCI files, choose a new run directory and set the path to your Tcal FITS reference.</p>
-<pre><code>project /data/PROJECT
+<div class="run-step">
+  <div class="step-number">2</div>
+  <div>
+    <h3 id="your-scans-session">Open a session and compute pointings</h3>
+    <p>Launch <code>fish --viewer qt</code> on a desktop (or <code>fish --viewer none</code> on a headless server), then load your scans and reconstruct the 19-beam pointings:</p>
+    <pre data-context="FISH prompt"><code>project /data/PROJECT
 file in org_spec/SCAN/DATE/*_N_*.fits --run-root /data/PROJECT/fish_runs/run01
 list
 set tcal_path /data/PROJECT/calibration/tcal.fits
@@ -92,13 +125,16 @@ set io_workers 4
 set pointing_workers 4
 set coordinate_frame icrs
 go where</code></pre>
-<p>For several scans, pass each SCI pattern to the same <code>file in</code> command.</p>
-<p>Keep the original spreadsheets in <code>feed_info/</code>. <code>go where</code> defaults to three-dimensional pointing with complete cabin pose, and uses spherical offsets for legacy sheets without pose columns. Check the footprint after <code>go where</code>.</p>
-<p>Use <code>set coordinate_frame galactic</code> before <code>go where</code> for a Galactic map. In Qt, inspect the footprint, calibration and baseline previews. Review the settings in <strong>Processing workflow</strong> before starting the batch stages.</p>
+    <p class="note"><strong>Pointing &amp; coordinates.</strong> Keep the original telemetry spreadsheets in <code>feed_info/</code>. <code>go where</code> uses 3D cabin pose when available (falling back to spherical offsets for legacy sheets). Use <code>set coordinate_frame galactic</code> before <code>go where</code> for Galactic coordinates.</p>
+  </div>
+</div>
 
-<h3 id="your-scans-run">Run the stages and build a cube</h3>
-<p>Run each stage at the <code>fish&gt;</code> prompt. Continue after <code>wait</code> reports completion.</p>
-<pre><code>tsyscal run
+<div class="run-step">
+  <div class="step-number">3</div>
+  <div>
+    <h3 id="your-scans-run">Run calibration, baseline removal, and gridding</h3>
+    <p>Execute each stage in order at the <code>fish&gt;</code> prompt, waiting for each <code>wait</code> to finish (or click the matching steps under <strong>Processing workflow</strong> in the Qt viewer):</p>
+    <pre data-context="FISH prompt"><code>tsyscal run
 wait
 applycal run
 wait
@@ -109,35 +145,38 @@ wait
 xy_map run --validate
 wait
 xy_map</code></pre>
-<p>In Qt, run the same stages from <strong>Processing workflow</strong>. After <strong>Save spectral table</strong> finishes, open <strong>Cube (xy_map)</strong>, keep <strong>Validate cube</strong> checked and click <strong>Build cube</strong>.</p>
-<p><code>xy_map</code> prints the directory containing the FITS cube, <code>coverage.fits</code> and <code>validation.json</code>. Check <code>passed: true</code> and inspect the spatial coverage. The <a class="inline-link" href="detailed.html#cube">detailed guide for your own scans</a> covers cell size and the output products.</p>
+    <p><code>xy_map</code> prints the output directory containing the FITS cube, <code>coverage.fits</code>, and <code>validation.json</code>. Verify <code>passed: true</code> and inspect the spatial coverage. See the <a class="inline-link" href="detailed.html#cube">detailed gridding guide</a> for cell size and output details.</p>
+  </div>
+</div>
 </section>
+
 <section id="inputs" class="lesson-section">
 <h2>Bundled Sun17 data</h2>
-<p>The package contains the real SCI, extracted noise-diode ON/OFF data, Tcal reference and pointings needed for this example:</p>
+<p>The package includes 32 real integrations (65,536 native channels each) from a short <code>Sun17_A_01 / M01</code> track so you can test the full workflow locally:</p>
 <pre data-context="Directory structure"><code>examples/minimal_calibration/
   data/
-    science.fits          # SCI: 32 times, AA + BB
+    science.fits          # SCI: 32 timestamps, AA + BB
     on_off.fits           # Extracted CAL
     tcal_reference.fits   # Noise-diode temperature reference
-    pointings.npz         # Positions and LSRK factors
+    pointings.npz         # Sky positions and LSRK Doppler factors
     provenance.json       # Input sources and checksums
-  README.md               # FISH commands and input descriptions</code></pre>
-<p>The 32 integrations are from a short Sun17_A_01 / M01 track. Each native spectrum has 65,536 channels. Follow the example steps below to calibrate the data and build a FITS cube.</p>
+  README.md</code></pre>
 </section>
+
 <section id="start-here" class="lesson-section">
 <h2>Open the example</h2>
-<p>From the package folder, start FISH on a desktop:</p>
+<p>From the repository root, start the desktop viewer (or use <code>fish --viewer none</code> on a server):</p>
 <pre><code>fish --viewer qt</code></pre>
-<p>At the <code>fish&gt;</code> prompt, create the session in a fresh directory and open the first spectrum:</p>
-<pre><code>example ~/fish-suna01-session
+<p>Create an isolated example session and inspect the first spectrum:</p>
+<pre data-context="FISH prompt"><code>example ~/fish-suna01-session
 get 0
 tsyscal</code></pre>
-<p>On a headless server, start with <code>fish --viewer none</code> and continue to <a class="inline-link" href="#cli">Save the spectral table</a>. For an existing session, use <code>restore ~/fish-suna01-session/fish_session.json</code>.</p>
+<p class="small">To resume an existing session later, run <code>restore ~/fish-suna01-session/fish_session.json</code>.</p>
 </section>
+
 <section id="viewer" class="lesson-section">
 <h2>Preview the spectra in Qt</h2>
-<p>Select a spectrum in the footprint, or use <strong>Previous / Next</strong>. Use <strong>Stage</strong> to move through the pages. Compare <strong>AA</strong> and <strong>BB</strong> in Apply calibration and Baseline.</p>
+<p>Click any position in the footprint (or use <strong>Previous / Next</strong>) and switch through the <strong>Stage</strong> tabs to inspect <strong>AA</strong> and <strong>BB</strong> at each step:</p>
 <div class="viewer-choices" role="group" aria-label="Viewer screenshot">
 <button type="button" class="viewer-choice" data-viewer="tsys" aria-pressed="true">Tsys calibration</button>
 <button type="button" class="viewer-choice" data-viewer="apply" aria-pressed="false">Apply calibration</button>
@@ -150,27 +189,30 @@ tsyscal</code></pre>
 <p id="viewer-description" aria-live="polite">Click a position in the footprint to move the time marker. Adjust smoothing in Processing workflow.</p>
 <span id="viewer-controls"></span>
 <div class="table-scroll"><table class="timing-table">
-<thead><tr><th>Page</th><th>What to do</th></tr></thead>
+<thead><tr><th>Page</th><th>What to check</th></tr></thead>
 <tbody>
-<tr id="calculation"><td>Tsys calibration</td><td>Set ON−OFF smoothing and Tpsr smoothing. Start with 10 for both.</td></tr>
-<tr><td>Apply calibration</td><td>Compare raw counts above with calibrated temperature below. Inspect AA/BB and the red detected-RFI bands. Load a catalogue through <strong>Processing workflow → Apply calibration → Load catalogue</strong>.</td></tr>
-<tr id="baseline"><td>Baseline</td><td>Use <strong>+ Add component</strong> to add sin/cos or a polynomial. Set each range, period or degree. Inspect the fitted components and residuals.</td></tr>
-<tr id="resampling"><td>Table</td><td>Choose <strong>rebin</strong>, <strong>n_b = 2</strong>, and output velocities <strong>−250 to +250 km/s</strong>. The Table view previews one resampled (AA + BB) / 2 spectrum.</td></tr>
+<tr id="calculation"><td>Tsys calibration</td><td>Set ON−OFF smoothing and T<sub>psr</sub> smoothing (start with 10 timestamps for the small example).</td></tr>
+<tr><td>Apply calibration</td><td>Compare raw counts (top) with calibrated temperature (bottom). Inspect AA/BB and the red detected-RFI bands.</td></tr>
+<tr id="baseline"><td>Baseline</td><td>Use <strong>+ Add component</strong> to configure full-band sin/cos + local polynomial fits while protecting H I. Inspect fitted components and residuals.</td></tr>
+<tr id="resampling"><td>Table</td><td>Choose <strong>rebin</strong> (<code>n_b = 2</code>) over <strong>−250 to +250 km/s</strong> to preview one Doppler-aligned <code>(AA + BB) / 2</code> spectrum.</td></tr>
 </tbody></table></div>
-<p>Use <strong>Processing workflow</strong> to edit parameters and run stages. <strong>Apply settings</strong> saves the settings and refreshes the spectrum plot.</p>
-<h3 id="viewer-plot-controls">Plot controls</h3>
-<ul class="viewer-instructions">
-<li><strong>Z</strong>: drag to zoom in velocity. <strong>Shift+Z</strong>: zoom both axes.</li>
-<li><strong>B / F</strong>: previous view / full view.</li>
-<li><strong>View → Plot ranges…</strong>: enter exact horizontal and vertical limits.</li>
-<li><strong>View → Display tools</strong>: choose centered steps or lines and display averaging.</li>
+<p class="note"><strong>Bandpass &amp; smoothing check.</strong> Do not smooth <code>Tcal</code> solely because it has ripples; compare <code>D = ON &minus; OFF</code>, <code>Tcal</code>, and <code>D / Tcal</code> first. See the <a class="inline-link" href="detailed.html#bandpass-diagnostics">bandpass &amp; smoothing note</a> or <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/blob/main/docs/calibration_bandpass_zh.md" lang="zh-CN" hreflang="zh-CN">频带定标诊断记录 (中文)</a> for details on ~1.1 MHz residuals.</p>
 
-</ul>
+<details>
+  <summary>Interactive plot controls (zoom, reset, display options)</summary>
+  <ul class="viewer-instructions">
+    <li><strong>Z</strong>: drag to zoom in velocity. <strong>Shift+Z</strong>: zoom both axes.</li>
+    <li><strong>B / F</strong>: previous view / full view.</li>
+    <li><strong>View &rarr; Plot ranges&hellip;</strong>: enter exact horizontal and vertical limits.</li>
+    <li><strong>View &rarr; Display tools</strong>: choose centered steps/lines and display averaging.</li>
+  </ul>
+</details>
 </section>
+
 <section id="cli" class="lesson-section">
 <h2>Save the spectral table</h2>
-<p>At the same <code>fish&gt;</code> prompt, run the four stages in order. Continue after each <code>wait</code> reports <strong>Complete</strong>.</p>
-<pre><code>tsyscal run
+<p>Run the four calibration and spectral stages in sequence (or click them in <strong>Processing workflow</strong>):</p>
+<pre data-context="FISH prompt"><code>tsyscal run
 wait
 applycal run
 wait
@@ -178,68 +220,61 @@ baseline run
 wait
 table run
 wait</code></pre>
-<p>Each stage is also available in <strong>Processing workflow</strong> in Qt. The last button in this sequence is <strong>Save spectral table</strong>.</p>
 <ul>
-<li id="cli-reference"><a class="inline-link" href="detailed.html#cli-step-4-calculate-and-save-the-temperature-references">Temperature reference</a> derives Tpsr from CAL and Tcal.</li>
-<li id="cli-calibration"><a class="inline-link" href="detailed.html#cli-step-5-inspect-calibration-and-the-rfi-catalogue-then-save-calibration">Apply calibration</a> establishes the gain and identifies RFI candidates.</li>
-<li id="cli-baseline"><a class="inline-link" href="detailed.html#cli-step-6-configure-the-baseline-inspect-it-and-save-its-coefficients">Baseline</a> fits AA and BB separately.</li>
-<li id="cli-table"><a class="inline-link" href="detailed.html#cli-step-7-choose-the-spectral-response-and-save-the-table">Table</a> saves spectra on a common LSRK velocity grid, one row per integration.</li>
+<li id="cli-reference"><a class="inline-link" href="detailed.html#cli-step-4-calculate-and-save-the-temperature-references"><code>tsyscal</code></a> derives T<sub>psr</sub> from CAL and Tcal.</li>
+<li id="cli-calibration"><a class="inline-link" href="detailed.html#cli-step-5-inspect-calibration-and-the-rfi-catalogue-then-save-calibration"><code>applycal</code></a> transfers a smooth frequency-dependent gain and flags RFI candidates without dropping channels.</li>
+<li id="cli-baseline"><a class="inline-link" href="detailed.html#cli-step-6-configure-the-baseline-inspect-it-and-save-its-coefficients"><code>baseline</code></a> fits AA and BB separately outside the protected H I window and RFI masks.</li>
+<li id="cli-table"><a class="inline-link" href="detailed.html#cli-step-7-choose-the-spectral-response-and-save-the-table"><code>table</code></a> applies per-spectrum Doppler correction and mean rebinning onto a common LSRK grid.</li>
 </ul>
 </section>
+
 <section id="cube" class="lesson-section">
 <h2>Build a cube</h2>
-<p>After saving the example’s spectral table, open <strong>Processing workflow → Cube (xy_map)</strong>. Keep <strong>Validate cube</strong> checked and click <strong>Build cube</strong>. After completion, choose a channel and click <strong>Show channel from saved cube</strong>.</p>
-<p>For the same step at the FISH prompt, run:</p>
-<pre><code>xy_map run --validate
+<p>Grid the spectral table and validate the FITS output:</p>
+<pre data-context="FISH prompt"><code>xy_map run --validate
 wait
 xy_map</code></pre>
-<p>After <code>Complete: cube</code>, use <code>xy_map</code> to locate the FITS products.</p>
-<p>The example uses a 0.5 arcmin cell by default. To try a different size, add <code>--cell-arcmin SIZE</code> or set the cell in Qt. FISH reuses the spectral table and saved pointings.</p>
-<p class="note"><strong>Coverage.</strong> The 32 integrations follow one short M01 beam track. Use the cube to practise gridding, validation and channel inspection. Scientific mapping requires scans that cover the target field.</p>
-<p>For a cube from your observations, follow <a class="inline-link" href="#your-scans">Process your own scans</a>.</p>
+<p>In Qt, open <strong>Processing workflow &rarr; Cube (xy_map)</strong>, keep <strong>Validate cube</strong> checked, and click <strong>Build cube</strong>. The example uses a 0.5′ cell by default (override with <code>--cell-arcmin SIZE</code>).</p>
+<p class="note"><strong>Coverage note.</strong> The 32 example integrations follow one short M01 track—use this cube to practise gridding and validation rather than for scientific mapping.</p>
 </section>
+
 <section id="results" class="lesson-section">
 <h2>Find the outputs</h2>
-<p>The default example table contains <strong>32 × 2,485</strong> samples. Its index and saved session are in <code>~/fish-suna01-session</code>.</p>
-<ul class="viewer-instructions">
-<li><code>table_manifest.json</code> — output frequency axis and spectral-table paths.</li>
-<li><code>stages/</code> — temperature references, gains, RFI intervals, baseline fits and resampled spectra.</li>
-<li><code>*_cube.fits</code>, <code>coverage.fits</code> and <code>validation.json</code> appear in the directory printed by <code>xy_map</code>. Check <code>passed: true</code> and inspect the coverage.</li>
-<li><code>fish_session.json</code> — saved session and parameters.</li>
-</ul>
-<p>Check the baseline residuals in AA/BB and compare the H I profile. The preview is computed for the selected integration. <strong>Save spectral table</strong> writes one row per selected integration.</p>
-<figure><a href="table-spectrum.png"><img src="table-spectrum.png" width="1350" height="600" loading="lazy" alt="Mean of the 32 baseline-subtracted, Doppler-aligned Sun17 example spectra."></a><figcaption>Mean of the 32 output spectra with n_b = 2.</figcaption></figure>
-<p>To continue later, start FISH and restore:</p>
-<pre><code>restore ~/fish-suna01-session/fish_session.json</code></pre>
-</section>
-<section id="modify" class="lesson-section">
-<h2>Parameters</h2>
-<h3>What you can customize</h3>
+<p>The default example produces a <strong>32 &times; 2,485</strong> spectral table in <code>~/fish-suna01-session</code>:</p>
 <ul>
-<li><strong>Python environment name.</strong> <code>.fish-venv</code> is a suggested directory name. For example, use <code>python3 -m venv my-fish-env</code> and activate it with <code>source my-fish-env/bin/activate</code>. Use the same directory name when you activate it again.</li>
-<li><strong>Workspace path.</strong> At the FISH prompt, <code>example ~/my-fish-run</code> creates the example in a directory you choose. Use that same path to find the session and outputs.</li>
-<li><strong>Processing settings.</strong> Adjust time smoothing, baseline components and fit ranges, the RFI catalogue, and the output velocity range or rebinning. Use <code>settings</code> to inspect the active values. The compact example supports smoothing windows from 1 to 10 timestamps.</li>
+<li><code>table_manifest.json</code> — output frequency axis and spectral-table paths.</li>
+<li><code>stages/</code> — temperature references, gains, RFI masks, baseline fits, and resampled spectra.</li>
+<li><code>*_cube.fits</code>, <code>coverage.fits</code>, and <code>validation.json</code> — written to the directory printed by <code>xy_map</code> (confirm <code>passed: true</code>).</li>
+<li><code>fish_session.json</code> — saved session state for <code>restore</code>.</li>
 </ul>
-<p>For changes to the processing algorithms or viewer, use the <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/blob/main/src/README.md">developer guide</a> to find the relevant modules.</p>
+<figure><a href="table-spectrum.png"><img src="table-spectrum.png" width="1350" height="600" loading="lazy" alt="Mean of the 32 baseline-subtracted, Doppler-aligned Sun17 example spectra."></a><figcaption>Mean of the 32 baseline-subtracted, Doppler-aligned Sun17 example spectra (<code>n_b = 2</code>).</figcaption></figure>
+</section>
+
+<section id="modify" class="lesson-section">
+<h2>Parameters &amp; scientific defaults</h2>
+<p>FISH separates <strong>calibration smoothing</strong>, <strong>RFI-excluded baseline fitting</strong>, and <strong>single-pass Doppler + rebinning</strong> so narrow H I absorption features are not accidentally attenuated or biased by continuum residuals. Adjust parameters in <strong>Processing workflow</strong> and click <strong>Apply settings</strong> (or inspect active values with <code>settings</code>):</p>
 
 <div class="table-scroll"><table class="timing-table">
-<thead><tr><th>Setting</th><th>Starting value</th><th>Meaning</th></tr></thead>
+<thead><tr><th>Setting</th><th>Default / starting value</th><th>Why it is set this way</th></tr></thead>
 <tbody>
-<tr><td>ON−OFF smoothing</td><td>10 timestamps</td><td>Time filter on the diode increment. The example supports windows of 1–10.</td></tr>
-<tr><td>Tpsr smoothing</td><td>10 timestamps</td><td>Time filter on the temperature reference before matching SCI times.</td></tr>
-<tr><td>Protect ±km/s</td><td>250</td><td>H I interval excluded from baseline fitting anchors.</td></tr>
-<tr><td>Baseline components</td><td>Full-band sin/cos, then local polynomial</td><td>Fit components in list order. Start with degree 1 over −1500:1500 km/s for the polynomial.</td></tr>
-<tr><td>Period MHz</td><td>auto</td><td>Search for a sinusoidal period. Enter a value for a fixed period, or min:max for a search range.</td></tr>
-<tr><td>RFI catalogue</td><td>packaged</td><td>Search priors. Observed detections are excluded from baseline anchors.</td></tr>
-<tr><td>Rebin n_b</td><td>2</td><td>Spectral rebinning factor.</td></tr>
-<tr><td>Output velocity</td><td>−250 to +250 km/s</td><td>LSRK interval retained in the spectral table.</td></tr>
+<tr><td>ON−OFF smoothing</td><td>10 timestamps (example)</td><td>Smooths slowly varying diode gain in time (example supports 1–10).</td></tr>
+<tr><td>T<sub>psr</sub> smoothing</td><td>10 timestamps (example)</td><td>Time-filters the temperature reference before matching SCI timestamps.</td></tr>
+<tr><td>Protect &plusmn;km/s</td><td>250 km/s</td><td>Excludes the H I line region from baseline fitting anchors.</td></tr>
+<tr><td>Baseline components</td><td>Full-band sin/cos + local polynomial</td><td>Removes broad standing-wave trends, then fits degree-1 polynomial over <code>−1500:1500 km/s</code> (excluding H I and RFI).</td></tr>
+<tr><td>Period MHz</td><td>auto</td><td>Searches for sinusoidal baseline periods; use a fixed value or <code>min:max</code> range if needed.</td></tr>
+<tr><td>RFI catalogue</td><td>packaged</td><td>Tracks known FAST compressor-RFI frequencies so they are excluded from gain/baseline fits while retaining science channels.</td></tr>
+<tr><td>Rebin n<sub>b</sub></td><td>2</td><td>Mean-rebins native channels during Doppler alignment to improve S/N without double interpolation (Gaussian mode also available).</td></tr>
+<tr><td>Output velocity</td><td>−250 to +250 km/s</td><td>LSRK velocity window retained in the output spectral table and cube.</td></tr>
 </tbody></table></div>
-<p>Set parameters in <strong>Processing workflow</strong> and click <strong>Apply settings</strong>. For a reported period at the search limit, open <strong>Details…</strong> and inspect the residual.</p>
+<p class="small">For algorithm implementation details, see the <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/blob/main/src/README.md">developer guide</a>.</p>
 </section>
-<footer class="tutorial-footer"><p><a class="inline-link" href="let_agent_read.md" download>let_agent_read.md · Guide for AI assistants · 中英双语</a></p>
+
+<footer class="tutorial-footer">
+<p><a class="inline-link" href="let_agent_read.md" download>let_agent_read.md · Guide for AI assistants · 中英双语</a></p>
 <p><a class="inline-link" href="downloads/interactive-and-command-line-guide.txt" download>Text guide</a> · <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/tree/main/examples/minimal_calibration">Example README</a> · <a class="inline-link" href="downloads/SHA256SUMS.txt">Checksums</a> · <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM">Project repository</a></p>
-<p>FISH · Lingrui Lin · Guide updated 3 December 2026 · Example: examples/minimal_calibration/</p>
-<p><a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/blob/main/docs/README.md">Package documentation</a> · <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/blob/main/docs/rfi_reference.md">RFI catalogue</a> · <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/blob/main/docs/gpu.md">CUDA guide</a></p></footer>
+<p>FISH · Lingrui Lin · Updated 7 December 2026 · Example: <code>examples/minimal_calibration/</code></p>
+<p><a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/blob/main/docs/README.md">Package documentation</a> · <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/blob/main/docs/rfi_reference.md">RFI catalogue</a> · <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/blob/main/docs/gpu.md">CUDA guide</a> · <a class="inline-link" href="https://github.com/Astronlin/NJU_FAST_ISM/blob/main/docs/calibration_bandpass_zh.md" lang="zh-CN" hreflang="zh-CN">Bandpass diagnostics (中文)</a></p>
+</footer>
 </main></div>
 <div class="sr-only" role="status" id="copy-status"></div>
 </body></html>
