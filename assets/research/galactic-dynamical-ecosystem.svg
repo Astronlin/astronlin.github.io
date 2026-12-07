@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="eco-title eco-desc">
+  <title id="eco-title">Galactic dynamical ecosystem</title>
+  <desc id="eco-desc">Schematic linking galactic disk rotation, shear, and spiral/bar flows (~1–10 kpc) to gas assembly and relative cloud motions (~0.1–1 kpc), cloud-scale turbulence, self-gravity, and star formation (&lt;100 pc), and stellar feedback returning energy to larger scales.</desc>
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f1923"/>
+      <stop offset="55%" stop-color="#132230"/>
+      <stop offset="100%" stop-color="#101c28"/>
+    </linearGradient>
+    <radialGradient id="disk-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7c6fd6" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#5d50b8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#3c3378" stop-opacity="0.06"/>
+    </radialGradient>
+    <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd166" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#58b98b" stop-opacity="0.0"/>
+    </radialGradient>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#b4a7f5"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#68d6d6"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#f0b254"/>
+    </marker>
+    <marker id="arrow-coral" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#f28585"/>
+    </marker>
+    <style>
+      .t-main { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+      .t-title { font-size: 19px; font-weight: 700; fill: #eef4fb; letter-spacing: 0.4px; }
+      .t-stage { font-size: 16px; font-weight: 600; fill: #d5e5f5; }
+      .t-sub-purple { font-size: 13.5px; font-weight: 500; fill: #bfb4f7; }
+      .t-sub-teal { font-size: 13.5px; font-weight: 500; fill: #73dada; }
+      .t-sub-amber { font-size: 13.5px; font-weight: 500; fill: #f3bd69; }
+      .t-sub-gold { font-size: 13.5px; font-weight: 600; fill: #ffd778; }
+      .t-sub-coral { font-size: 14px; font-weight: 600; fill: #f49090; }
+    </style>
+  </defs>
+
+  <!-- Card background -->
+  <rect x="0.5" y="0.5" width="1199" height="399" rx="16" fill="url(#bg-grad)" stroke="#253b50"/>
+
+  <!-- Top title & scale bracket -->
+  <text x="600" y="34" text-anchor="middle" class="t-main t-title">Galactic dynamical ecosystem</text>
+  <path d="M 190 58 L 190 48 L 1005 48 L 1005 58 M 590 48 L 590 58" fill="none" stroke="#4d6d8a" stroke-width="1.5"/>
+
+  <!-- Stage headings -->
+  <text x="190" y="80" text-anchor="middle" class="t-main t-stage">Galactic disk (~1–10 kpc)</text>
+  <text x="590" y="80" text-anchor="middle" class="t-main t-stage">Gas assembly (~0.1–1 kpc)</text>
+  <text x="1005" y="80" text-anchor="middle" class="t-main t-stage">Cloud-scale dynamics (&lt;100 pc)</text>
+
+  <!-- ==================== STAGE 1: GALACTIC DISK ==================== -->
+  <g transform="translate(190, 206)">
+    <ellipse cx="0" cy="0" rx="122" ry="102" fill="url(#disk-glow)" stroke="#685bb8" stroke-width="1.5" stroke-opacity="0.6"/>
+    <!-- Spiral arms -->
+    <path d="M 28 -12 C 62 -34, 96 -12, 92 26 C 88 64, 34 86, -24 80 C -74 74, -104 42, -102 4" fill="none" stroke="#a395ee" stroke-width="2.6" stroke-linecap="round" opacity="0.88"/>
+    <path d="M -28 12 C -62 34, -96 12, -92 -26 C -88 -64, -34 -86, 24 -80 C 74 -74, 104 -42, 102 -4" fill="none" stroke="#a395ee" stroke-width="2.6" stroke-linecap="round" opacity="0.88"/>
+    <path d="M 18 10 C 44 26, 62 46, 52 66" fill="none" stroke="#897ad8" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+    <path d="M -18 -10 C -44 -26, -62 -46, -52 -66" fill="none" stroke="#897ad8" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+    <!-- Galactic bar & bulge -->
+    <ellipse cx="0" cy="0" rx="34" ry="11" transform="rotate(-22)" fill="#51429c" stroke="#c3b8fb" stroke-width="1.6"/>
+    <ellipse cx="0" cy="0" rx="13" ry="9" transform="rotate(-22)" fill="#9b8df0"/>
+    <!-- Rotation arrows -->
+    <path d="M 96 -68 A 128 108 0 0 1 130 -6" fill="none" stroke="#b4a7f5" stroke-width="2.2" marker-end="url(#arrow-purple)"/>
+    <path d="M -96 68 A 128 108 0 0 1 -130 6" fill="none" stroke="#b4a7f5" stroke-width="2.2" marker-end="url(#arrow-purple)"/>
+    <!-- Zoom box on outer disk -->
+    <rect x="44" y="-18" width="34" height="34" rx="5" fill="#5ec8c8" fill-opacity="0.14" stroke="#68d6d6" stroke-width="1.8"/>
+  </g>
+  <text x="190" y="340" text-anchor="middle" class="t-main t-sub-purple">Rotation, shear, and spiral / bar flows</text>
+
+  <!-- Zoom connector 1 -> 2 -->
+  <line x1="268" y1="188" x2="430" y2="114" stroke="#5c7e96" stroke-width="1.4" stroke-dasharray="5 5"/>
+  <line x1="268" y1="222" x2="430" y2="294" stroke="#5c7e96" stroke-width="1.4" stroke-dasharray="5 5"/>
+
+  <!-- ==================== STAGE 2: GAS ASSEMBLY ==================== -->
+  <rect x="430" y="114" width="320" height="180" rx="14" fill="#152534" stroke="#456f82" stroke-width="1.6"/>
+  <g>
+    <!-- Cloud 1 (top left) -->
+    <path d="M 465 154 C 460 140, 476 130, 492 135 C 506 139, 514 150, 506 164 C 498 174, 472 170, 465 154 Z" fill="#234742" stroke="#5dc293" stroke-width="1.8"/>
+    <line x1="486" y1="151" x2="516" y2="158" stroke="#68d6d6" stroke-width="2" marker-end="url(#arrow-teal)"/>
+    <!-- Cloud 2 (top center) -->
+    <path d="M 556 142 C 552 128, 570 122, 586 128 C 600 133, 602 148, 592 156 C 580 163, 560 156, 556 142 Z" fill="#234742" stroke="#5dc293" stroke-width="1.8"/>
+    <line x1="578" y1="142" x2="604" y2="154" stroke="#68d6d6" stroke-width="2" marker-end="url(#arrow-teal)"/>
+    <!-- Cloud 3 (top right) -->
+    <path d="M 648 164 C 646 149, 665 140, 682 146 C 698 152, 704 168, 692 178 C 678 186, 652 178, 648 164 Z" fill="#234742" stroke="#5dc293" stroke-width="1.8"/>
+    <line x1="673" y1="163" x2="698" y2="180" stroke="#68d6d6" stroke-width="2" marker-end="url(#arrow-teal)"/>
+    <!-- Cloud 4 (bottom left) -->
+    <path d="M 468 238 C 464 222, 482 212, 498 218 C 514 224, 518 242, 504 252 C 490 260, 472 252, 468 238 Z" fill="#234742" stroke="#5dc293" stroke-width="1.8"/>
+    <line x1="490" y1="235" x2="518" y2="225" stroke="#68d6d6" stroke-width="2" marker-end="url(#arrow-teal)"/>
+    <!-- Cloud 5 (bottom right) -->
+    <path d="M 656 248 C 652 232, 672 222, 688 228 C 706 234, 710 254, 696 264 C 680 272, 660 262, 656 248 Z" fill="#234742" stroke="#5dc293" stroke-width="1.8"/>
+    <line x1="680" y1="246" x2="646" y2="238" stroke="#68d6d6" stroke-width="2" marker-end="url(#arrow-teal)"/>
+    <!-- Cloud 6 (center highlighted) -->
+    <path d="M 564 206 C 558 188, 578 176, 598 182 C 618 188, 622 208, 608 220 C 592 230, 568 222, 564 206 Z" fill="#28534c" stroke="#6fd4a4" stroke-width="2"/>
+    <line x1="590" y1="202" x2="564" y2="195" stroke="#68d6d6" stroke-width="2" marker-end="url(#arrow-teal)"/>
+    <!-- Dashed selection box -->
+    <rect x="550" y="168" width="80" height="66" rx="8" fill="none" stroke="#68d6d6" stroke-width="1.7" stroke-dasharray="5 4"/>
+  </g>
+  <text x="590" y="320" text-anchor="middle" class="t-main t-sub-teal">Relative cloud motions</text>
+
+  <!-- Zoom connector 2 -> 3 -->
+  <line x1="630" y1="168" x2="880" y2="132" stroke="#5c7e96" stroke-width="1.4" stroke-dasharray="5 5"/>
+  <line x1="630" y1="234" x2="880" y2="282" stroke="#5c7e96" stroke-width="1.4" stroke-dasharray="5 5"/>
+
+  <!-- ==================== STAGE 3: CLOUD-SCALE DYNAMICS ==================== -->
+  <text x="1015" y="114" text-anchor="middle" class="t-main t-sub-teal">Turbulent motions</text>
+  <text x="904" y="210" text-anchor="end" class="t-main t-sub-gold">Star formation</text>
+  <text x="1015" y="314" text-anchor="middle" class="t-main t-sub-amber">Self-gravity</text>
+
+  <g transform="translate(1015, 208)">
+    <!-- Outer molecular cloud envelope -->
+    <path d="M -92 -14 C -106 -52, -52 -82, 4 -76 C 62 -70, 114 -46, 108 -4 C 102 38, 64 78, -6 74 C -68 70, -82 32, -92 -14 Z" fill="#1c3934" stroke="#58b98b" stroke-width="2.2"/>
+    <!-- Inner dense core -->
+    <path d="M -52 -8 C -58 -36, -24 -52, 8 -46 C 42 -40, 66 -20, 60 8 C 54 34, 20 48, -16 44 C -46 40, -48 16, -52 -8 Z" fill="#254c44" stroke="#71d6a6" stroke-width="1.8"/>
+    <ellipse cx="14" cy="4" rx="44" ry="34" fill="url(#core-glow)"/>
+
+    <!-- Turbulent eddy loops -->
+    <path d="M -26 -24 A 11 11 0 1 1 -12 -18" fill="none" stroke="#68d6d6" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <path d="M 10 -24 A 11 11 0 1 1 24 -16" fill="none" stroke="#68d6d6" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <path d="M -22 14 A 11 11 0 1 0 -8 22" fill="none" stroke="#68d6d6" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+
+    <!-- Inward self-gravity arrows -->
+    <line x1="-68" y1="-26" x2="-42" y2="-14" stroke="#f0b254" stroke-width="2.1" marker-end="url(#arrow-amber)"/>
+    <line x1="78" y1="-22" x2="50" y2="-10" stroke="#f0b254" stroke-width="2.1" marker-end="url(#arrow-amber)"/>
+    <line x1="-38" y1="54" x2="-22" y2="30" stroke="#f0b254" stroke-width="2.1" marker-end="url(#arrow-amber)"/>
+
+    <!-- Young stars (star formation) -->
+    <polygon points="16,-6 19,1 26,1 20,5 22,12 16,8 10,12 12,5 6,1 13,1" fill="#ffd166" stroke="#fff3c4" stroke-width="0.6"/>
+    <polygon points="34,12 36,17 41,17 37,20 38,25 34,22 30,25 31,20 27,17 32,17" fill="#ffd166" stroke="#fff3c4" stroke-width="0.6"/>
+  </g>
+
+  <!-- ==================== STELLAR FEEDBACK LOOP ==================== -->
+  <path d="M 1052 224 C 1152 262, 1140 356, 875 356 C 745 356, 702 330, 682 298" fill="none" stroke="#f28585" stroke-width="2.2" marker-end="url(#arrow-coral)"/>
+  <text x="895" y="376" text-anchor="middle" class="t-main t-sub-coral">Stellar feedback</text>
+</svg>
