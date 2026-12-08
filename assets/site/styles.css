@@ -348,7 +348,14 @@ html:not([data-theme="dark"]) .filter.active { color: #fff; }
 .about-intro p { color: var(--ink); font-size: 17px; }
 .about-portrait { max-height: 520px; object-position: center 35%; border-radius: 16px; }
 .about-intro .hero-actions { flex-wrap: wrap; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.two-col > *, .about-intro > *, .about-personal > *, .pingpong-photos > *, .timeline-item > *, .project-grid > *, .home-core > * { min-width: 0; }
+.two-col h2 { margin-bottom: 18px; }
+.two-col .role { margin-top: 16px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.two-col .text-link { margin-top: 20px; }
 .timeline, .service-list { margin-top: 22px; }
+.two-col .timeline, .two-col .service-list { margin-top: 0; }
+.two-col .timeline-item:first-child, .two-col .service-list li:first-child { padding-top: 0; }
 .timeline-item { display: grid; grid-template-columns: 135px 1fr; gap: 24px; padding-block: 16px; }
 .timeline time { color: var(--accent); font-size: 12px; padding-top: 4px; }
 .timeline h3 { font-size: 17px; margin-bottom: 6px; }
@@ -447,11 +454,12 @@ dialog p { text-align: center; color: var(--muted); font-size: 13px; margin-top:
 }
 
 @media (max-width: 760px) {
-  .wrap { width: calc(100% - 40px); }
-  .masthead { height: 70px; padding: 0 20px; gap: 12px; }
-  .wordmark { font-size: 20px; }
-  .menu-toggle { display: flex; gap: 8px; font-size: 12px; align-items: center; margin-left: auto; padding: 10px 0; }
-  .nav-cv, .language-toggle, .theme-toggle { font-size: 11px; padding: 5px 9px; }
+  .wrap { width: calc(100% - 32px); }
+  .masthead { height: 64px; padding: 0 14px; gap: 8px; }
+  .wordmark { font-size: 18px; }
+  .wordmark span { display: none; }
+  .menu-toggle { display: flex; gap: 5px; font-size: 12px; align-items: center; margin-left: auto; padding: 8px 4px; }
+  .nav-cv, .language-toggle, .theme-toggle { font-size: 11px; padding: 5px 8px; white-space: nowrap; }
   .masthead nav {
     display: none; position: absolute; top: 69px; left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 0;
@@ -472,7 +480,8 @@ dialog p { text-align: center; color: var(--muted); font-size: 13px; margin-top:
   .hero-bottom .wrap { flex-wrap: wrap; gap: 8px; font-size: 11px; }
 
   .section { padding-block: 32px; }
-  .home-ecosystem, .band-gallery, .two-col, .project-grid, .about-intro, .about-personal, .tool-spotlight, .pingpong-photos, .pet-exhibitions { grid-template-columns: 1fr; gap: 20px; }
+  .home-ecosystem, .band-gallery, .project-grid, .about-intro, .about-personal, .tool-spotlight, .pingpong-photos, .pet-exhibitions { grid-template-columns: 1fr; gap: 20px; }
+  .two-col { grid-template-columns: 1fr; gap: 36px; }
   .home-ecosystem img { height: auto; max-height: 110px; width: auto; }
   .research-feature { grid-template-columns: 1fr; }
   .feature-copy { padding: 20px; }
