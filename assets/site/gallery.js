@@ -13,8 +13,7 @@ window.GALLERY_COLLECTIONS = [
       "fig/Aug29_2026_Rome/Rome_DSC1971 Large.jpeg",
       "fig/Aug29_2026_Rome/Rome_DSC1992 Large.jpeg",
       "fig/Aug29_2026_Rome/Rome_DSC2009 Large.jpeg",
-      "fig/Aug29_2026_Rome/Rome_DSC2022 Large.jpeg",
-      "fig/Aug29_2026_Rome/Rome_DSC2028 Large.jpeg"
+      "fig/Aug29_2026_Rome/Rome_DSC2022 Large.jpeg"
     ]
   },
   {
