@@ -84,6 +84,7 @@
         </div>
         <div class="aside-block">
           <h2>Recent updates</h2>
+          <div class="news-item"><time class="mono">Dec 2026</time><p>Completed a FAST 21 cm + MWISP CO census of cold atomic hydrogen across 169 outer-Galaxy molecular clouds. <a href="#hinsa">Visual showcase →</a></p></div>
           <div class="news-item"><time class="mono">2026</time><p>The TRICEPS survey and kinematic papers are under review at <em>Astronomy & Astrophysics</em>. <a href="#publications/review">See the manuscripts →</a></p></div>
           <div class="news-item"><time class="mono">Oct 2026</time><p>Our coauthored study of the broad-line region in NGC 1068 has been published in <em>MNRAS</em>. <a href="#publications">Publication list →</a></p></div>
           <div class="news-item"><time class="mono">Jul 2026</time><p>I shared our TRICEPS work at EAS in Lausanne and at the galaxy-dynamics workshop in Sexten.</p></div>
@@ -105,7 +106,143 @@
     <article class="project" id="project-triceps"><div class="project-grid"><div><div class="project-meta">${tag("Ongoing")}${tag("Redshift 4–5")}</div><h2>How early do<br>galaxy disks settle?</h2><p class="project-takeaway">Rotation already dominates dynamical support in massive z = 4–5 galaxies, suggesting settled inner disks within the first 1.5 Gyr.</p><p>TRICEPS — Tracing Resolved Ionized Carbon Emission in Primeval Systems — combines ALMA, JWST, and VLA observations of 16 massive galaxies at redshifts 4–5. ALMA resolves the [C II] emission and dust continuum at about 0.8 kpc, while multi-band JWST images trace the stars and star formation. CO observations, including VLA measurements of CO(1–0), probe the molecular gas.</p><p>The survey reveals rotating gas disks throughout the sample, including galaxies with signs of tidal interaction. I lead the kinematic analysis, which finds that rotation provides most of the support against gravity despite the galaxies’ intense star formation. Their high rotation speeds and central mass concentrations suggest that the inner structures of massive galaxies were already established within the first 1.5 billion years of cosmic history.</p><p>We also find relationships between gas velocity dispersion and tracers of star formation. Comparisons with models are consistent with stellar feedback supplying the energy needed to maintain the gas motions. I am now developing mass models to study how gas, stars, and dark matter contribute to these galaxies’ gravitational potentials.</p><p class="role">First author of TRICEPS III; second author of the survey paper, TRICEPS I. Both manuscripts are under review at Astronomy & Astrophysics.</p><div class="paper-links">${paperLink("2026arXiv260930375L", "TRICEPS I on arXiv")}<a class="text-link" href="#publications/review">Manuscripts →</a></div></div><figure class="project-visual">${zoomFigure("assets/research/AzTEC-159-paperI-atlas.webp", "AzTEC-159 multiwavelength atlas", "AzTEC-159 (z ≈ 4.57): JWST stellar emission and 160-μm dust continuum (top); ALMA [C II] intensity, velocity field showing regular rotation, and velocity dispersion (bottom).")}<figcaption class="figure-caption">AzTEC-159 (z ≈ 4.57): JWST stellar emission and 160-μm dust continuum (top); ALMA [C II] intensity, velocity field showing regular rotation, and velocity dispersion (bottom).<span class="zoom-hint">Click to enlarge</span></figcaption></figure></div></article>
     <article class="project" id="project-cosmic-noon"><div class="project-grid reverse"><div><div class="project-meta">${tag("Published · 2025", true)}${tag("Redshift ≈ 2.6")}</div><h2>A dynamically cold disk<br>at cosmic noon.</h2><p class="project-takeaway">ALMA [C I] kinematics of PKS 0529–549 reveal a rotation-supported cold disk coexisting with an AGN, intense starburst, and gas tails.</p><p>PKS 0529–549 is a starburst radio galaxy with an active galactic nucleus. I used ALMA observations of atomic carbon, [C I], to study the motions of its molecular gas and the mass distribution of the galaxy.</p><p>We found a rotation-supported disk alongside gas tails and an anomalous kinematic structure near the center. Regular rotation can therefore coexist with noncircular motions, intense star formation, and an active nucleus. The tails may reflect a past interaction, although their origin remains uncertain.</p><p>The rotation curve also places limits on the gas and stellar masses that disagree with estimates based on standard methods. These discrepancies show how gas dynamics can independently test our interpretation of a galaxy’s gas and stars. They also illustrate why the dark-matter content is difficult to constrain without better knowledge of the baryonic mass.</p><p class="role">First-author study published in Astronomy & Astrophysics, developed through collaborations with Carlos De Breuck and Federico Lelli.</p>${paperLink("2025A&A...693A..91L")}</div><figure class="project-visual">${zoomFigure("assets/research/PKS-plots.webp", "Observed and modeled gas dynamics in PKS 0529-549", "PKS 0529–549 (z ≈ 2.57): ALMA [C I] velocity field, kinematic disk modeling, and noncircular gas motions.")}<figcaption class="figure-caption">PKS 0529–549 (z ≈ 2.57): ALMA [C I] velocity field, kinematic disk modeling, and noncircular gas motions.<span class="zoom-hint">Click to enlarge</span></figcaption></figure></div></article>
     <article class="project" id="project-clouds"><div class="project-grid"><div><div class="project-meta">${tag("Published · 2025", true)}${tag("Milky Way & nearby dwarfs")}</div><h2>What supports<br>a molecular cloud?</h2><p class="project-takeaway">In many outer-Galaxy and dwarf-galaxy clouds, turbulence alone is insufficient to balance self-gravity, pointing to additional magnetic support.</p><p>Stars form in molecular clouds, whose motions reflect the interplay of gravity, turbulence, external pressure, and magnetic fields. Understanding their dynamical state helps us understand the conditions in which stars form.</p><p>Our observations show that turbulence alone cannot balance self-gravity in many clouds in the outer Galaxy and nearby dwarf galaxies. This challenges the common picture of a balance between turbulent and gravitational energies. Magnetic fields may provide additional support.</p><p>We also considered how weaker turbulence injection from galactic rotation and stellar feedback could contribute to the low cloud velocity dispersions in the outer Galaxy. The study began during my undergraduate years and grew through follow-up observing proposals and analysis. It drew my attention to how the wider galactic environment relates to the conditions within star-forming clouds.</p><p class="role">First-author study published in Nature Astronomy.</p>${paperLink("2025NatAs...9..406L")}</div><figure class="project-visual">${zoomFigure("assets/research/alpha_vir_Figure1.webp", "Cloud virial parameters from the Nature Astronomy study", "Sample distribution across the Galactic disk (left) and cloud virial parameters vs. gas-phase metallicity across the Milky Way and nearby dwarf galaxies (right).")}<figcaption class="figure-caption">Sample distribution across the Galactic disk (left) and cloud virial parameters vs. gas-phase metallicity across the Milky Way and nearby dwarf galaxies (right).<span class="zoom-hint">Click to enlarge</span></figcaption></figure></div></article>
-    <article class="project" id="project-atomic"><div class="project-grid reverse"><div><div class="project-meta">${tag("Ongoing")}${tag("Galactic interstellar medium")}</div><h2>Atomic gas within molecular clouds.</h2><p class="project-takeaway">FAST 21 cm H I narrow self-absorption (HINSA) paired with CO mapping constrains the cold H I-to-H2 fraction in low-metallicity outer-Galaxy clouds.</p><p>H I narrow self-absorption (HINSA) provides a way to measure the cold atomic gas within molecular clouds. With FAST observations and molecular-line data, I study the atomic-to-molecular gas fraction in clouds in the Galactic outer disk.</p><p>This work brings gas kinematics and astrochemistry together. I also developed Python tools for calibrating FAST data and for fitting HINSA spectra.</p><div class="paper-links"><a class="text-link" href="#tools">Explore the pipelines →</a><a class="text-link" href="#publications">Related coauthored work →</a></div></div><figure class="project-visual">${zoomFigure("fig/research/GMPMC/G37.467+2.700_3d_gp_hinsa.webp", "Four-step 3D-GP cloud-free H I reconstruction and direct optical-depth measurement for outer-Galaxy cloud G37.467+2.700", "G37.467+2.700: four-step 3D Gaussian-process cloud-free H I reconstruction, spatial match with 12CO, and direct optical-depth profile.")}<figcaption class="figure-caption">G37.467+2.700: four-step 3D Gaussian-process cloud-free H I reconstruction, spatial match with 12CO, and direct optical-depth profile.<span class="zoom-hint">Click to enlarge</span></figcaption></figure></div></article></div>`;
+    <article class="project" id="project-atomic"><div class="project-grid reverse"><div><div class="project-meta">${tag("In preparation")}${tag("FAST + MWISP CO")}${tag("Outer Galaxy · 11.6–21.7 kpc")}</div><h2>Atomic gas within molecular clouds.</h2><p class="project-takeaway">Across 169 outer-Galaxy molecular clouds, strong HINSA detections reach 6.4%–17.6%, while stacking 85 bright-background non-detections bounds the typical cold H I fraction to &lt;0.58%.</p><p>Using FAST 21 cm observations paired with MWISP CO (J = 1–0) cubes, I reconstructed unabsorbed H I backgrounds with a 3D spatio-spectral Gaussian process across 169 outer-disk clouds out to R_gc = 21.7 kpc.</p><p>We identify three strong and seven moderate absorption candidates, alongside excess H I emission against faint backgrounds. Stacking bright-background sightlines reveals no clear evidence for a widespread enhancement of cold H I/H2 in the outer disk. I also built the FISH calibration pipeline and HINSA fitting tools for this work.</p><div class="paper-links"><a class="text-link" href="#hinsa">Explore the visual showcase →</a><a class="text-link" href="#tools">Explore the pipelines →</a><a class="text-link" href="#publications">Related coauthored work →</a></div></div><figure class="project-visual">${zoomFigure("assets/research/hinsa/fig1-representative.webp", "Representative outer-Galaxy clouds spanning strong H I self-absorption and excess H I emission", "Representative outer-Galaxy clouds: strongest absorption in G38.150+1.333 (+6.63σ), compact absorption in G37.800+1.142 (+5.25σ), and CO-aligned H I excess in G36.917+0.000 (−5.35σ).")}<figcaption class="figure-caption">Representative outer-Galaxy clouds: strongest absorption in G38.150+1.333 (+6.63σ), compact absorption in G37.800+1.142 (+5.25σ), and CO-aligned H I excess in G36.917+0.000 (−5.35σ).<span class="zoom-hint">Click to enlarge</span></figcaption></figure></div></article></div>`;
+  }
+
+  const HINSA_VIEWS = {
+    sweep: {
+      src: "assets/research/hinsa/fast-hi-channels.webp",
+      alt: "Animated FAST 21 cm H I channel maps sweeping across the outer Galactic disk strip (l = 34°–45°)",
+      caption: "Animated FAST 21 cm velocity sweep (0.5 km/s steps) across the contiguous Sun17 strip (l ≈ 34°–45°). Cyan circles mark outer-Galaxy CO clouds appearing at each velocity; the green star marks the strongest absorption detection, G38.150+1.333."
+    },
+    snapshot: {
+      src: "assets/research/hinsa/channel-map-poster.webp",
+      alt: "FAST 21 cm H I channel map snapshot at V_LSR = -52.0 km/s",
+      caption: "Channel snapshot at V_LSR = −52.0 km/s (0.5 km/s bin) showing bright outer-arm H I emission, active CO clouds (cyan circles), and G38.150+1.333 (green star)."
+    },
+    footprint: {
+      src: "assets/research/hinsa/footprint-map.webp",
+      alt: "FAST H I survey footprint covering 158 Sun17 outer-Galaxy molecular clouds",
+      caption: "FAST 21 cm peak brightness map (−70 to −40 km/s) showing all 158 Sun17 clouds classified into strong absorption (red stars), moderate candidates (amber squares), H I excess (blue circles), and non-detections (gray dots)."
+    }
+  };
+  const HINSA_TABS = [
+    {
+      id: "method",
+      label: "01 · 3D-GP Method",
+      src: "assets/research/hinsa/method-3dgp.webp",
+      title: "Reconstructing the unabsorbed H I background in 3D",
+      lead: "Rather than fitting a 1D baseline to a single spectrum, we predict the cloud-free 21 cm emission using an anisotropic 3D spatio-spectral Gaussian process trained on unmasked voxels surrounding each cloud.",
+      points: [
+        "CO-based 3D mask: native 55″ 12CO and 13CO emission is dilated to the 3.01′ FAST beam and thermally broadened so zero cloud channels enter training.",
+        "Correlated uncertainty: the Matérn-5/2 + WhiteKernel GP predicts both T_bg,3D(v) and its full channel-to-channel covariance.",
+        "Control-calibrated significance: signed S_GP = W_abs / W_err yields SD ≈ 1 across 338 velocity-shifted (±9 km/s) controls."
+      ],
+      caption: "Three-step 3D-GP pipeline on G38.150+1.333: 3D CO mask (left), predicted background and H I deficit (middle), and signed significance against 338 shifted controls (right)."
+    },
+    {
+      id: "clouds",
+      label: "02 · Representative Clouds",
+      src: "assets/research/hinsa/fig1-representative.webp",
+      title: "Absorption against bright backgrounds, excess against faint ones",
+      lead: "Across 169 clouds, the signed 3D-GP residual ΔT = T_bg,3D − T_obs captures both cold H I self-absorption (ΔT > 0) and CO-aligned excess H I emission (ΔT < 0) in a single homogeneous framework.",
+      points: [
+        "G38.150+1.333 (+6.63σ): strongest outer-Galaxy HINSA detection, aligned in velocity and 2D spatial morphology (r = +0.26) with CO.",
+        "G37.800+1.142 (+5.25σ): compact absorption robust across all five mask variants tested.",
+        "G36.917+0.000 (−5.35σ): CO-aligned H I excess emission emerging where the 21 cm background is fainter (~48 K)."
+      ],
+      caption: "Observed FAST H I and 3D-GP background (left), ΔT vs. 12CO/13CO spectra (middle), and 2D ΔT map overlaid with CO contours (right)."
+    },
+    {
+      id: "population",
+      label: "03 · Population (169 Clouds)",
+      src: "assets/research/hinsa/fig2-population.webp",
+      title: "What drives H I absorption across the outer disk?",
+      lead: "Comparing all 169 clouds (158 Sun17 drift-scan + 11 far-outer Sun15 OTF clouds) against 338 shifted controls shows that two observational factors govern the signed residual.",
+      points: [
+        "Background contrast: S_GP rises strongly with background brightness T_bg (Spearman ρ = +0.47, p = 1.8×10⁻¹⁰); absorption concentrates above 70 K.",
+        "Spatial match with CO: S_GP tracks the 2D Pearson correlation r between ΔT and beam-matched 12CO (ρ = +0.60, p = 5.8×10⁻¹⁸).",
+        "No radial gradient: no statistically significant trend appears with Galactocentric radius R_gc (11.6–21.7 kpc) or height |z|."
+      ],
+      caption: "Population diagnostics across 169 outer-Galaxy clouds vs. 338 velocity-shifted controls, showing strong correlations with T_bg and 2D CO match."
+    },
+    {
+      id: "stacks",
+      label: "04 · Cold H I / H2 & Stacks",
+      src: "assets/research/hinsa/fig3-hih2-summary.webp",
+      title: "Individual detections vs. the broader cloud population",
+      lead: "While the three strong detections exhibit elevated cold atomic fractions (6.4%–17.6%), stacking non-detections separates rare contrast-selected sightlines from the typical outer-disk cloud.",
+      points: [
+        "Bright-background stack (T_bg ≥ 70 K, n = 85): no significant mean absorption, placing a 95% upper bound of <0.58% at T_k = 15 K (<0.94% at 20 K).",
+        "Comparable to inner Galaxy & LMC: the stacked bound matches Milky Way bones (0.05%–0.72%) and LMC GMCs (0.05%–0.34%).",
+        "Faint-background stack (T_bg < 70 K, n = 70): stacks cleanly to CO-centered excess H I emission (−5.7σ)."
+      ],
+      caption: "Left: N_cold(H I)/N(H2) vs. R_gc comparing individual candidates, upper limits, the bright-background stack, Milky Way bones, and LMC clouds. Right: aligned stacked ΔT spectra split at T_bg = 70 K."
+    }
+  ];
+
+  function renderHinsaTab(tabId) {
+    const t = HINSA_TABS.find(x => x.id === tabId) || HINSA_TABS[0];
+    const panel = document.getElementById("hinsa-panel");
+    if (!panel) return;
+    panel.innerHTML = `<figure class="project-visual">${zoomFigure(t.src, t.title, t.caption)}<figcaption class="figure-caption">${t.caption}<span class="zoom-hint">Click to enlarge</span></figcaption></figure><div class="story-panel-copy"><h3>${t.title}</h3><p>${t.lead}</p><ul>${t.points.map(pt => `<li>${pt}</li>`).join("")}</ul></div>`;
+    document.querySelectorAll("[data-hinsa-tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.hinsaTab === t.id)));
+    window.siteLanguage?.translate(panel);
+  }
+
+  function renderHinsaStage(viewId) {
+    const v = HINSA_VIEWS[viewId] || HINSA_VIEWS.sweep;
+    const holder = document.getElementById("hinsa-stage-media");
+    if (!holder) return;
+    holder.innerHTML = `${zoomFigure(v.src, v.alt, v.caption)}<figcaption class="figure-caption">${v.caption}<span class="zoom-hint">Click to enlarge</span></figcaption>`;
+    document.querySelectorAll("[data-hinsa-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.hinsaView === viewId)));
+    window.siteLanguage?.translate(holder);
+  }
+
+  function hinsa() {
+    return `<div class="wrap"><section class="story-head">
+      <a class="text-link story-back" href="#research">← Back to Research</a>
+      <div class="project-meta">${tag("In preparation")}${tag("FAST 21 cm + MWISP CO")}${tag("Outer Galaxy · 11.6–21.7 kpc")}</div>
+      <h1>A FAST Census of Cold Atomic Hydrogen toward Outer-Galaxy Molecular Clouds</h1>
+      <p class="lede">Does lower metallicity in the outer Milky Way leave a larger reservoir of cold atomic hydrogen inside molecular clouds? Using FAST 21 cm mapping and MWISP CO cubes, we test this across 169 clouds from 11.6 to 21.7 kpc.</p>
+      <div class="story-metrics">
+        <div class="story-metric"><strong>169</strong><span>Outer-Galaxy CO clouds</span><small>158 Sun17 + 11 far-outer Sun15 OTF (11.6–21.7 kpc)</small></div>
+        <div class="story-metric"><strong>3 + 7</strong><span>Strong &amp; moderate candidates</span><small>6.4%–17.6% cold H I/H2 in the 3 strong detections</small></div>
+        <div class="story-metric"><strong>&lt; 0.58%</strong><span>Bright-background stack</span><small>95% upper bound across 85 sightlines (T_k = 15 K)</small></div>
+        <div class="story-metric"><strong>338</strong><span>Velocity-shifted controls</span><small>±9 km/s null controls calibrating 3D-GP errors</small></div>
+      </div>
+    </section>
+    <section class="story-stage">
+      <div class="story-stage-bar">
+        <h2>FAST 21 cm velocity sweep &amp; survey footprint</h2>
+        <div class="story-switch" role="group" aria-label="Survey map view">
+          <button type="button" data-hinsa-view="sweep" aria-pressed="true">Animated sweep</button>
+          <button type="button" data-hinsa-view="snapshot" aria-pressed="false">Snapshot (−52 km/s)</button>
+          <button type="button" data-hinsa-view="footprint" aria-pressed="false">Survey footprint</button>
+        </div>
+      </div>
+      <figure id="hinsa-stage-media" class="project-visual"></figure>
+    </section>
+    <section class="story-explorer">
+      <h2>Inside the census</h2>
+      <div class="story-tabs" role="tablist" aria-label="Study sections">
+        ${HINSA_TABS.map((t, i) => `<button type="button" class="story-tab" role="tab" data-hinsa-tab="${t.id}" aria-selected="${i === 0}">${t.label}</button>`).join("")}
+      </div>
+      <div id="hinsa-panel" class="story-panel" role="tabpanel"></div>
+    </section>
+    <section class="section">
+      <h2>Key takeaways</h2>
+      <div class="story-takeaways">
+        <article class="story-card"><h3>Contrast selects detections</h3><p>Individual HINSA detections occur preferentially against bright 21 cm backgrounds (median ~84–87 K), while faint backgrounds show net excess H I emission.</p></article>
+        <article class="story-card"><h3>No widespread enhancement</h3><p>Stacking 85 bright-background non-detections bounds the typical cold H I/H2 ratio to &lt;0.58% (95% CL), consistent with inner-Galaxy bones and LMC clouds.</p></article>
+        <article class="story-card"><h3>Open reduction tools</h3><p>All FAST 19-beam cubes were reduced with the open-source FISH pipeline, paired with a control-calibrated 3D-GP background estimator.</p></article>
+      </div>
+      <div class="story-footer-actions">
+        <a class="button" href="${asset("tutorials/fish-calibration/")}">FISH calibration pipeline</a>
+        <a class="button outline" href="https://github.com/Astronlin/HINSA-codes" target="_blank" rel="noopener">HINSA fitting code ↗</a>
+        <a class="text-link" href="#research">All research projects →</a>
+      </div>
+    </section></div>`;
   }
 
   const groupNames = {first:"First-author papers",coauthor:"Coauthored papers",review:"Submitted / under review",other:"Other contributions"};
@@ -177,23 +314,25 @@
   let initial=true;
   function render() {
     const [page="home",sub=""]=(location.hash.slice(1)||"home").split("/");
-    const pages={home,research,publications,tools,about,gallery};
+    const pages={home,research,hinsa,publications,tools,about,gallery};
     if(!pages[page]){main.innerHTML='<div class="wrap not-found"><h1>Page not found.</h1><p><a class="text-link" href="#home">Return home →</a></p></div>';return;}
     currentFilter=page==="publications"&&sub in filterNames?sub:"all";
     main.innerHTML=pages[page](currentFilter);
-    document.title=`${page==="home"?"My corner of the Universe":page[0].toUpperCase()+page.slice(1)} — Lingrui Lin`;
-    document.querySelectorAll("[data-page]").forEach(a=>{a.removeAttribute("aria-current");if(a.dataset.page===page)a.setAttribute("aria-current","page");});
-    navGroup.classList.toggle("research-active", ["research","publications","tools"].includes(page));
+    const pageTitleMap={home:"My corner of the Universe",hinsa:"Outer-Galaxy HINSA Census"};
+    document.title=`${pageTitleMap[page] || (page[0].toUpperCase()+page.slice(1))} — Lingrui Lin`;
+    document.querySelectorAll("[data-page]").forEach(a=>{a.removeAttribute("aria-current");if(a.dataset.page===(page==="hinsa"?"research":page))a.setAttribute("aria-current","page");});
+    navGroup.classList.toggle("research-active", ["research","hinsa","publications","tools"].includes(page));
     navGroup.classList.remove("expanded"); researchToggle.setAttribute("aria-expanded","false");
     document.querySelector("#main-nav").classList.remove("open");document.querySelector(".menu-toggle").setAttribute("aria-expanded","false");
     if(page==="publications")renderPublications(currentFilter);
     if(page==="gallery")renderGallery();
+    if(page==="hinsa"){renderHinsaStage("sweep");renderHinsaTab("method");}
     if(!initial)main.focus({preventScroll:true});initial=false;
     window.scrollTo({top:0,behavior:"instant"});
     if(page==="research"&&sub)requestAnimationFrame(()=>document.getElementById(`project-${sub}`)?.scrollIntoView({behavior:"instant",block:"start"}));
     window.siteLanguage?.translate();
     if(window.siteLanguage?.current === "zh") {
-      const titles={home:"我的宇宙一隅",research:"科研",publications:"论文",tools:"代码开发",about:"关于我",gallery:"从地球看世界"};
+      const titles={home:"我的宇宙一隅",research:"科研",hinsa:"外银盘冷原子氢巡天",publications:"论文",tools:"代码开发",about:"关于我",gallery:"从地球看世界"};
       document.title=`${titles[page]} — 林令瑞`;
     }
   }
@@ -204,6 +343,10 @@
     if(filter){currentFilter=filter.dataset.pubFilter;document.querySelectorAll("[data-pub-filter]").forEach(b=>{b.classList.toggle("active",b===filter);b.setAttribute("aria-pressed",String(b===filter));});renderPublications(currentFilter,document.querySelector("#pub-search").value);}
     const galleryFilter=e.target.closest("[data-gallery-filter]");
     if(galleryFilter){document.querySelectorAll("[data-gallery-filter]").forEach(b=>{b.classList.toggle("active",b===galleryFilter);b.setAttribute("aria-pressed",String(b===galleryFilter));});renderGallery(galleryFilter.dataset.galleryFilter);}
+    const hinsaView=e.target.closest("[data-hinsa-view]");
+    if(hinsaView){renderHinsaStage(hinsaView.dataset.hinsaView);}
+    const hinsaTab=e.target.closest("[data-hinsa-tab]");
+    if(hinsaTab){renderHinsaTab(hinsaTab.dataset.hinsaTab);}
     const scrollButton = e.target.closest("[data-scroll-row]");
     if (scrollButton) {
       const row = document.getElementById("photo-row-" + scrollButton.dataset.scrollRow);
