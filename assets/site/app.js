@@ -212,6 +212,18 @@
         <div class="story-metric"><strong>338</strong><span>Velocity-shifted controls</span><small>±9 km/s null controls calibrating 3D-GP errors</small></div>
       </div>
     </section>
+    <section class="story-concepts" aria-label="Physical picture and survey geometry">
+      <figure class="story-concept">
+        <h3>Why background brightness matters</h3>
+        ${zoomFigure("assets/research/hinsa/sightline-schematic.webp", "Schematic contrasting H I self-absorption against bright 21 cm backgrounds and excess H I emission against faint backgrounds", "Against bright 21 cm backgrounds (≥70 K), cold atomic gas inside molecular clouds absorbs background emission (ΔT > 0); against faint backgrounds (<70 K), clouds and their atomic envelopes appear in net excess emission (ΔT < 0).")}
+        <figcaption class="figure-caption">Against bright 21 cm backgrounds (≥70 K), cold H I absorbs background emission (ΔT &gt; 0); against faint backgrounds (&lt;70 K), clouds appear in net excess emission (ΔT &lt; 0).<span class="zoom-hint">Click to enlarge</span></figcaption>
+      </figure>
+      <figure class="story-concept">
+        <h3>Galactic context &amp; metallicity gradient</h3>
+        ${zoomFigure("assets/research/hinsa/milkyway-geometry.webp", "Top-down Milky Way schematic showing the 158 Sun17 strip clouds and 11 Sun15 far-outer OTF clouds along the radial metallicity gradient", "Top-down Milky Way view of all 169 clouds: the contiguous Sun17 strip (11.6–14.1 kpc, LMC-like metallicity) plus 11 far-outer Sun15 OTF clouds reaching 21.7 kpc (~0.3 Z_sun).")}
+        <figcaption class="figure-caption">Top-down Milky Way view of all 169 clouds: the contiguous Sun17 strip (11.6–14.1 kpc) plus 11 far-outer Sun15 OTF clouds reaching 21.7 kpc along the Galactic metallicity gradient.<span class="zoom-hint">Click to enlarge</span></figcaption>
+      </figure>
+    </section>
     <section class="story-stage">
       <div class="story-stage-bar">
         <h2>FAST 21 cm velocity sweep &amp; survey footprint</h2>
